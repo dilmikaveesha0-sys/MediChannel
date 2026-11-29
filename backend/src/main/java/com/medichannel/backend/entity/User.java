@@ -27,6 +27,12 @@ public class User {
     @Column(name = "created_at")
     private OffsetDateTime createdAt;
 
+    @Column(name = "failed_login_attempts", nullable = false)
+    private int failedLoginAttempts = 0;
+
+    @Column(name = "locked_until")
+    private OffsetDateTime lockedUntil;
+
     public User() {
     }
 
@@ -77,4 +83,21 @@ public class User {
     public void setCreatedAt(OffsetDateTime createdAt) {
         this.createdAt = createdAt;
     }
+
+    public int getFailedLoginAttempts() {
+    return failedLoginAttempts;
+}
+
+public void setFailedLoginAttempts(int failedLoginAttempts) {
+    this.failedLoginAttempts = failedLoginAttempts;
+}
+
+public OffsetDateTime getLockedUntil() {
+    return lockedUntil;
+}
+
+public void setLockedUntil(OffsetDateTime lockedUntil) {
+    this.lockedUntil = lockedUntil;
+}
+    
 }

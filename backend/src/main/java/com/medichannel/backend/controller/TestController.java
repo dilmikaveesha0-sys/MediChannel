@@ -20,4 +20,14 @@ public class TestController {
                 + "User ID: " + authentication.getName()
                 + ", Role: " + authentication.getAuthorities();
     }
+
+    @GetMapping("/api/admin/test")
+    public String adminTest() {
+        return "ADMIN Access Successful!";
+    }
+
+    @GetMapping("/api/staff/test")
+    public String staffTest() {
+        return "STAFF Access Successful!";
+    }
 }

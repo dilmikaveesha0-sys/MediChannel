@@ -1,3 +1,4 @@
+
 package com.medichannel.backend.config;
 
 import com.medichannel.backend.service.JwtService;
@@ -33,8 +34,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     ) throws ServletException, IOException {
 
         String header = request.getHeader("Authorization");
-        System.out.println("JWT FILTER: " + request.getRequestURI());
-System.out.println("AUTH HEADER PRESENT: " + (header != null));
 
         if (header != null && header.startsWith("Bearer ")) {
 
@@ -57,9 +56,8 @@ System.out.println("AUTH HEADER PRESENT: " + (header != null));
                         .setAuthentication(authentication);
 
             } catch (JwtException | IllegalArgumentException e) {
-    e.printStackTrace();
-    SecurityContextHolder.clearContext();
-}
+                SecurityContextHolder.clearContext();
+            }
         }
 
         filterChain.doFilter(request, response);

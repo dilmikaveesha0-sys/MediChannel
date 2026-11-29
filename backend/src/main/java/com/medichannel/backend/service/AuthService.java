@@ -22,6 +22,9 @@ import java.time.OffsetDateTime;
 @Service
 public class AuthService {
 
+    private static final int MAX_FAILED_ATTEMPTS = 5;
+    private static final int LOCK_DURATION_MINUTES = 15;
+
     private final UserRepository userRepository;
     private final PatientRepository patientRepository;
     private final PasswordEncoder passwordEncoder;
@@ -69,25 +72,20 @@ public class AuthService {
             );
         }
 
-        // Create User
         User user = new User();
-
         user.setEmailHash(emailHash);
-
         user.setPasswordHash(
                 passwordEncoder.encode(request.getPassword())
         );
-
-        // Public registration always creates a PATIENT
         user.setRole("PATIENT");
         user.setStatus("ACTIVE");
         user.setCreatedAt(OffsetDateTime.now());
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
 
         User savedUser = userRepository.saveAndFlush(user);
 
-        // Create Patient profile
         Patient patient = new Patient();
-
         patient.setUserId(savedUser.getId());
         patient.setFullName(request.getFullName());
         patient.setNicHash(nicHash);
@@ -97,7 +95,6 @@ public class AuthService {
 
         patientRepository.save(patient);
 
-        // Generate JWT
         String token = jwtService.generateToken(
                 savedUser.getId(),
                 savedUser.getRole()
@@ -110,7 +107,8 @@ public class AuthService {
         );
     }
 
-    // USER LOGIN
+    // USER LOGIN WITH FAILED LOGIN PROTECTION
+    @Transactional(noRollbackFor = ResponseStatusException.class)
     public AuthResponse login(LoginRequest request) {
 
         String emailHash =
@@ -122,14 +120,20 @@ public class AuthService {
                         "Invalid email or password"
                 ));
 
-        if (!passwordEncoder.matches(
-                request.getPassword(),
-                user.getPasswordHash()
-        )) {
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Invalid email or password"
-            );
+        OffsetDateTime now = OffsetDateTime.now();
+
+        if (user.getLockedUntil() != null) {
+
+            if (user.getLockedUntil().isAfter(now)) {
+                throw new ResponseStatusException(
+                        HttpStatus.LOCKED,
+                        "Account is temporarily locked. Try again later."
+                );
+            }
+
+            user.setLockedUntil(null);
+            user.setFailedLoginAttempts(0);
+            userRepository.saveAndFlush(user);
         }
 
         if (!"ACTIVE".equals(user.getStatus())) {
@@ -138,6 +142,42 @@ public class AuthService {
                     "Account is not active"
             );
         }
+
+        boolean passwordCorrect = passwordEncoder.matches(
+                request.getPassword(),
+                user.getPasswordHash()
+        );
+
+        if (!passwordCorrect) {
+
+            int attempts = user.getFailedLoginAttempts() + 1;
+            user.setFailedLoginAttempts(attempts);
+
+            if (attempts >= MAX_FAILED_ATTEMPTS) {
+
+                user.setLockedUntil(
+                        now.plusMinutes(LOCK_DURATION_MINUTES)
+                );
+
+                userRepository.saveAndFlush(user);
+
+                throw new ResponseStatusException(
+                        HttpStatus.LOCKED,
+                        "Too many failed attempts. Account locked for 15 minutes."
+                );
+            }
+
+            userRepository.saveAndFlush(user);
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid email or password"
+            );
+        }
+
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
+        userRepository.saveAndFlush(user);
 
         String token = jwtService.generateToken(
                 user.getId(),

@@ -1,10 +1,11 @@
+
 package com.medichannel.backend.controller;
 
+import com.medichannel.backend.dto.AppointmentRequest;
 import com.medichannel.backend.dto.AppointmentResponse;
 import com.medichannel.backend.service.AppointmentService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +22,11 @@ public class AppointmentController {
     @GetMapping
     public List<AppointmentResponse> getAllAppointments() {
         return appointmentService.getAllAppointments();
+    }
+
+    @PostMapping
+    public AppointmentResponse createAppointment(
+            @Valid @RequestBody AppointmentRequest request) {
+        return appointmentService.createAppointment(request);
     }
 }

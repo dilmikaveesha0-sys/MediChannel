@@ -59,4 +59,13 @@ public class JwtService {
                 .getPayload()
                 .get("role", String.class);
     }
+    public Date extractExpiration(String token) {
+
+    return Jwts.parser()
+            .verifyWith(getSigningKey())
+            .build()
+            .parseSignedClaims(token)
+            .getPayload()
+            .getExpiration();
+}
 }

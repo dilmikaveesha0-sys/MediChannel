@@ -2,19 +2,107 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+
+type LoginResponse = {
+  token: string;
+  tokenType: string;
+  userId: number;
+  role: string;
+};
 
 export default function Home() {
+  const router = useRouter();
+
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-  function handleLogin(e: React.FormEvent<HTMLFormElement>) {
+  async function handleLogin(
+    e: React.FormEvent<HTMLFormElement>
+  ) {
     e.preventDefault();
 
-    setMessage(
-      "Login service is not connected yet. Please try again later."
-    );
+    setMessage("");
+    setLoading(true);
+
+    try {
+      const response = await fetch(
+        "http://localhost:8080/api/auth/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: email.trim(),
+            password: password,
+          }),
+        }
+      );
+
+      const responseText = await response.text();
+
+      let data: Partial<LoginResponse> & {
+        message?: string;
+        detail?: string;
+        error?: string;
+      } = {};
+
+      try {
+        data = responseText ? JSON.parse(responseText) : {};
+      } catch {
+        data = {};
+      }
+
+      if (!response.ok) {
+        setMessage(
+          data.detail ||
+          data.message ||
+          data.error ||
+          "Login failed. Please check your email and password."
+        );
+        return;
+      }
+
+      if (!data.token || !data.role || data.userId == null) {
+        setMessage(
+          "Login response is incomplete. Please contact the administrator."
+        );
+        return;
+      }
+
+      // Save login information for this browser tab
+      sessionStorage.setItem("token", data.token);
+      sessionStorage.setItem("tokenType", data.tokenType || "Bearer");
+      sessionStorage.setItem("userId", String(data.userId));
+      sessionStorage.setItem("role", data.role);
+
+      setMessage("Login successful!");
+
+      // Redirect only ADMIN to the existing Admin Dashboard
+      if (data.role.toUpperCase() === "ADMIN") {
+        router.push("/dashboard");
+      } else {
+        setMessage(
+          "Login successful! Your " +
+          data.role +
+          " dashboard is not available yet."
+        );
+      }
+
+    } catch (error) {
+      console.error("Login error:", error);
+
+      setMessage(
+        "Cannot connect to backend. Please make sure the Spring Boot server is running."
+      );
+
+    } finally {
+      setLoading(false);
+    }
   }
 
   return (
@@ -72,6 +160,7 @@ export default function Home() {
 
           <form onSubmit={handleLogin} className="space-y-6">
 
+            {/* Email */}
             <div>
               <label
                 htmlFor="email"
@@ -91,6 +180,7 @@ export default function Home() {
               />
             </div>
 
+            {/* Password */}
             <div>
               <label
                 htmlFor="password"
@@ -120,11 +210,14 @@ export default function Home() {
               </div>
             </div>
 
+            {/* Forgot Password */}
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() =>
-                  setMessage("Please contact the system administrator for password assistance.")
+                  setMessage(
+                    "Please contact the system administrator for password assistance."
+                  )
                 }
                 className="text-sm font-semibold text-blue-700 hover:underline"
               >
@@ -132,16 +225,20 @@ export default function Home() {
               </button>
             </div>
 
+            {/* Sign In */}
             <button
               type="submit"
-              className="w-full rounded-xl bg-blue-800 py-3.5 font-semibold text-white shadow-lg transition hover:bg-blue-900"
+              disabled={loading}
+              className="w-full rounded-xl bg-blue-800 py-3.5 font-semibold text-white shadow-lg transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Sign In
+              {loading ? "Signing In..." : "Sign In"}
             </button>
 
+            {/* Message */}
             {message && (
               <p
                 role="status"
+                aria-live="polite"
                 className="rounded-lg bg-blue-50 p-3 text-center text-sm text-blue-800"
               >
                 {message}

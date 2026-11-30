@@ -122,6 +122,7 @@ public class AuthService {
 
         OffsetDateTime now = OffsetDateTime.now();
 
+        // CHECK ACCOUNT LOCK STATUS
         if (user.getLockedUntil() != null) {
 
             if (user.getLockedUntil().isAfter(now)) {
@@ -131,11 +132,13 @@ public class AuthService {
                 );
             }
 
+            // RESET AFTER LOCK PERIOD EXPIRES
             user.setLockedUntil(null);
             user.setFailedLoginAttempts(0);
             userRepository.saveAndFlush(user);
         }
 
+        // CHECK ACCOUNT STATUS
         if (!"ACTIVE".equals(user.getStatus())) {
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
@@ -143,6 +146,7 @@ public class AuthService {
             );
         }
 
+        // VERIFY PASSWORD
         boolean passwordCorrect = passwordEncoder.matches(
                 request.getPassword(),
                 user.getPasswordHash()
@@ -153,6 +157,7 @@ public class AuthService {
             int attempts = user.getFailedLoginAttempts() + 1;
             user.setFailedLoginAttempts(attempts);
 
+            // LOCK ACCOUNT AFTER 5 FAILED ATTEMPTS
             if (attempts >= MAX_FAILED_ATTEMPTS) {
 
                 user.setLockedUntil(
@@ -175,10 +180,12 @@ public class AuthService {
             );
         }
 
+        // RESET FAILED ATTEMPTS AFTER SUCCESSFUL LOGIN
         user.setFailedLoginAttempts(0);
         user.setLockedUntil(null);
         userRepository.saveAndFlush(user);
 
+        // GENERATE JWT TOKEN
         String token = jwtService.generateToken(
                 user.getId(),
                 user.getRole()

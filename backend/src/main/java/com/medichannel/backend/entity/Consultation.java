@@ -1,3 +1,4 @@
+
 package com.medichannel.backend.entity;
 
 import jakarta.persistence.*;
@@ -11,7 +12,7 @@ public class Consultation {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "appointment_id")
+    @Column(name = "appointment_id", nullable = false, unique = true)
     private Long appointmentId;
 
     @Column(columnDefinition = "text")

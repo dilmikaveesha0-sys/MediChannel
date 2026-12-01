@@ -1,3 +1,4 @@
+
 package com.medichannel.backend.dto;
 
 import java.math.BigDecimal;
@@ -15,6 +16,8 @@ public class SessionResponse {
     private String sessionType;
     private Integer capacity;
     private BigDecimal consultationFee;
+    private Integer patientDurationMinutes;
+    private Integer sessionDelay;
     private String status;
 
     public SessionResponse(
@@ -27,6 +30,8 @@ public class SessionResponse {
             String sessionType,
             Integer capacity,
             BigDecimal consultationFee,
+            Integer patientDurationMinutes,
+            Integer sessionDelay,
             String status) {
 
         this.id = id;
@@ -38,6 +43,8 @@ public class SessionResponse {
         this.sessionType = sessionType;
         this.capacity = capacity;
         this.consultationFee = consultationFee;
+        this.patientDurationMinutes = patientDurationMinutes;
+        this.sessionDelay = sessionDelay;
         this.status = status;
     }
 
@@ -75,6 +82,14 @@ public class SessionResponse {
 
     public BigDecimal getConsultationFee() {
         return consultationFee;
+    }
+
+    public Integer getPatientDurationMinutes() {
+        return patientDurationMinutes;
+    }
+
+    public Integer getSessionDelay() {
+        return sessionDelay;
     }
 
     public String getStatus() {

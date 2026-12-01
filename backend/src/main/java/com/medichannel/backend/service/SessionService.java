@@ -1,3 +1,4 @@
+
 package com.medichannel.backend.service;
 
 import com.medichannel.backend.dto.SessionResponse;
@@ -36,6 +37,8 @@ public class SessionService {
                 session.getSessionType(),
                 session.getCapacity(),
                 session.getConsultationFee(),
+                session.getPatientDurationMinutes(),
+                session.getSessionDelay(),
                 session.getStatus()
         );
     }

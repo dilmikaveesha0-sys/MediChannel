@@ -1,3 +1,4 @@
+
 package com.medichannel.backend.dto;
 
 import java.math.BigDecimal;
@@ -13,6 +14,7 @@ public class AppointmentResponse {
     private String paymentStatus;
     private BigDecimal amount;
     private OffsetDateTime bookedAt;
+    private OffsetDateTime estimatedAppointmentTime;
 
     public AppointmentResponse(
             Long id,
@@ -22,7 +24,8 @@ public class AppointmentResponse {
             String status,
             String paymentStatus,
             BigDecimal amount,
-            OffsetDateTime bookedAt) {
+            OffsetDateTime bookedAt,
+            OffsetDateTime estimatedAppointmentTime) {
 
         this.id = id;
         this.patientId = patientId;
@@ -32,6 +35,7 @@ public class AppointmentResponse {
         this.paymentStatus = paymentStatus;
         this.amount = amount;
         this.bookedAt = bookedAt;
+        this.estimatedAppointmentTime = estimatedAppointmentTime;
     }
 
     public Long getId() {
@@ -64,5 +68,9 @@ public class AppointmentResponse {
 
     public OffsetDateTime getBookedAt() {
         return bookedAt;
+    }
+
+    public OffsetDateTime getEstimatedAppointmentTime() {
+        return estimatedAppointmentTime;
     }
 }

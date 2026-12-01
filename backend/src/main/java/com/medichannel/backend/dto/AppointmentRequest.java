@@ -8,21 +8,9 @@ public class AppointmentRequest {
 
     @NotNull
     @Positive
-    private Long patientId;
-
-    @NotNull
-    @Positive
     private Long sessionId;
 
     public AppointmentRequest() {
-    }
-
-    public Long getPatientId() {
-        return patientId;
-    }
-
-    public void setPatientId(Long patientId) {
-        this.patientId = patientId;
     }
 
     public Long getSessionId() {

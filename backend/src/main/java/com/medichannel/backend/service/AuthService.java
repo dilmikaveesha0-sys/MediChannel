@@ -18,6 +18,7 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
 
 @Service
 public class AuthService {
@@ -31,6 +32,7 @@ public class AuthService {
     private final EmailHashService emailHashService;
     private final NicHashService nicHashService;
     private final JwtService jwtService;
+    private final TokenBlacklistService tokenBlacklistService;
 
     public AuthService(
             UserRepository userRepository,
@@ -38,7 +40,8 @@ public class AuthService {
             PasswordEncoder passwordEncoder,
             EmailHashService emailHashService,
             NicHashService nicHashService,
-            JwtService jwtService
+            JwtService jwtService,
+            TokenBlacklistService tokenBlacklistService
     ) {
         this.userRepository = userRepository;
         this.patientRepository = patientRepository;
@@ -46,6 +49,7 @@ public class AuthService {
         this.emailHashService = emailHashService;
         this.nicHashService = nicHashService;
         this.jwtService = jwtService;
+        this.tokenBlacklistService = tokenBlacklistService;
     }
 
     // PATIENT REGISTRATION
@@ -188,6 +192,21 @@ public class AuthService {
                 token,
                 user.getId(),
                 user.getRole()
+        );
+    }
+
+    // USER LOGOUT
+    @Transactional
+    public void logout(String token) {
+
+        OffsetDateTime expiresAt = OffsetDateTime.ofInstant(
+                jwtService.extractExpiration(token),
+                ZoneOffset.UTC
+        );
+
+        tokenBlacklistService.blacklistToken(
+                token,
+                expiresAt
         );
     }
 }

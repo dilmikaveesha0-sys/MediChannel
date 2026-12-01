@@ -24,26 +24,36 @@ public class SecurityConfig {
 
         http
             .csrf(csrf -> csrf.disable())
-            .formLogin(form -> form.disable())
-            .httpBasic(basic -> basic.disable())
 
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
             )
 
             .authorizeHttpRequests(auth -> auth
+
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
 
                 .requestMatchers(
                     "/",
                     "/error",
-                    "/api/auth/**",
                     "/api/health",
                     "/api/database-test",
                     "/api/test/public"
                 ).permitAll()
 
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/register",
+                    "/api/auth/login"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/logout"
+                ).authenticated()
+
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
                 .requestMatchers("/api/staff/**")
                     .hasAnyRole("STAFF", "ADMIN")
 
@@ -57,6 +67,4 @@ public class SecurityConfig {
 
         return http.build();
     }
-
-    
 }

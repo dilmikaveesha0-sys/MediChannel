@@ -87,6 +87,8 @@ CREATE TABLE IF NOT EXISTS public.sessions (
     end_time TIME NOT NULL,
     session_type VARCHAR(20) NOT NULL,
     capacity INTEGER NOT NULL,
+    patient_duration_minutes INTEGER NOT NULL DEFAULT 10,
+    session_delay INTEGER NOT NULL DEFAULT 0,
     consultation_fee NUMERIC(10,2) NOT NULL DEFAULT 0,
     status VARCHAR(20) DEFAULT 'SCHEDULED',
 
@@ -108,6 +110,12 @@ CREATE TABLE IF NOT EXISTS public.sessions (
 
     CONSTRAINT sessions_capacity_check
         CHECK (capacity >= 1 AND capacity <= 60),
+
+    CONSTRAINT sessions_patient_duration_check
+        CHECK (patient_duration_minutes >= 5 AND patient_duration_minutes <= 30),
+
+    CONSTRAINT sessions_session_delay_check
+        CHECK (session_delay >= 0),
 
     CONSTRAINT sessions_consultation_fee_check
         CHECK (consultation_fee >= 0),
@@ -149,8 +157,13 @@ CREATE TABLE IF NOT EXISTS public.appointments (
 
     CONSTRAINT appointments_status_check
         CHECK (status IN (
-            'BOOKED', 'CONFIRMED', 'CANCELLED',
-            'COMPLETED', 'NO_SHOW'
+            'BOOKED',
+            'CONFIRMED',
+            'ARRIVED',
+            'IN_CONSULTATION',
+            'CANCELLED',
+            'COMPLETED',
+            'NO_SHOW'
         )),
 
     CONSTRAINT appointments_payment_status_check

@@ -1,3 +1,4 @@
+
 package com.medichannel.backend.entity;
 
 import jakarta.persistence.*;
@@ -35,6 +36,12 @@ public class Session {
 
     @Column(name = "consultation_fee")
     private BigDecimal consultationFee;
+
+    @Column(name = "patient_duration_minutes")
+    private Integer patientDurationMinutes;
+
+    @Column(name = "session_delay")
+    private Integer sessionDelay;
 
     private String status;
 
@@ -75,6 +82,14 @@ public class Session {
 
     public BigDecimal getConsultationFee() {
         return consultationFee;
+    }
+
+    public Integer getPatientDurationMinutes() {
+        return patientDurationMinutes;
+    }
+
+    public Integer getSessionDelay() {
+        return sessionDelay;
     }
 
     public String getStatus() {

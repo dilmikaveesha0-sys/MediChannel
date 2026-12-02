@@ -7,6 +7,7 @@ import com.medichannel.backend.entity.Consultation;
 import com.medichannel.backend.repository.ConsultationRepository;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
@@ -41,8 +42,6 @@ public class ConsultationService {
             );
         }
 
-        // Verify doctor ownership and complete the appointment.
-        // Both operations participate in the same transaction.
         appointmentService.completeConsultation(
                 request.getAppointmentId(),
                 userId
@@ -60,6 +59,52 @@ public class ConsultationService {
         Consultation saved = consultationRepository.save(consultation);
 
         return convertToResponse(saved);
+    }
+
+    @Transactional(readOnly = true)
+    public ConsultationResponse getConsultation(
+            Long appointmentId,
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Authentication required"
+            );
+        }
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        boolean isCustomer = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_CUSTOMER"));
+
+        boolean isDoctor = authentication.getAuthorities().stream()
+                .anyMatch(a -> a.getAuthority().equals("ROLE_DOCTOR"));
+
+        Consultation consultation;
+
+        if (isCustomer) {
+            consultation = consultationRepository.findForCustomer(
+                    appointmentId, userId
+            ).orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Consultation not found"
+            ));
+        } else if (isDoctor) {
+            consultation = consultationRepository.findForDoctor(
+                    appointmentId, userId
+            ).orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Consultation not found"
+            ));
+        } else {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You are not allowed to view consultation details"
+            );
+        }
+
+        return convertToResponse(consultation);
     }
 
     private ConsultationResponse convertToResponse(

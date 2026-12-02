@@ -1,0 +1,6141 @@
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\HELP.md
+========================================
+# Read Me First
+The following was discovered as part of building this project:
+
+* The original package name 'medichannel-backend' is invalid and this project uses 'medichannel_backend' instead.
+
+# Getting Started
+
+### Reference Documentation
+For further reference, please consider the following sections:
+
+* [Official Apache Maven documentation](https://maven.apache.org/guides/index.html)
+* [Spring Boot Maven Plugin Reference Guide](https://docs.spring.io/spring-boot/4.1.2/maven-plugin)
+* [Create an OCI image](https://docs.spring.io/spring-boot/4.1.2/maven-plugin/build-image.html)
+* [Spring Web](https://docs.spring.io/spring-boot/4.1.2/reference/web/servlet.html)
+* [Spring Data JPA](https://docs.spring.io/spring-boot/4.1.2/reference/data/sql.html#data.sql.jpa-and-spring-data)
+* [Validation](https://docs.spring.io/spring-boot/4.1.2/reference/io/validation.html)
+* [Spring Security](https://docs.spring.io/spring-boot/4.1.2/reference/web/spring-security.html)
+
+### Guides
+The following guides illustrate how to use some features concretely:
+
+* [Building a RESTful Web Service](https://spring.io/guides/gs/rest-service/)
+* [Serving Web Content with Spring MVC](https://spring.io/guides/gs/serving-web-content/)
+* [Building REST services with Spring](https://spring.io/guides/tutorials/rest/)
+* [Accessing Data with JPA](https://spring.io/guides/gs/accessing-data-jpa/)
+* [Validation](https://spring.io/guides/gs/validating-form-input/)
+* [Securing a Web Application](https://spring.io/guides/gs/securing-web/)
+* [Spring Boot and OAuth2](https://spring.io/guides/tutorials/spring-boot-oauth2/)
+* [Authenticating a User with LDAP](https://spring.io/guides/gs/authenticating-ldap/)
+
+### Maven Parent overrides
+
+Due to Maven's design, elements are inherited from the parent POM to the project POM.
+While most of the inheritance is fine, it also inherits unwanted elements like `<license>` and `<developers>` from the parent.
+To prevent this, the project POM contains empty overrides for these elements.
+If you manually switch to a different parent and actually want the inheritance, you need to remove those overrides.
+
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\pom.xml
+========================================
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>4.1.2</version>
+		<relativePath/> <!-- lookup parent from repository -->
+	</parent>
+	<groupId>com.medichannel</groupId>
+	<artifactId>backend</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name/>
+	<description/>
+	<url/>
+	<licenses>
+		<license/>
+	</licenses>
+	<developers>
+		<developer/>
+	</developers>
+	<scm>
+		<connection/>
+		<developerConnection/>
+		<tag/>
+		<url/>
+	</scm>
+	<properties>
+		<java.version>21</java.version>
+	</properties>
+	<dependencies>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc</artifactId>
+		</dependency>
+
+		<dependency>
+			<groupId>org.postgresql</groupId>
+			<artifactId>postgresql</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.projectlombok</groupId>
+			<artifactId>lombok</artifactId>
+			<optional>true</optional>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-validation-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+
+<!-- JWT API -->
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-api</artifactId>
+    <version>0.12.6</version>
+</dependency>
+
+<!-- JWT Implementation -->
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-impl</artifactId>
+    <version>0.12.6</version>
+    <scope>runtime</scope>
+</dependency>
+
+<!-- JWT Jackson Integration -->
+<dependency>
+    <groupId>io.jsonwebtoken</groupId>
+    <artifactId>jjwt-jackson</artifactId>
+    <version>0.12.6</version>
+    <scope>runtime</scope>
+</dependency>
+
+	</dependencies>
+
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>default-compile</id>
+						<phase>compile</phase>
+						<goals>
+							<goal>compile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+					<execution>
+						<id>default-testCompile</id>
+						<phase>test-compile</phase>
+						<goals>
+							<goal>testCompile</goal>
+						</goals>
+						<configuration>
+							<annotationProcessorPaths>
+								<path>
+									<groupId>org.projectlombok</groupId>
+									<artifactId>lombok</artifactId>
+								</path>
+							</annotationProcessorPaths>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+
+</project>
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\test.http
+========================================
+### Patient Registration
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "testpatient02@example.com",
+    "password": "TestPass123!",
+    "fullName": "Test Patient",
+    "nic": "TESTNIC20261131",
+    "dateOfBirth": "2000-05-15",
+    "phone": "0771234567",
+    "address": "Colombo"
+}
+
+### Patient Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "testpatient01@example.com",
+    "password": "TestPass123!"
+}
+
+
+### Admin Create Doctor
+POST http://localhost:8080/api/admin/doctors
+Content-Type: application/json
+Authorization: Bearer [REDACTED]
+
+{
+  "email": "doctor.test@example.com",
+  "password": "ChangeThis123!",
+  "displayName": "Dr. Test Doctor",
+  "specialisationId": 1,
+  "slmcNumber": "SLMC-TEST-001",
+  "qualifications": "MBBS"
+}
+
+### Doctor Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "doctor.test@example.com",
+  "password": "ChangeThis123!"
+}
+
+
+### Admin Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "admin1@test.com",
+  "password": "Pepe2027@a1dx"
+}
+
+### Doctor Registration
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+    "email": "testdoctor01@example.com",
+    "password": "DoctorPass123!",
+    "fullName": "Test Doctor",
+    "nic": "DOCTORNIC20261130",
+    "dateOfBirth": "1985-06-20",
+    "phone": "0712345678",
+    "address": "Colombo"
+}
+
+### Doctor Login
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "testdoctor01@example.com",
+    "password": "DoctorPass123!"
+}
+
+### Protected API - Get Patients
+GET http://localhost:8080/api/patients
+Authorization: Bearer [REDACTED]
+
+### Protected API - Without Token
+GET http://localhost:8080/api/patients
+
+
+### Admin Protected API
+GET http://localhost:8080/api/admin/test
+Authorization: Bearer [REDACTED]
+
+
+### Patient Access Test - Admin API
+GET http://localhost:8080/api/admin/test
+Authorization: Bearer [REDACTED]
+
+
+### Doctor Access Test - Admin API
+GET http://localhost:8080/api/admin/test
+Authorization: Bearer [REDACTED]
+
+
+### Admin Logout
+POST http://localhost:8080/api/auth/logout
+Authorization: Bearer [REDACTED]
+
+
+
+### Admin Access After Logout
+GET http://localhost:8080/api/admin/test
+Authorization: Bearer [REDACTED]
+
+
+
+### Patient - Get My Appointments
+GET http://localhost:8080/api/appointments
+Authorization: Bearer [REDACTED]
+
+
+### Patient - Book Appointment
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+Authorization: Bearer [REDACTED]
+
+{
+    "sessionId": 2
+}
+
+
+### Patient - Cancel Appointment
+DELETE http://localhost:8080/api/appointments/2
+Authorization: Bearer [REDACTED]
+
+
+### Patient - Book Appointment Again
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+Authorization: Bearer [REDACTED]
+
+{
+    "sessionId": 2
+}
+
+
+### Doctor - Mark Patient as Arrived
+POST http://localhost:8080/api/appointments/3/arrived
+Authorization: Bearer [REDACTED]
+
+
+### Patient - Book Appointment for Test Doctor
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+Authorization: Bearer [REDACTED]
+
+{
+    "sessionId": 3
+}
+
+
+
+### Doctor - Mark Patient as Arrived
+POST http://localhost:8080/api/appointments/4/arrived
+Authorization: Bearer [REDACTED]
+
+
+### Doctor - Start Consultation
+POST http://localhost:8080/api/appointments/4/start
+Authorization: Bearer [REDACTED]
+
+
+
+### Doctor - Complete Consultation
+POST http://localhost:8080/api/appointments/4/complete
+Authorization: Bearer [REDACTED]
+
+
+
+### Patient - View My Appointments
+GET http://localhost:8080/api/appointments
+Authorization: Bearer [REDACTED]
+
+
+### Patient - Book Appointment for Consultation Test
+POST http://localhost:8080/api/appointments
+Content-Type: application/json
+Authorization: Bearer [REDACTED]
+
+{
+    "sessionId": 3
+}
+
+
+
+### Doctor - Mark Appointment 5 as Arrived
+POST http://localhost:8080/api/appointments/5/arrived
+Authorization: Bearer [REDACTED]
+
+### Doctor - Start Appointment 5
+POST http://localhost:8080/api/appointments/5/start
+Authorization: Bearer [REDACTED]
+
+
+### Doctor - Save Consultation Details
+POST http://localhost:8080/api/consultations
+Content-Type: application/json
+Authorization: Bearer [REDACTED]
+
+{
+    "appointmentId": 5,
+    "diagnosis": "Common cold",
+    "advice": "Drink plenty of water and get enough rest.",
+    "prescription": "Paracetamol 500mg",
+    "consultationNotes": "Patient examined. No serious symptoms."
+}
+
+
+### Get All Sessions
+GET http://localhost:8080/api/sessions
+
+
+### Get All Sessions
+GET http://localhost:8080/api/sessions
+Authorization: Bearer [REDACTED]
+
+
+### Get All Doctors
+GET http://localhost:8080/api/doctors
+Authorization: Bearer [REDACTED]
+
+
+### Get All Patients
+GET http://localhost:8080/api/patients
+Authorization: Bearer [REDACTED]
+
+
+### Get My Patient Profile
+GET http://localhost:8080/api/patients/me
+Authorization: Bearer [REDACTED]
+
+
+### Get All Users
+GET http://localhost:8080/api/users
+Authorization: Bearer {{token}}
+
+
+### Get All Specialisations
+GET http://localhost:8080/api/specialisations
+Authorization: Bearer ඔයාගේ_දැනට_වැඩකරන_TOKEN_එක
+
+
+### Get All Rooms
+GET http://localhost:8080/api/rooms
+Authorization: Bearer ඔයාගේ_වැඩකරන_TOKEN_එක
+
+
+### Get All Notifications
+GET http://localhost:8080/api/notifications
+Authorization: Bearer ඔයාගේ_වැඩකරන_TOKEN_එක
+
+
+### Get All Feedback
+GET http://localhost:8080/api/feedback
+Authorization: Bearer ඔයාගේ_වැඩකරන_TOKEN_එක
+
+
+
+### Get All Notices
+GET http://localhost:8080/api/notices
+Authorization: Bearer ඔයාගේ_වැඩකරන_TOKEN_එක
+
+
+### Get All Audit Logs
+GET http://localhost:8080/api/audit-logs
+Authorization: Bearer ඔයාගේ_වැඩකරන_TOKEN_එක
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\.mvn\wrapper\maven-wrapper.properties
+========================================
+wrapperVersion=3.3.4
+distributionType=only-script
+distributionUrl=https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.10.1/apache-maven-3.10.1-bin.zip
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\BackendApplication.java
+========================================
+package com.medichannel.backend;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class BackendApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(BackendApplication.class, args);
+	}
+
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\config\JwtAuthenticationFilter.java
+========================================
+
+package com.medichannel.backend.config;
+
+import com.medichannel.backend.service.JwtService;
+import com.medichannel.backend.service.TokenBlacklistService;
+
+import io.jsonwebtoken.JwtException;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
+import org.springframework.web.filter.OncePerRequestFilter;
+
+import java.io.IOException;
+import java.util.List;
+
+@Component
+public class JwtAuthenticationFilter extends OncePerRequestFilter {
+
+    private final JwtService jwtService;
+    private final TokenBlacklistService tokenBlacklistService;
+
+    public JwtAuthenticationFilter(
+            JwtService jwtService,
+            TokenBlacklistService tokenBlacklistService
+    ) {
+        this.jwtService = jwtService;
+        this.tokenBlacklistService =[REDACTED]
+    }
+
+    @Override
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+
+        String header = request.getHeader("Authorization");
+
+        if (header != null && header.startsWith("Bearer ")) {
+
+            String token =[REDACTED]
+
+            try {
+                if (tokenBlacklistService.isTokenBlacklisted(token)) {
+                    SecurityContextHolder.clearContext();
+                    filterChain.doFilter(request, response);
+                    return;
+                }
+
+                Long userId = jwtService.extractUserId(token);
+                String role = jwtService.extractRole(token);
+
+                var authentication =
+                        new UsernamePasswordAuthenticationToken(
+                                userId.toString(),
+                                null,
+                                List.of(
+                                        new SimpleGrantedAuthority("ROLE_" + role)
+                                )
+                        );
+
+                SecurityContextHolder.getContext()
+                        .setAuthentication(authentication);
+
+            } catch (JwtException | IllegalArgumentException e) {
+                SecurityContextHolder.clearContext();
+            }
+        }
+
+        filterChain.doFilter(request, response);
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\config\PasswordConfig.java
+========================================
+package com.medichannel.backend.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+@Configuration
+public class PasswordConfig {
+
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        return new BCryptPasswordEncoder();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\config\SecurityConfig.java
+========================================
+
+package com.medichannel.backend.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+@Configuration
+public class SecurityConfig {
+
+    private final JwtAuthenticationFilter jwtAuthenticationFilter;
+
+    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+        this.jwtAuthenticationFilter = jwtAuthenticationFilter;
+    }
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(HttpSecurity http)
+            throws Exception {
+
+        http
+            .csrf(csrf -> csrf.disable())
+
+            .sessionManagement(session -> session
+                .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
+            )
+
+            .authorizeHttpRequests(auth -> auth
+
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+
+                .requestMatchers(
+                    "/",
+                    "/error",
+                    "/api/health",
+                    "/api/database-test",
+                    "/api/test/public"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/register",
+                    "/api/auth/login"
+                ).permitAll()
+
+                .requestMatchers(
+                    HttpMethod.POST,
+                    "/api/auth/logout"
+                ).authenticated()
+
+                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
+                .requestMatchers("/api/staff/**")
+                    .hasAnyRole("STAFF", "ADMIN")
+
+                .anyRequest().authenticated()
+            )
+
+            .addFilterBefore(
+                jwtAuthenticationFilter,
+                UsernamePasswordAuthenticationFilter.class
+            );
+
+        return http.build();
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\AdminController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.service.UserService;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/admin/users")
+public class AdminController {
+
+    private final UserService userService;
+
+    public AdminController(UserService userService) {
+        this.userService = userService;
+    }
+
+    // ACTIVATE USER
+    @PutMapping("/{userId}/activate")
+    public ResponseEntity<String> activateUser(
+            @PathVariable Long userId) {
+
+        userService.updateUserStatus(userId, "ACTIVE");
+
+        return ResponseEntity.ok(
+                "User account activated successfully"
+        );
+    }
+
+    // DEACTIVATE USER
+    @PutMapping("/{userId}/deactivate")
+    public ResponseEntity<String> deactivateUser(
+            @PathVariable Long userId) {
+
+        userService.updateUserStatus(userId, "INACTIVE");
+
+        return ResponseEntity.ok(
+                "User account deactivated successfully"
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\AdminDoctorController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.DoctorRegisterRequest;
+import com.medichannel.backend.dto.DoctorResponse;
+import com.medichannel.backend.service.DoctorService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/admin/doctors")
+public class AdminDoctorController {
+
+    private final DoctorService doctorService;
+
+    public AdminDoctorController(DoctorService doctorService) {
+        this.doctorService = doctorService;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public DoctorResponse createDoctor(
+            @Valid @RequestBody DoctorRegisterRequest request
+    ) {
+        return doctorService.createDoctor(request);
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\AppointmentController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.AppointmentRequest;
+import com.medichannel.backend.dto.AppointmentResponse;
+import com.medichannel.backend.service.AppointmentService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/appointments")
+public class AppointmentController {
+
+    private final AppointmentService appointmentService;
+
+    public AppointmentController(AppointmentService appointmentService) {
+        this.appointmentService = appointmentService;
+    }
+
+    // Patient: View own appointments
+    @GetMapping
+    public List<AppointmentResponse> getAllAppointments(
+            Authentication authentication) {
+
+        checkPatientRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return appointmentService.getAppointmentsForPatient(userId);
+    }
+
+    // Patient: Book appointment
+    @PostMapping
+    public AppointmentResponse createAppointment(
+            @Valid @RequestBody AppointmentRequest request,
+            Authentication authentication) {
+
+        checkPatientRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return appointmentService.createAppointment(request, userId);
+    }
+
+    // Patient: Cancel unpaid appointment
+    @DeleteMapping("/{appointmentId}")
+    public AppointmentResponse cancelAppointment(
+            @PathVariable Long appointmentId,
+            Authentication authentication) {
+
+        checkPatientRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return appointmentService.cancelAppointment(
+                appointmentId,
+                userId
+        );
+    }
+
+    // Doctor: Mark physical appointment as arrived
+    @PostMapping("/{appointmentId}/arrived")
+    public AppointmentResponse markArrived(
+            @PathVariable Long appointmentId,
+            Authentication authentication) {
+
+        checkDoctorRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return appointmentService.markArrived(
+                appointmentId,
+                userId
+        );
+    }
+
+    // Doctor: Start consultation
+    @PostMapping("/{appointmentId}/start")
+    public AppointmentResponse startConsultation(
+            @PathVariable Long appointmentId,
+            Authentication authentication) {
+
+        checkDoctorRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return appointmentService.startConsultation(
+                appointmentId,
+                userId
+        );
+    }
+
+    // Doctor: Complete consultation
+    @PostMapping("/{appointmentId}/complete")
+    public AppointmentResponse completeConsultation(
+            @PathVariable Long appointmentId,
+            Authentication authentication) {
+
+        checkDoctorRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return appointmentService.completeConsultation(
+                appointmentId,
+                userId
+        );
+    }
+
+    private void checkPatientRole(Authentication authentication) {
+
+        if (authentication == null ||
+                !authentication.getAuthorities().contains(
+                        new SimpleGrantedAuthority("ROLE_PATIENT"))) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Access denied"
+            );
+        }
+    }
+
+    private void checkDoctorRole(Authentication authentication) {
+
+        if (authentication == null ||
+                !authentication.getAuthorities().contains(
+                        new SimpleGrantedAuthority("ROLE_DOCTOR"))) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only doctors can perform this action"
+            );
+        }
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\AuditLogController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.AuditLogResponse;
+import com.medichannel.backend.service.AuditLogService;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/audit-logs")
+public class AuditLogController {
+
+    private final AuditLogService auditLogService;
+
+    public AuditLogController(AuditLogService auditLogService) {
+        this.auditLogService = auditLogService;
+    }
+
+    @GetMapping
+    public List<AuditLogResponse> getAllAuditLogs() {
+        return auditLogService.getAllAuditLogs();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\AuthController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.AuthResponse;
+import com.medichannel.backend.dto.LoginRequest;
+import com.medichannel.backend.dto.RegisterRequest;
+import com.medichannel.backend.service.AuthService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/auth")
+public class AuthController {
+
+    private final AuthService authService;
+
+    public AuthController(AuthService authService) {
+        this.authService = authService;
+    }
+
+    @PostMapping("/register")
+    @ResponseStatus(HttpStatus.CREATED)
+    public AuthResponse register(
+            @Valid @RequestBody RegisterRequest request
+    ) {
+        return authService.register(request);
+    }
+
+    @PostMapping("/login")
+    public AuthResponse login(
+            @Valid @RequestBody LoginRequest request
+    ) {
+        return authService.login(request);
+    }
+
+    @PostMapping("/logout")
+    public ResponseEntity<String> logout(
+            @RequestHeader("Authorization") String authorizationHeader
+    ) {
+
+        if (authorizationHeader == null ||
+                !authorizationHeader.startsWith("Bearer ")) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Valid Bearer [REDACTED] is required");
+        }
+
+        String token =[REDACTED]
+
+        authService.logout(token);
+
+        return ResponseEntity.ok("Logout successful");
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\ConsultationController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.ConsultationRequest;
+import com.medichannel.backend.dto.ConsultationResponse;
+import com.medichannel.backend.service.ConsultationService;
+
+import jakarta.validation.Valid;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
+
+@RestController
+@RequestMapping("/api/consultations")
+public class ConsultationController {
+
+    private final ConsultationService consultationService;
+
+    public ConsultationController(
+            ConsultationService consultationService) {
+
+        this.consultationService = consultationService;
+    }
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public ConsultationResponse completeConsultation(
+            @Valid @RequestBody ConsultationRequest request,
+            Authentication authentication) {
+
+        checkDoctorRole(authentication);
+
+        Long userId = Long.valueOf(authentication.getName());
+
+        return consultationService.completeConsultation(
+                request,
+                userId
+        );
+    }
+
+    private void checkDoctorRole(Authentication authentication) {
+
+        if (authentication == null ||
+                !authentication.getAuthorities().contains(
+                        new SimpleGrantedAuthority("ROLE_DOCTOR"))) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only doctors can complete consultations"
+            );
+        }
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\DatabaseTestController.java
+========================================
+package com.medichannel.backend.controller;
+
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class DatabaseTestController {
+
+    private final JdbcTemplate jdbcTemplate;
+
+    public DatabaseTestController(JdbcTemplate jdbcTemplate) {
+        this.jdbcTemplate = jdbcTemplate;
+    }
+
+    @GetMapping("/api/database-test")
+    public String testDatabase() {
+        Integer count = jdbcTemplate.queryForObject(
+            "SELECT COUNT(*) FROM users",
+            Integer.class
+        );
+
+        return "Database connected successfully! Users count: " + count;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\DoctorController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.DoctorResponse;
+import com.medichannel.backend.service.DoctorService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/doctors")
+public class DoctorController {
+
+    private final DoctorService doctorService;
+
+    public DoctorController(DoctorService doctorService) {
+        this.doctorService = doctorService;
+    }
+
+    @GetMapping
+    public List<DoctorResponse> getAllDoctors() {
+        return doctorService.getAllDoctors();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\FeedbackController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.FeedbackResponse;
+import com.medichannel.backend.service.FeedbackService;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/feedback")
+public class FeedbackController {
+
+    private final FeedbackService feedbackService;
+
+    public FeedbackController(FeedbackService feedbackService) {
+        this.feedbackService = feedbackService;
+    }
+
+    @GetMapping
+    public List<FeedbackResponse> getAllFeedback() {
+        return feedbackService.getAllFeedback();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\HealthController.java
+========================================
+package com.medichannel.backend.controller;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class HealthController {
+
+    @GetMapping("/api/health")
+    public String checkHealth() {
+        return "MediChannel Backend is running successfully!";
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\NoticeController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.NoticeResponse;
+import com.medichannel.backend.service.NoticeService;
+
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/notices")
+public class NoticeController {
+
+    private final NoticeService noticeService;
+
+    public NoticeController(NoticeService noticeService) {
+        this.noticeService = noticeService;
+    }
+
+    @GetMapping
+    public List<NoticeResponse> getAllNotices() {
+        return noticeService.getAllNotices();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\NotificationController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.NotificationResponse;
+import com.medichannel.backend.service.NotificationService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/notifications")
+public class NotificationController {
+
+    private final NotificationService notificationService;
+
+    public NotificationController(NotificationService notificationService) {
+        this.notificationService = notificationService;
+    }
+
+    @GetMapping
+    public List<NotificationResponse> getAllNotifications() {
+        return notificationService.getAllNotifications();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\PatientController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.PatientRequest;
+import com.medichannel.backend.dto.PatientResponse;
+import com.medichannel.backend.service.PatientService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/patients")
+public class PatientController {
+
+    private final PatientService patientService;
+
+    public PatientController(PatientService patientService) {
+        this.patientService = patientService;
+    }
+
+    // Get all patients
+    @GetMapping
+    public List<PatientResponse> getAllPatients() {
+        return patientService.getAllPatients();
+    }
+
+    // Get patient by ID
+    @GetMapping("/{id}")
+    public PatientResponse getPatientById(@PathVariable Long id) {
+        return patientService.getPatientById(id);
+    }
+
+    // Create new patient
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    public PatientResponse createPatient(
+            @Valid @RequestBody PatientRequest request) {
+        return patientService.createPatient(request);
+    }
+
+    // Update patient
+    @PutMapping("/{id}")
+    public PatientResponse updatePatient(
+            @PathVariable Long id,
+            @Valid @RequestBody PatientRequest request) {
+        return patientService.updatePatient(id, request);
+    }
+
+    // Delete patient
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletePatient(@PathVariable Long id) {
+        patientService.deletePatient(id);
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\RoomController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.RoomResponse;
+import com.medichannel.backend.service.RoomService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/rooms")
+public class RoomController {
+
+    private final RoomService roomService;
+
+    public RoomController(RoomService roomService) {
+        this.roomService = roomService;
+    }
+
+    @GetMapping
+    public List<RoomResponse> getAllRooms() {
+        return roomService.getAllRooms();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\SessionController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.SessionResponse;
+import com.medichannel.backend.service.SessionService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/sessions")
+public class SessionController {
+
+    private final SessionService sessionService;
+
+    public SessionController(SessionService sessionService) {
+        this.sessionService = sessionService;
+    }
+
+    @GetMapping
+    public List<SessionResponse> getAllSessions() {
+        return sessionService.getAllSessions();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\SpecialisationController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.SpecialisationResponse;
+import com.medichannel.backend.service.SpecialisationService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/specialisations")
+public class SpecialisationController {
+
+    private final SpecialisationService specialisationService;
+
+    public SpecialisationController(SpecialisationService specialisationService) {
+        this.specialisationService = specialisationService;
+    }
+
+    @GetMapping
+    public List<SpecialisationResponse> getAllSpecialisations() {
+        return specialisationService.getAllSpecialisations();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\TestController.java
+========================================
+
+package com.medichannel.backend.controller;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+public class TestController {
+
+    @GetMapping("/api/test/public")
+    public String publicTest() {
+        return "Public API is working!";
+    }
+
+    @GetMapping("/api/test/protected")
+    public String protectedTest(Authentication authentication) {
+
+        return "JWT Authentication Successful! "
+                + "User ID: " + authentication.getName()
+                + ", Role: " + authentication.getAuthorities();
+    }
+
+    @GetMapping("/api/admin/test")
+    public String adminTest() {
+        return "ADMIN Access Successful!";
+    }
+
+    @GetMapping("/api/staff/test")
+    public String staffTest() {
+        return "STAFF Access Successful!";
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\controller\UserController.java
+========================================
+package com.medichannel.backend.controller;
+
+import com.medichannel.backend.dto.UserResponse;
+import com.medichannel.backend.service.UserService;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/users")
+public class UserController {
+
+    private final UserService userService;
+
+    public UserController(UserService userService) {
+        this.userService = userService;
+    }
+
+    @GetMapping
+    public List<UserResponse> getAllUsers() {
+        return userService.getAllUsers();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\AppointmentRequest.java
+========================================
+
+package com.medichannel.backend.dto;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public class AppointmentRequest {
+
+    @NotNull
+    @Positive
+    private Long sessionId;
+
+    public AppointmentRequest() {
+    }
+
+    public Long getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(Long sessionId) {
+        this.sessionId = sessionId;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\AppointmentResponse.java
+========================================
+
+package com.medichannel.backend.dto;
+
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+
+public class AppointmentResponse {
+
+    private Long id;
+    private Long patientId;
+    private Long sessionId;
+    private Integer appointmentNumber;
+    private String status;
+    private String paymentStatus;
+    private BigDecimal amount;
+    private OffsetDateTime bookedAt;
+    private OffsetDateTime estimatedAppointmentTime;
+
+    public AppointmentResponse(
+            Long id,
+            Long patientId,
+            Long sessionId,
+            Integer appointmentNumber,
+            String status,
+            String paymentStatus,
+            BigDecimal amount,
+            OffsetDateTime bookedAt,
+            OffsetDateTime estimatedAppointmentTime) {
+
+        this.id = id;
+        this.patientId = patientId;
+        this.sessionId = sessionId;
+        this.appointmentNumber = appointmentNumber;
+        this.status = status;
+        this.paymentStatus = paymentStatus;
+        this.amount = amount;
+        this.bookedAt = bookedAt;
+        this.estimatedAppointmentTime = estimatedAppointmentTime;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getPatientId() {
+        return patientId;
+    }
+
+    public Long getSessionId() {
+        return sessionId;
+    }
+
+    public Integer getAppointmentNumber() {
+        return appointmentNumber;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public String getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public OffsetDateTime getBookedAt() {
+        return bookedAt;
+    }
+
+    public OffsetDateTime getEstimatedAppointmentTime() {
+        return estimatedAppointmentTime;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\AuditLogResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.OffsetDateTime;
+
+public class AuditLogResponse {
+
+    private Long id;
+    private Long userId;
+    private String action;
+    private OffsetDateTime eventTimestamp;
+    private String ipAddress;
+    private String details;
+
+    public AuditLogResponse(
+            Long id,
+            Long userId,
+            String action,
+            OffsetDateTime eventTimestamp,
+            String ipAddress,
+            String details) {
+
+        this.id = id;
+        this.userId = userId;
+        this.action = action;
+        this.eventTimestamp = eventTimestamp;
+        this.ipAddress = ipAddress;
+        this.details = details;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public OffsetDateTime getEventTimestamp() {
+        return eventTimestamp;
+    }
+
+    public String getIpAddress() {
+        return ipAddress;
+    }
+
+    public String getDetails() {
+        return details;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\AuthResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+public class AuthResponse {
+
+    private String token;
+    private String tokenType;
+    private Long userId;
+    private String role;
+
+    public AuthResponse(String token, Long userId, String role) {
+        this.token =[REDACTED]
+        this.tokenType =[REDACTED]
+        this.userId = userId;
+        this.role = role;
+    }
+
+    public String getToken() {
+        return token;
+    }
+
+    public String getTokenType() {
+        return tokenType;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getRole() {
+        return role;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\ConsultationRequest.java
+========================================
+
+package com.medichannel.backend.dto;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+
+public class ConsultationRequest {
+
+    @NotNull
+    @Positive
+    private Long appointmentId;
+
+    private String diagnosis;
+    private String advice;
+    private String prescription;
+    private String consultationNotes;
+
+    public ConsultationRequest() {
+    }
+
+    public Long getAppointmentId() {
+        return appointmentId;
+    }
+
+    public void setAppointmentId(Long appointmentId) {
+        this.appointmentId = appointmentId;
+    }
+
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public void setDiagnosis(String diagnosis) {
+        this.diagnosis = diagnosis;
+    }
+
+    public String getAdvice() {
+        return advice;
+    }
+
+    public void setAdvice(String advice) {
+        this.advice = advice;
+    }
+
+    public String getPrescription() {
+        return prescription;
+    }
+
+    public void setPrescription(String prescription) {
+        this.prescription = prescription;
+    }
+
+    public String getConsultationNotes() {
+        return consultationNotes;
+    }
+
+    public void setConsultationNotes(String consultationNotes) {
+        this.consultationNotes = consultationNotes;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\ConsultationResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.OffsetDateTime;
+
+public class ConsultationResponse {
+
+    private Long id;
+    private Long appointmentId;
+    private String diagnosis;
+    private String advice;
+    private String prescription;
+    private String consultationNotes;
+    private OffsetDateTime createdAt;
+
+    public ConsultationResponse(
+            Long id,
+            Long appointmentId,
+            String diagnosis,
+            String advice,
+            String prescription,
+            String consultationNotes,
+            OffsetDateTime createdAt) {
+        this.id = id;
+        this.appointmentId = appointmentId;
+        this.diagnosis = diagnosis;
+        this.advice = advice;
+        this.prescription = prescription;
+        this.consultationNotes = consultationNotes;
+        this.createdAt = createdAt;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getAppointmentId() {
+        return appointmentId;
+    }
+
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public String getAdvice() {
+        return advice;
+    }
+
+    public String getPrescription() {
+        return prescription;
+    }
+
+    public String getConsultationNotes() {
+        return consultationNotes;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\DoctorRegisterRequest.java
+========================================
+
+package com.medichannel.backend.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.Size;
+
+public class DoctorRegisterRequest {
+
+    @NotBlank
+    @Email
+    private String email;
+
+    @NotBlank
+    @Size(min = 8, max = 72)
+    private String password;
+
+    @NotBlank
+    @Size(max = 150)
+    private String displayName;
+
+    @NotNull
+    @Positive
+    private Long specialisationId;
+
+    @NotBlank
+    @Size(max = 50)
+    private String slmcNumber;
+
+    @NotBlank
+    private String qualifications;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password =[REDACTED]
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+
+    public Long getSpecialisationId() {
+        return specialisationId;
+    }
+
+    public void setSpecialisationId(Long specialisationId) {
+        this.specialisationId = specialisationId;
+    }
+
+    public String getSlmcNumber() {
+        return slmcNumber;
+    }
+
+    public void setSlmcNumber(String slmcNumber) {
+        this.slmcNumber = slmcNumber;
+    }
+
+    public String getQualifications() {
+        return qualifications;
+    }
+
+    public void setQualifications(String qualifications) {
+        this.qualifications = qualifications;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\DoctorResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+public class DoctorResponse {
+
+    private Long id;
+    private Long userId;
+    private Long specialisationId;
+    private String slmcNumber;
+    private String qualifications;
+    private String displayName;
+
+    public DoctorResponse() {
+    }
+
+    public DoctorResponse(Long id, Long userId, Long specialisationId,
+                          String slmcNumber, String qualifications,
+                          String displayName) {
+        this.id = id;
+        this.userId = userId;
+        this.specialisationId = specialisationId;
+        this.slmcNumber = slmcNumber;
+        this.qualifications = qualifications;
+        this.displayName = displayName;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public Long getSpecialisationId() {
+        return specialisationId;
+    }
+
+    public String getSlmcNumber() {
+        return slmcNumber;
+    }
+
+    public String getQualifications() {
+        return qualifications;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\FeedbackResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.OffsetDateTime;
+
+public class FeedbackResponse {
+
+    private Long id;
+    private Long appointmentId;
+    private Short rating;
+    private String comment;
+    private String status;
+    private OffsetDateTime createdAt;
+
+    public FeedbackResponse(
+            Long id,
+            Long appointmentId,
+            Short rating,
+            String comment,
+            String status,
+            OffsetDateTime createdAt) {
+        this.id = id;
+        this.appointmentId = appointmentId;
+        this.rating = rating;
+        this.comment = comment;
+        this.status = status;
+        this.createdAt = createdAt;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getAppointmentId() {
+        return appointmentId;
+    }
+
+    public Short getRating() {
+        return rating;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\LoginRequest.java
+========================================
+package com.medichannel.backend.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+
+public class LoginRequest {
+
+    @NotBlank
+    @Email
+    private String email;
+
+    @NotBlank
+    private String password;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password =[REDACTED]
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\NoticeResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.OffsetDateTime;
+
+public class NoticeResponse {
+
+    private Long id;
+    private String title;
+    private String content;
+    private OffsetDateTime createdAt;
+    private OffsetDateTime expiresAt;
+    private Boolean isPublished;
+
+    public NoticeResponse(
+            Long id,
+            String title,
+            String content,
+            OffsetDateTime createdAt,
+            OffsetDateTime expiresAt,
+            Boolean isPublished) {
+
+        this.id = id;
+        this.title = title;
+        this.content = content;
+        this.createdAt = createdAt;
+        this.expiresAt = expiresAt;
+        this.isPublished = isPublished;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public Boolean getIsPublished() {
+        return isPublished;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\NotificationResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.OffsetDateTime;
+
+public class NotificationResponse {
+
+    private Long id;
+    private Long userId;
+    private String message;
+    private String notificationType;
+    private Boolean isRead;
+    private OffsetDateTime createdAt;
+
+    public NotificationResponse(
+            Long id,
+            Long userId,
+            String message,
+            String notificationType,
+            Boolean isRead,
+            OffsetDateTime createdAt) {
+        this.id = id;
+        this.userId = userId;
+        this.message = message;
+        this.notificationType = notificationType;
+        this.isRead = isRead;
+        this.createdAt = createdAt;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public String getNotificationType() {
+        return notificationType;
+    }
+
+    public Boolean getIsRead() {
+        return isRead;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\PatientRequest.java
+========================================
+package com.medichannel.backend.dto;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+import java.time.LocalDate;
+
+public class PatientRequest {
+
+    @NotNull(message = "User ID is required")
+    private Long userId;
+
+    @NotBlank(message = "Full name is required")
+    @Size(max = 150, message = "Full name cannot exceed 150 characters")
+    private String fullName;
+
+    @NotBlank(message = "NIC hash is required")
+    @Size(max = 128, message = "NIC hash cannot exceed 128 characters")
+    private String nicHash;
+
+    @NotNull(message = "Date of birth is required")
+    private LocalDate dateOfBirth;
+
+    @NotBlank(message = "Phone is required")
+    @Size(max = 25, message = "Phone cannot exceed 25 characters")
+    private String phone;
+
+    private String address;
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getNicHash() {
+        return nicHash;
+    }
+
+    public void setNicHash(String nicHash) {
+        this.nicHash = nicHash;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\PatientResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.LocalDate;
+
+public class PatientResponse {
+
+    private Long id;
+    private Long userId;
+    private String fullName;
+    private LocalDate dateOfBirth;
+    private String phone;
+    private String address;
+
+    public PatientResponse() {
+    }
+
+    public PatientResponse(Long id, Long userId, String fullName,
+                           LocalDate dateOfBirth, String phone, String address) {
+        this.id = id;
+        this.userId = userId;
+        this.fullName = fullName;
+        this.dateOfBirth = dateOfBirth;
+        this.phone = phone;
+        this.address = address;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\RegisterRequest.java
+========================================
+
+package com.medichannel.backend.dto;
+
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.Size;
+
+import java.time.LocalDate;
+
+public class RegisterRequest {
+
+    @NotBlank
+    @Email
+    private String email;
+
+    @NotBlank
+    @Size(min = 8, max = 72)
+    private String password;
+
+    @NotBlank
+    @Size(max = 150)
+    private String fullName;
+
+    @NotBlank
+    @Size(max = 20)
+    private String nic;
+
+    @NotNull
+    @Past
+    private LocalDate dateOfBirth;
+
+    @NotBlank
+    @Size(max = 25)
+    private String phone;
+
+    private String address;
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password =[REDACTED]
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getNic() {
+        return nic;
+    }
+
+    public void setNic(String nic) {
+        this.nic = nic;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\RoomResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+public class RoomResponse {
+
+    private Long id;
+    private String roomNumber;
+    private String roomName;
+    private String locationDescription;
+    private Boolean isActive;
+
+    public RoomResponse(
+            Long id,
+            String roomNumber,
+            String roomName,
+            String locationDescription,
+            Boolean isActive) {
+
+        this.id = id;
+        this.roomNumber = roomNumber;
+        this.roomName = roomName;
+        this.locationDescription = locationDescription;
+        this.isActive = isActive;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getRoomNumber() {
+        return roomNumber;
+    }
+
+    public String getRoomName() {
+        return roomName;
+    }
+
+    public String getLocationDescription() {
+        return locationDescription;
+    }
+
+    public Boolean getIsActive() {
+        return isActive;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\SessionResponse.java
+========================================
+
+package com.medichannel.backend.dto;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+public class SessionResponse {
+
+    private Long id;
+    private Long doctorId;
+    private Long roomId;
+    private LocalDate sessionDate;
+    private LocalTime startTime;
+    private LocalTime endTime;
+    private String sessionType;
+    private Integer capacity;
+    private BigDecimal consultationFee;
+    private Integer patientDurationMinutes;
+    private Integer sessionDelay;
+    private String status;
+
+    public SessionResponse(
+            Long id,
+            Long doctorId,
+            Long roomId,
+            LocalDate sessionDate,
+            LocalTime startTime,
+            LocalTime endTime,
+            String sessionType,
+            Integer capacity,
+            BigDecimal consultationFee,
+            Integer patientDurationMinutes,
+            Integer sessionDelay,
+            String status) {
+
+        this.id = id;
+        this.doctorId = doctorId;
+        this.roomId = roomId;
+        this.sessionDate = sessionDate;
+        this.startTime = startTime;
+        this.endTime = endTime;
+        this.sessionType = sessionType;
+        this.capacity = capacity;
+        this.consultationFee = consultationFee;
+        this.patientDurationMinutes = patientDurationMinutes;
+        this.sessionDelay = sessionDelay;
+        this.status = status;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getDoctorId() {
+        return doctorId;
+    }
+
+    public Long getRoomId() {
+        return roomId;
+    }
+
+    public LocalDate getSessionDate() {
+        return sessionDate;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public String getSessionType() {
+        return sessionType;
+    }
+
+    public Integer getCapacity() {
+        return capacity;
+    }
+
+    public BigDecimal getConsultationFee() {
+        return consultationFee;
+    }
+
+    public Integer getPatientDurationMinutes() {
+        return patientDurationMinutes;
+    }
+
+    public Integer getSessionDelay() {
+        return sessionDelay;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\SpecialisationResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+public class SpecialisationResponse {
+
+    private Long id;
+    private String name;
+    private String description;
+
+    public SpecialisationResponse() {
+    }
+
+    public SpecialisationResponse(Long id, String name, String description) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\dto\UserResponse.java
+========================================
+package com.medichannel.backend.dto;
+
+import java.time.OffsetDateTime;
+
+public class UserResponse {
+
+    private Long id;
+    private String emailHash;
+    private String role;
+    private String status;
+    private OffsetDateTime createdAt;
+
+    public UserResponse() {
+    }
+
+    public UserResponse(Long id, String emailHash, String role,
+                        String status, OffsetDateTime createdAt) {
+        this.id = id;
+        this.emailHash = emailHash;
+        this.role = role;
+        this.status = status;
+        this.createdAt = createdAt;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getEmailHash() {
+        return emailHash;
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Appointment.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "appointments")
+public class Appointment {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "patient_id", nullable = false)
+    private Long patientId;
+
+    @Column(name = "session_id", nullable = false)
+    private Long sessionId;
+
+    @Column(name = "appointment_number", nullable = false)
+    private Integer appointmentNumber;
+
+    @Column(nullable = false, length = 20)
+    private String status;
+
+    @Column(name = "payment_status", nullable = false, length = 20)
+    private String paymentStatus;
+
+    @Column(name = "amount", nullable = false, precision = 10, scale = 2)
+    private BigDecimal amount;
+
+    @Column(name = "booked_at")
+    private OffsetDateTime bookedAt;
+
+    public Appointment() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getPatientId() {
+        return patientId;
+    }
+
+    public void setPatientId(Long patientId) {
+        this.patientId = patientId;
+    }
+
+    public Long getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(Long sessionId) {
+        this.sessionId = sessionId;
+    }
+
+    public Integer getAppointmentNumber() {
+        return appointmentNumber;
+    }
+
+    public void setAppointmentNumber(Integer appointmentNumber) {
+        this.appointmentNumber = appointmentNumber;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getPaymentStatus() {
+        return paymentStatus;
+    }
+
+    public void setPaymentStatus(String paymentStatus) {
+        this.paymentStatus = paymentStatus;
+    }
+
+    public BigDecimal getAmount() {
+        return amount;
+    }
+
+    public void setAmount(BigDecimal amount) {
+        this.amount = amount;
+    }
+
+    public OffsetDateTime getBookedAt() {
+        return bookedAt;
+    }
+
+    public void setBookedAt(OffsetDateTime bookedAt) {
+        this.bookedAt = bookedAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\AuditLog.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "audit_logs")
+public class AuditLog {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "user_id")
+    private Long userId;
+
+    @Column(nullable = false, length = 150)
+    private String action;
+
+    @Column(name = "event_timestamp")
+    private OffsetDateTime eventTimestamp;
+
+    @Column(name = "ip_address", columnDefinition = "inet")
+    private String ipAddress;
+
+    @Column(columnDefinition = "jsonb")
+    private String details;
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getAction() {
+        return action;
+    }
+
+    public OffsetDateTime getEventTimestamp() {
+        return eventTimestamp;
+    }
+
+    public String getIpAddress() {
+        return ipAddress;
+    }
+
+    public String getDetails() {
+        return details;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public void setAction(String action) {
+        this.action = action;
+    }
+
+    public void setEventTimestamp(OffsetDateTime eventTimestamp) {
+        this.eventTimestamp = eventTimestamp;
+    }
+
+    public void setIpAddress(String ipAddress) {
+        this.ipAddress = ipAddress;
+    }
+
+    public void setDetails(String details) {
+        this.details = details;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Consultation.java
+========================================
+
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "consultations")
+public class Consultation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "appointment_id", nullable = false, unique = true)
+    private Long appointmentId;
+
+    @Column(columnDefinition = "text")
+    private String diagnosis;
+
+    @Column(columnDefinition = "text")
+    private String advice;
+
+    @Column(columnDefinition = "text")
+    private String prescription;
+
+    @Column(name = "consultation_notes", columnDefinition = "text")
+    private String consultationNotes;
+
+    @Column(name = "created_at")
+    private OffsetDateTime createdAt;
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getAppointmentId() {
+        return appointmentId;
+    }
+
+    public String getDiagnosis() {
+        return diagnosis;
+    }
+
+    public String getAdvice() {
+        return advice;
+    }
+
+    public String getPrescription() {
+        return prescription;
+    }
+
+    public String getConsultationNotes() {
+        return consultationNotes;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setAppointmentId(Long appointmentId) {
+        this.appointmentId = appointmentId;
+    }
+
+    public void setDiagnosis(String diagnosis) {
+        this.diagnosis = diagnosis;
+    }
+
+    public void setAdvice(String advice) {
+        this.advice = advice;
+    }
+
+    public void setPrescription(String prescription) {
+        this.prescription = prescription;
+    }
+
+    public void setConsultationNotes(String consultationNotes) {
+        this.consultationNotes = consultationNotes;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Doctor.java
+========================================
+
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "doctors")
+public class Doctor {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "user_id")
+    private Long userId;
+
+    @Column(name = "specialisation_id")
+    private Long specialisationId;
+
+    @Column(name = "slmc_number")
+    private String slmcNumber;
+
+    @Column(name = "qualifications")
+    private String qualifications;
+
+    @Column(name = "display_name")
+    private String displayName;
+
+    public Doctor() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public Long getSpecialisationId() {
+        return specialisationId;
+    }
+
+    public void setSpecialisationId(Long specialisationId) {
+        this.specialisationId = specialisationId;
+    }
+
+    public String getSlmcNumber() {
+        return slmcNumber;
+    }
+
+    public void setSlmcNumber(String slmcNumber) {
+        this.slmcNumber = slmcNumber;
+    }
+
+    public String getQualifications() {
+        return qualifications;
+    }
+
+    public void setQualifications(String qualifications) {
+        this.qualifications = qualifications;
+    }
+
+    public String getDisplayName() {
+        return displayName;
+    }
+
+    public void setDisplayName(String displayName) {
+        this.displayName = displayName;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Feedback.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "feedback")
+public class Feedback {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "appointment_id", nullable = false)
+    private Long appointmentId;
+
+    @Column(nullable = false)
+    private Short rating;
+
+    @Column(columnDefinition = "text")
+    private String comment;
+
+    @Column(length = 20)
+    private String status;
+
+    @Column(name = "created_at")
+    private OffsetDateTime createdAt;
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getAppointmentId() {
+        return appointmentId;
+    }
+
+    public Short getRating() {
+        return rating;
+    }
+
+    public String getComment() {
+        return comment;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setAppointmentId(Long appointmentId) {
+        this.appointmentId = appointmentId;
+    }
+
+    public void setRating(Short rating) {
+        this.rating = rating;
+    }
+
+    public void setComment(String comment) {
+        this.comment = comment;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Notice.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "notices")
+public class Notice {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, length = 200)
+    private String title;
+
+    @Column(nullable = false, columnDefinition = "text")
+    private String content;
+
+    @Column(name = "created_at")
+    private OffsetDateTime createdAt;
+
+    @Column(name = "expires_at")
+    private OffsetDateTime expiresAt;
+
+    @Column(name = "is_published")
+    private Boolean isPublished;
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getContent() {
+        return content;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public OffsetDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public Boolean getIsPublished() {
+        return isPublished;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setContent(String content) {
+        this.content = content;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setExpiresAt(OffsetDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+
+    public void setIsPublished(Boolean isPublished) {
+        this.isPublished = isPublished;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Notification.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "notifications")
+public class Notification {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "user_id")
+    private Long userId;
+
+    @Column(columnDefinition = "text")
+    private String message;
+
+    @Column(name = "notification_type")
+    private String notificationType;
+
+    @Column(name = "is_read")
+    private Boolean isRead;
+
+    @Column(name = "created_at")
+    private OffsetDateTime createdAt;
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public String getMessage() {
+        return message;
+    }
+
+    public String getNotificationType() {
+        return notificationType;
+    }
+
+    public Boolean getIsRead() {
+        return isRead;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+    }
+
+    public void setNotificationType(String notificationType) {
+        this.notificationType = notificationType;
+    }
+
+    public void setIsRead(Boolean isRead) {
+        this.isRead = isRead;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Patient.java
+========================================
+
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.LocalDate;
+
+@Entity
+@Table(name = "patients")
+public class Patient {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "user_id", nullable = false, unique = true)
+    private Long userId;
+
+    @Column(name = "full_name", nullable = false, length = 150)
+    private String fullName;
+
+    @Column(name = "nic_hash", nullable = false, unique = true, length = 128)
+    private String nicHash;
+
+    @Column(name = "date_of_birth", nullable = false)
+    private LocalDate dateOfBirth;
+
+    @Column(name = "phone", nullable = false, length = 25)
+    private String phone;
+
+    @Column(name = "address")
+    private String address;
+
+    public Patient() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public Long getUserId() {
+        return userId;
+    }
+
+    public void setUserId(Long userId) {
+        this.userId = userId;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getNicHash() {
+        return nicHash;
+    }
+
+    public void setNicHash(String nicHash) {
+        this.nicHash = nicHash;
+    }
+
+    public LocalDate getDateOfBirth() {
+        return dateOfBirth;
+    }
+
+    public void setDateOfBirth(LocalDate dateOfBirth) {
+        this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getPhone() {
+        return phone;
+    }
+
+    public void setPhone(String phone) {
+        this.phone = phone;
+    }
+
+    public String getAddress() {
+        return address;
+    }
+
+    public void setAddress(String address) {
+        this.address = address;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Room.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "rooms")
+public class Room {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "room_number")
+    private String roomNumber;
+
+    @Column(name = "room_name")
+    private String roomName;
+
+    @Column(name = "location_description")
+    private String locationDescription;
+
+    @Column(name = "is_active")
+    private Boolean isActive;
+
+    public Room() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getRoomNumber() {
+        return roomNumber;
+    }
+
+    public String getRoomName() {
+        return roomName;
+    }
+
+    public String getLocationDescription() {
+        return locationDescription;
+    }
+
+    public Boolean getIsActive() {
+        return isActive;
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Session.java
+========================================
+
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+@Entity
+@Table(name = "sessions")
+public class Session {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "doctor_id")
+    private Long doctorId;
+
+    @Column(name = "room_id")
+    private Long roomId;
+
+    @Column(name = "session_date")
+    private LocalDate sessionDate;
+
+    @Column(name = "start_time")
+    private LocalTime startTime;
+
+    @Column(name = "end_time")
+    private LocalTime endTime;
+
+    @Column(name = "session_type")
+    private String sessionType;
+
+    private Integer capacity;
+
+    @Column(name = "consultation_fee")
+    private BigDecimal consultationFee;
+
+    @Column(name = "patient_duration_minutes")
+    private Integer patientDurationMinutes;
+
+    @Column(name = "session_delay")
+    private Integer sessionDelay;
+
+    private String status;
+
+    public Session() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public Long getDoctorId() {
+        return doctorId;
+    }
+
+    public Long getRoomId() {
+        return roomId;
+    }
+
+    public LocalDate getSessionDate() {
+        return sessionDate;
+    }
+
+    public LocalTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalTime getEndTime() {
+        return endTime;
+    }
+
+    public String getSessionType() {
+        return sessionType;
+    }
+
+    public Integer getCapacity() {
+        return capacity;
+    }
+
+    public BigDecimal getConsultationFee() {
+        return consultationFee;
+    }
+
+    public Integer getPatientDurationMinutes() {
+        return patientDurationMinutes;
+    }
+
+    public Integer getSessionDelay() {
+        return sessionDelay;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\Specialisation.java
+========================================
+
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "specialisations")
+public class Specialisation {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "description")
+    private String description;
+
+    public Specialisation() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\TokenBlacklist.java
+========================================
+
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "token_blacklist")
+public class TokenBlacklist {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "token_hash", nullable = false, unique = true, length = 64)
+    private String tokenHash;
+
+    @Column(name = "expires_at", nullable = false)
+    private OffsetDateTime expiresAt;
+
+    @Column(name = "created_at", nullable = false)
+    private OffsetDateTime createdAt;
+
+    public TokenBlacklist() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTokenHash() {
+        return tokenHash;
+    }
+
+    public void setTokenHash(String tokenHash) {
+        this.tokenHash =[REDACTED]
+    }
+
+    public OffsetDateTime getExpiresAt() {
+        return expiresAt;
+    }
+
+    public void setExpiresAt(OffsetDateTime expiresAt) {
+        this.expiresAt = expiresAt;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\entity\User.java
+========================================
+package com.medichannel.backend.entity;
+
+import jakarta.persistence.*;
+import java.time.OffsetDateTime;
+
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private Long id;
+
+    @Column(name = "email_hash", length = 128)
+    private String emailHash;
+
+    @Column(name = "password_hash")
+    private String passwordHash;
+
+    @Column(name = "role", length = 20)
+    private String role;
+
+    @Column(name = "status", length = 20)
+    private String status;
+
+    @Column(name = "created_at")
+    private OffsetDateTime createdAt;
+
+    @Column(name = "failed_login_attempts", nullable = false)
+    private int failedLoginAttempts = 0;
+
+    @Column(name = "locked_until")
+    private OffsetDateTime lockedUntil;
+
+    public User() {
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getEmailHash() {
+        return emailHash;
+    }
+
+    public void setEmailHash(String emailHash) {
+        this.emailHash = emailHash;
+    }
+
+    public String getPasswordHash() {
+        return passwordHash;
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash =[REDACTED]
+    }
+
+    public String getRole() {
+        return role;
+    }
+
+    public void setRole(String role) {
+        this.role = role;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public OffsetDateTime getCreatedAt() {
+        return createdAt;
+    }
+
+    public void setCreatedAt(OffsetDateTime createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public int getFailedLoginAttempts() {
+    return failedLoginAttempts;
+}
+
+public void setFailedLoginAttempts(int failedLoginAttempts) {
+    this.failedLoginAttempts = failedLoginAttempts;
+}
+
+public OffsetDateTime getLockedUntil() {
+    return lockedUntil;
+}
+
+public void setLockedUntil(OffsetDateTime lockedUntil) {
+    this.lockedUntil = lockedUntil;
+}
+    
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\AppointmentRepository.java
+========================================
+
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Appointment;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
+
+    long countBySessionIdAndStatusIn(Long sessionId, List<String> statuses);
+
+    boolean existsByPatientIdAndSessionIdAndStatusIn(
+            Long patientId,
+            Long sessionId,
+            List<String> statuses
+    );
+
+    List<Appointment> findByPatientId(Long patientId);
+
+    Optional<Appointment> findByIdAndPatientId(Long id, Long patientId);
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT a FROM Appointment a WHERE a.id = :id")
+    Optional<Appointment> findByIdForUpdate(@Param("id") Long id);
+
+    @Query("SELECT COALESCE(MAX(a.appointmentNumber), 0) FROM Appointment a WHERE a.sessionId = :sessionId")
+    Integer findLastAppointmentNumber(@Param("sessionId") Long sessionId);
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\AuditLogRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.AuditLog;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface AuditLogRepository extends JpaRepository<AuditLog, Long> {
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\ConsultationRepository.java
+========================================
+
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Consultation;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface ConsultationRepository extends JpaRepository<Consultation, Long> {
+
+    Optional<Consultation> findByAppointmentId(Long appointmentId);
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\DoctorRepository.java
+========================================
+
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Doctor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
+
+    Optional<Doctor> findByUserId(Long userId);
+
+    boolean existsBySlmcNumber(String slmcNumber);
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\FeedbackRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Feedback;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface FeedbackRepository extends JpaRepository<Feedback, Long> {
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\NoticeRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Notice;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface NoticeRepository extends JpaRepository<Notice, Long> {
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\NotificationRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Notification;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface NotificationRepository extends JpaRepository<Notification, Long> {
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\PatientRepository.java
+========================================
+
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Patient;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface PatientRepository extends JpaRepository<Patient, Long> {
+
+    boolean existsByUserId(Long userId);
+
+    boolean existsByNicHash(String nicHash);
+
+    Optional<Patient> findByUserId(Long userId);
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\RoomRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Room;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface RoomRepository extends JpaRepository<Room, Long> {
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\SessionRepository.java
+========================================
+
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Session;
+import jakarta.persistence.LockModeType;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface SessionRepository extends JpaRepository<Session, Long> {
+
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("SELECT s FROM Session s WHERE s.id = :id")
+    Optional<Session> findByIdForUpdate(@Param("id") Long id);
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\SpecialisationRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.Specialisation;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface SpecialisationRepository extends JpaRepository<Specialisation, Long> {
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\TokenBlacklistRepository.java
+========================================
+
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.TokenBlacklist;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface TokenBlacklistRepository
+        extends JpaRepository<TokenBlacklist, Long> {
+
+    boolean existsByTokenHash(String tokenHash);
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\repository\UserRepository.java
+========================================
+package com.medichannel.backend.repository;
+
+import com.medichannel.backend.entity.User;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+
+@Repository
+public interface UserRepository extends JpaRepository<User, Long> {
+
+    Optional<User> findByEmailHash(String emailHash);
+
+    boolean existsByEmailHash(String emailHash);
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\AppointmentService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.AppointmentRequest;
+import com.medichannel.backend.dto.AppointmentResponse;
+import com.medichannel.backend.entity.Appointment;
+import com.medichannel.backend.entity.Doctor;
+import com.medichannel.backend.entity.Patient;
+import com.medichannel.backend.entity.Session;
+import com.medichannel.backend.repository.AppointmentRepository;
+import com.medichannel.backend.repository.DoctorRepository;
+import com.medichannel.backend.repository.PatientRepository;
+import com.medichannel.backend.repository.SessionRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.util.List;
+
+@Service
+public class AppointmentService {
+
+    private static final ZoneId SRI_LANKA =
+            ZoneId.of("Asia/Colombo");
+
+    private static final List<String> CAPACITY_STATUSES =
+            List.of(
+                    "BOOKED",
+                    "CONFIRMED",
+                    "ARRIVED",
+                    "IN_CONSULTATION",
+                    "COMPLETED",
+                    "NO_SHOW"
+            );
+
+    private static final List<String> ACTIVE_STATUSES =
+            List.of(
+                    "BOOKED",
+                    "CONFIRMED",
+                    "ARRIVED",
+                    "IN_CONSULTATION"
+            );
+
+    private final AppointmentRepository appointmentRepository;
+    private final PatientRepository patientRepository;
+    private final SessionRepository sessionRepository;
+    private final DoctorRepository doctorRepository;
+
+    public AppointmentService(
+            AppointmentRepository appointmentRepository,
+            PatientRepository patientRepository,
+            SessionRepository sessionRepository,
+            DoctorRepository doctorRepository) {
+
+        this.appointmentRepository = appointmentRepository;
+        this.patientRepository = patientRepository;
+        this.sessionRepository = sessionRepository;
+        this.doctorRepository = doctorRepository;
+    }
+
+    public List<AppointmentResponse> getAppointmentsForPatient(Long userId) {
+
+        Patient patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Patient not found"
+                ));
+
+        return appointmentRepository.findByPatientId(patient.getId())
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    @Transactional
+    public AppointmentResponse createAppointment(
+            AppointmentRequest request,
+            Long userId) {
+
+        Patient patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Patient not found"
+                ));
+
+        Session session = sessionRepository.findByIdForUpdate(
+                        request.getSessionId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Session not found"
+                ));
+
+        if (!"SCHEDULED".equalsIgnoreCase(session.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Session is not available"
+            );
+        }
+
+        LocalDateTime sessionStart = LocalDateTime.of(
+                session.getSessionDate(),
+                session.getStartTime()
+        );
+
+        LocalDateTime now = LocalDateTime.now(SRI_LANKA);
+
+        int cutoffMinutes;
+
+        if ("IN_PERSON".equalsIgnoreCase(session.getSessionType())) {
+            cutoffMinutes = 60;
+        } else if ("ONLINE".equalsIgnoreCase(session.getSessionType())) {
+            cutoffMinutes = 30;
+        } else {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid session type"
+            );
+        }
+
+        if (!now.isBefore(sessionStart.minusMinutes(cutoffMinutes))) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Booking deadline has passed"
+            );
+        }
+
+        long bookedCount =
+                appointmentRepository.countBySessionIdAndStatusIn(
+                        session.getId(),
+                        CAPACITY_STATUSES
+                );
+
+        if (bookedCount >= session.getCapacity()) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Session is fully booked"
+            );
+        }
+
+        boolean alreadyBooked =
+                appointmentRepository.existsByPatientIdAndSessionIdAndStatusIn(
+                        patient.getId(),
+                        session.getId(),
+                        ACTIVE_STATUSES
+                );
+
+        if (alreadyBooked) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Patient already has an active appointment for this session"
+            );
+        }
+
+        Integer lastNumber =
+                appointmentRepository.findLastAppointmentNumber(
+                        session.getId()
+                );
+
+        Appointment appointment = new Appointment();
+
+        appointment.setPatientId(patient.getId());
+        appointment.setSessionId(session.getId());
+        appointment.setAppointmentNumber(lastNumber + 1);
+        appointment.setStatus("BOOKED");
+        appointment.setPaymentStatus("PENDING");
+        appointment.setAmount(session.getConsultationFee());
+        appointment.setBookedAt(OffsetDateTime.now(SRI_LANKA));
+
+        Appointment saved = appointmentRepository.save(appointment);
+
+        return convertToResponse(saved);
+    }
+
+    @Transactional
+    public AppointmentResponse cancelAppointment(
+            Long appointmentId,
+            Long userId) {
+
+        Patient patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Patient not found"
+                ));
+
+        // Lock the appointment before checking and updating it
+        Appointment appointment =
+                appointmentRepository.findByIdForUpdate(appointmentId)
+                        .orElseThrow(() -> new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Appointment not found"
+                        ));
+
+        // Make sure this appointment belongs to the logged-in patient
+        if (!patient.getId().equals(appointment.getPatientId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Appointment not found"
+            );
+        }
+
+        if (!"PENDING".equalsIgnoreCase(appointment.getPaymentStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Only unpaid appointments can be cancelled"
+            );
+        }
+
+        if (!"BOOKED".equalsIgnoreCase(appointment.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "This appointment cannot be cancelled"
+            );
+        }
+
+        Session session = sessionRepository.findById(
+                        appointment.getSessionId())
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Session not found"
+                ));
+
+        LocalDateTime sessionStart = LocalDateTime.of(
+                session.getSessionDate(),
+                session.getStartTime()
+        );
+
+        LocalDateTime cancellationDeadline =
+                sessionStart.minusHours(3);
+
+        LocalDateTime now = LocalDateTime.now(SRI_LANKA);
+
+        if (!now.isBefore(cancellationDeadline)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Cancellation is allowed only at least 3 hours before the session"
+            );
+        }
+
+        appointment.setStatus("CANCELLED");
+
+        Appointment updated = appointmentRepository.save(appointment);
+
+        return convertToResponse(updated);
+    }
+
+    // Doctor marks a physical appointment as ARRIVED
+    @Transactional
+    public AppointmentResponse markArrived(
+            Long appointmentId,
+            Long userId) {
+
+        Appointment appointment =
+                getDoctorAppointmentForUpdate(appointmentId, userId);
+
+        Session session = getSession(appointment.getSessionId());
+
+        if (!"IN_PERSON".equalsIgnoreCase(session.getSessionType())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "ARRIVED status is only for physical appointments"
+            );
+        }
+
+        if (!"BOOKED".equalsIgnoreCase(appointment.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Only booked appointments can be marked as arrived"
+            );
+        }
+
+        appointment.setStatus("ARRIVED");
+
+        return convertToResponse(
+                appointmentRepository.save(appointment)
+        );
+    }
+
+    // Doctor starts a consultation
+    @Transactional
+    public AppointmentResponse startConsultation(
+            Long appointmentId,
+            Long userId) {
+
+        Appointment appointment =
+                getDoctorAppointmentForUpdate(appointmentId, userId);
+
+        Session session = getSession(appointment.getSessionId());
+
+        String currentStatus = appointment.getStatus();
+        String sessionType = session.getSessionType();
+
+        if ("IN_PERSON".equalsIgnoreCase(sessionType)) {
+
+            if (!"ARRIVED".equalsIgnoreCase(currentStatus)) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Physical appointment must be marked ARRIVED first"
+                );
+            }
+
+        } else if ("ONLINE".equalsIgnoreCase(sessionType)) {
+
+            if (!"BOOKED".equalsIgnoreCase(currentStatus)) {
+                throw new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST,
+                        "Online appointment must be BOOKED before consultation"
+                );
+            }
+
+        } else {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid session type"
+            );
+        }
+
+        appointment.setStatus("IN_CONSULTATION");
+
+        return convertToResponse(
+                appointmentRepository.save(appointment)
+        );
+    }
+
+    // Doctor completes the consultation
+    @Transactional
+    public AppointmentResponse completeConsultation(
+            Long appointmentId,
+            Long userId) {
+
+        Appointment appointment =
+                getDoctorAppointmentForUpdate(appointmentId, userId);
+
+        if (!"IN_CONSULTATION".equalsIgnoreCase(appointment.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Only ongoing consultations can be completed"
+            );
+        }
+
+        appointment.setStatus("COMPLETED");
+
+        return convertToResponse(
+                appointmentRepository.save(appointment)
+        );
+    }
+
+    // Checks whether the appointment belongs to this doctor
+    private Appointment getDoctorAppointmentForUpdate(
+            Long appointmentId,
+            Long userId) {
+
+        Doctor doctor = doctorRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Doctor not found"
+                ));
+
+        Appointment appointment =
+                appointmentRepository.findByIdForUpdate(appointmentId)
+                        .orElseThrow(() -> new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Appointment not found"
+                        ));
+
+        Session session = getSession(appointment.getSessionId());
+
+        if (!doctor.getId().equals(session.getDoctorId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "You are not authorized to update this appointment"
+            );
+        }
+
+        return appointment;
+    }
+
+    private Session getSession(Long sessionId) {
+
+        return sessionRepository.findById(sessionId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Session not found"
+                ));
+    }
+
+    private AppointmentResponse convertToResponse(
+            Appointment appointment) {
+
+        Session session = getSession(appointment.getSessionId());
+
+        int patientDuration = session.getPatientDurationMinutes();
+        int sessionDelay = session.getSessionDelay();
+
+        long minutesToAdd =
+                (long) (appointment.getAppointmentNumber() - 1)
+                        * patientDuration
+                        + sessionDelay;
+
+        LocalDateTime sessionStart = LocalDateTime.of(
+                session.getSessionDate(),
+                session.getStartTime()
+        );
+
+        OffsetDateTime estimatedAppointmentTime =
+                sessionStart.plusMinutes(minutesToAdd)
+                        .atZone(SRI_LANKA)
+                        .toOffsetDateTime();
+
+        return new AppointmentResponse(
+                appointment.getId(),
+                appointment.getPatientId(),
+                appointment.getSessionId(),
+                appointment.getAppointmentNumber(),
+                appointment.getStatus(),
+                appointment.getPaymentStatus(),
+                appointment.getAmount(),
+                appointment.getBookedAt(),
+                estimatedAppointmentTime
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\AuditLogService.java
+========================================
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.AuditLogResponse;
+import com.medichannel.backend.entity.AuditLog;
+import com.medichannel.backend.repository.AuditLogRepository;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class AuditLogService {
+
+    private final AuditLogRepository auditLogRepository;
+
+    public AuditLogService(AuditLogRepository auditLogRepository) {
+        this.auditLogRepository = auditLogRepository;
+    }
+
+    public List<AuditLogResponse> getAllAuditLogs() {
+
+        return auditLogRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    private AuditLogResponse convertToResponse(AuditLog auditLog) {
+
+        return new AuditLogResponse(
+                auditLog.getId(),
+                auditLog.getUserId(),
+                auditLog.getAction(),
+                auditLog.getEventTimestamp(),
+                auditLog.getIpAddress(),
+                auditLog.getDetails()
+        );
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\AuthService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.AuthResponse;
+import com.medichannel.backend.dto.LoginRequest;
+import com.medichannel.backend.dto.RegisterRequest;
+
+import com.medichannel.backend.entity.User;
+import com.medichannel.backend.entity.Patient;
+
+import com.medichannel.backend.repository.UserRepository;
+import com.medichannel.backend.repository.PatientRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+
+@Service
+public class AuthService {
+
+    private static final int MAX_FAILED_ATTEMPTS = 5;
+    private static final int LOCK_DURATION_MINUTES = 15;
+
+    private final UserRepository userRepository;
+    private final PatientRepository patientRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final EmailHashService emailHashService;
+    private final NicHashService nicHashService;
+    private final JwtService jwtService;
+    private final TokenBlacklistService tokenBlacklistService;
+
+    public AuthService(
+            UserRepository userRepository,
+            PatientRepository patientRepository,
+            PasswordEncoder passwordEncoder,
+            EmailHashService emailHashService,
+            NicHashService nicHashService,
+            JwtService jwtService,
+            TokenBlacklistService tokenBlacklistService
+    ) {
+        this.userRepository = userRepository;
+        this.patientRepository = patientRepository;
+        this.passwordEncoder =[REDACTED]
+        this.emailHashService = emailHashService;
+        this.nicHashService = nicHashService;
+        this.jwtService = jwtService;
+        this.tokenBlacklistService =[REDACTED]
+    }
+
+    // PATIENT REGISTRATION
+    @Transactional
+    public AuthResponse register(RegisterRequest request) {
+
+        String emailHash =
+                emailHashService.hashEmail(request.getEmail());
+
+        String nicHash =
+                nicHashService.hashNic(request.getNic());
+
+        if (userRepository.existsByEmailHash(emailHash)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Email already registered"
+            );
+        }
+
+        if (patientRepository.existsByNicHash(nicHash)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "NIC already registered"
+            );
+        }
+
+        User user = new User();
+        user.setEmailHash(emailHash);
+        user.setPasswordHash(
+                passwordEncoder.encode(request.getPassword())
+        );
+        user.setRole("PATIENT");
+        user.setStatus("ACTIVE");
+        user.setCreatedAt(OffsetDateTime.now());
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
+
+        User savedUser = userRepository.saveAndFlush(user);
+
+        Patient patient = new Patient();
+        patient.setUserId(savedUser.getId());
+        patient.setFullName(request.getFullName());
+        patient.setNicHash(nicHash);
+        patient.setDateOfBirth(request.getDateOfBirth());
+        patient.setPhone(request.getPhone());
+        patient.setAddress(request.getAddress());
+
+        patientRepository.save(patient);
+
+        String token =[REDACTED]
+                savedUser.getId(),
+                savedUser.getRole()
+        );
+
+        return new AuthResponse(
+                token,
+                savedUser.getId(),
+                savedUser.getRole()
+        );
+    }
+
+    // USER LOGIN WITH FAILED LOGIN PROTECTION
+    @Transactional(noRollbackFor = ResponseStatusException.class)
+    public AuthResponse login(LoginRequest request) {
+
+        String emailHash =
+                emailHashService.hashEmail(request.getEmail());
+
+        User user = userRepository.findByEmailHash(emailHash)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.UNAUTHORIZED,
+                        "Invalid email or password"
+                ));
+
+        OffsetDateTime now = OffsetDateTime.now();
+
+        if (user.getLockedUntil() != null) {
+
+            if (user.getLockedUntil().isAfter(now)) {
+                throw new ResponseStatusException(
+                        HttpStatus.LOCKED,
+                        "Account is temporarily locked. Try again later."
+                );
+            }
+
+            user.setLockedUntil(null);
+            user.setFailedLoginAttempts(0);
+            userRepository.saveAndFlush(user);
+        }
+
+        if (!"ACTIVE".equals(user.getStatus())) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Account is not active"
+            );
+        }
+
+        boolean passwordCorrect =[REDACTED]
+                request.getPassword(),
+                user.getPasswordHash()
+        );
+
+        if (!passwordCorrect) {
+
+            int attempts = user.getFailedLoginAttempts() + 1;
+            user.setFailedLoginAttempts(attempts);
+
+            if (attempts >= MAX_FAILED_ATTEMPTS) {
+
+                user.setLockedUntil(
+                        now.plusMinutes(LOCK_DURATION_MINUTES)
+                );
+
+                userRepository.saveAndFlush(user);
+
+                throw new ResponseStatusException(
+                        HttpStatus.LOCKED,
+                        "Too many failed attempts. Account locked for 15 minutes."
+                );
+            }
+
+            userRepository.saveAndFlush(user);
+
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Invalid email or password"
+            );
+        }
+
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
+        userRepository.saveAndFlush(user);
+
+        String token =[REDACTED]
+                user.getId(),
+                user.getRole()
+        );
+
+        return new AuthResponse(
+                token,
+                user.getId(),
+                user.getRole()
+        );
+    }
+
+    // USER LOGOUT
+    @Transactional
+    public void logout(String token) {
+
+        OffsetDateTime expiresAt = OffsetDateTime.ofInstant(
+                jwtService.extractExpiration(token),
+                ZoneOffset.UTC
+        );
+
+        tokenBlacklistService.blacklistToken(
+                token,
+                expiresAt
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\ConsultationService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.ConsultationRequest;
+import com.medichannel.backend.dto.ConsultationResponse;
+import com.medichannel.backend.entity.Consultation;
+import com.medichannel.backend.repository.ConsultationRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.OffsetDateTime;
+
+@Service
+public class ConsultationService {
+
+    private final ConsultationRepository consultationRepository;
+    private final AppointmentService appointmentService;
+
+    public ConsultationService(
+            ConsultationRepository consultationRepository,
+            AppointmentService appointmentService) {
+
+        this.consultationRepository = consultationRepository;
+        this.appointmentService = appointmentService;
+    }
+
+    @Transactional
+    public ConsultationResponse completeConsultation(
+            ConsultationRequest request,
+            Long userId) {
+
+        if (consultationRepository.findByAppointmentId(
+                request.getAppointmentId()).isPresent()) {
+
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Consultation already exists for this appointment"
+            );
+        }
+
+        // Verify doctor ownership and complete the appointment.
+        // Both operations participate in the same transaction.
+        appointmentService.completeConsultation(
+                request.getAppointmentId(),
+                userId
+        );
+
+        Consultation consultation = new Consultation();
+
+        consultation.setAppointmentId(request.getAppointmentId());
+        consultation.setDiagnosis(request.getDiagnosis());
+        consultation.setAdvice(request.getAdvice());
+        consultation.setPrescription(request.getPrescription());
+        consultation.setConsultationNotes(request.getConsultationNotes());
+        consultation.setCreatedAt(OffsetDateTime.now());
+
+        Consultation saved = consultationRepository.save(consultation);
+
+        return convertToResponse(saved);
+    }
+
+    private ConsultationResponse convertToResponse(
+            Consultation consultation) {
+
+        return new ConsultationResponse(
+                consultation.getId(),
+                consultation.getAppointmentId(),
+                consultation.getDiagnosis(),
+                consultation.getAdvice(),
+                consultation.getPrescription(),
+                consultation.getConsultationNotes(),
+                consultation.getCreatedAt()
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\DoctorService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.DoctorRegisterRequest;
+import com.medichannel.backend.dto.DoctorResponse;
+import com.medichannel.backend.entity.Doctor;
+import com.medichannel.backend.entity.User;
+import com.medichannel.backend.repository.DoctorRepository;
+import com.medichannel.backend.repository.SpecialisationRepository;
+import com.medichannel.backend.repository.UserRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.util.List;
+
+@Service
+public class DoctorService {
+
+    private final DoctorRepository doctorRepository;
+    private final UserRepository userRepository;
+    private final SpecialisationRepository specialisationRepository;
+    private final PasswordEncoder passwordEncoder;
+    private final EmailHashService emailHashService;
+
+    public DoctorService(
+            DoctorRepository doctorRepository,
+            UserRepository userRepository,
+            SpecialisationRepository specialisationRepository,
+            PasswordEncoder passwordEncoder,
+            EmailHashService emailHashService
+    ) {
+        this.doctorRepository = doctorRepository;
+        this.userRepository = userRepository;
+        this.specialisationRepository = specialisationRepository;
+        this.passwordEncoder =[REDACTED]
+        this.emailHashService = emailHashService;
+    }
+
+    public List<DoctorResponse> getAllDoctors() {
+        return doctorRepository.findAll()
+                .stream()
+                .map(doctor -> new DoctorResponse(
+                        doctor.getId(),
+                        doctor.getUserId(),
+                        doctor.getSpecialisationId(),
+                        doctor.getSlmcNumber(),
+                        doctor.getQualifications(),
+                        doctor.getDisplayName()
+                ))
+                .toList();
+    }
+
+    @Transactional
+    public DoctorResponse createDoctor(DoctorRegisterRequest request) {
+
+        String emailHash =
+                emailHashService.hashEmail(request.getEmail());
+
+        if (userRepository.existsByEmailHash(emailHash)) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "Email already registered"
+            );
+        }
+
+        if (doctorRepository.existsBySlmcNumber(request.getSlmcNumber())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "SLMC number already registered"
+            );
+        }
+
+        if (!specialisationRepository.existsById(
+                request.getSpecialisationId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.NOT_FOUND,
+                    "Specialisation not found"
+            );
+        }
+
+        User user = new User();
+        user.setEmailHash(emailHash);
+        user.setPasswordHash(
+                passwordEncoder.encode(request.getPassword())
+        );
+        user.setRole("DOCTOR");
+        user.setStatus("ACTIVE");
+        user.setCreatedAt(
+                OffsetDateTime.now(ZoneId.of("Asia/Colombo"))
+        );
+        user.setFailedLoginAttempts(0);
+        user.setLockedUntil(null);
+
+        User savedUser = userRepository.saveAndFlush(user);
+
+        Doctor doctor = new Doctor();
+        doctor.setUserId(savedUser.getId());
+        doctor.setSpecialisationId(request.getSpecialisationId());
+        doctor.setSlmcNumber(request.getSlmcNumber());
+        doctor.setQualifications(request.getQualifications());
+        doctor.setDisplayName(request.getDisplayName());
+
+        Doctor savedDoctor = doctorRepository.save(doctor);
+
+        return new DoctorResponse(
+                savedDoctor.getId(),
+                savedDoctor.getUserId(),
+                savedDoctor.getSpecialisationId(),
+                savedDoctor.getSlmcNumber(),
+                savedDoctor.getQualifications(),
+                savedDoctor.getDisplayName()
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\EmailHashService.java
+========================================
+package com.medichannel.backend.service;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.HexFormat;
+import java.util.Locale;
+
+@Service
+public class EmailHashService {
+
+    @Value("${app.security.email-hmac-secret}")
+    private String secret;
+
+    public String hashEmail(String email) {
+        try {
+            String normalizedEmail = email.trim()
+                    .toLowerCase(Locale.ROOT);
+
+            Mac mac = Mac.getInstance("HmacSHA256");
+
+            SecretKeySpec key =[REDACTED]
+                    secret.getBytes(StandardCharsets.UTF_8),
+                    "HmacSHA256"
+            );
+
+            mac.init(key);
+
+            byte[] hash = mac.doFinal(
+                    normalizedEmail.getBytes(StandardCharsets.UTF_8)
+            );
+
+            return HexFormat.of().formatHex(hash);
+
+        } catch (Exception e) {
+            throw new IllegalStateException(
+                    "Unable to hash email", e
+            );
+        }
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\FeedbackService.java
+========================================
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.FeedbackResponse;
+import com.medichannel.backend.entity.Feedback;
+import com.medichannel.backend.repository.FeedbackRepository;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class FeedbackService {
+
+    private final FeedbackRepository feedbackRepository;
+
+    public FeedbackService(FeedbackRepository feedbackRepository) {
+        this.feedbackRepository = feedbackRepository;
+    }
+
+    public List<FeedbackResponse> getAllFeedback() {
+
+        return feedbackRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    private FeedbackResponse convertToResponse(Feedback feedback) {
+
+        return new FeedbackResponse(
+                feedback.getId(),
+                feedback.getAppointmentId(),
+                feedback.getRating(),
+                feedback.getComment(),
+                feedback.getStatus(),
+                feedback.getCreatedAt()
+        );
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\JwtService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.io.Decoders;
+import io.jsonwebtoken.security.Keys;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.SecretKey;
+import java.time.Instant;
+import java.util.Date;
+
+@Service
+public class JwtService {
+
+    @Value("${app.security.jwt-secret}")
+    private String jwtSecret;
+
+    @Value("${app.security.jwt-expiration-ms:3600000}")
+    private long expirationMs;
+
+    private SecretKey getSigningKey() {
+        return Keys.hmacShaKeyFor(
+                Decoders.BASE64.decode(jwtSecret)
+        );
+    }
+
+    public String generateToken(Long userId, String role) {
+
+        Instant now = Instant.now();
+
+        return Jwts.builder()
+                .subject(userId.toString())
+                .claim("role", role)
+                .issuedAt(Date.from(now))
+                .expiration(Date.from(now.plusMillis(expirationMs)))
+                .signWith(getSigningKey())
+                .compact();
+    }
+
+    public Long extractUserId(String token) {
+
+        String subject = Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getSubject();
+
+        return Long.valueOf(subject);
+    }
+
+    public String extractRole(String token) {
+
+        return Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .get("role", String.class);
+    }
+
+    public Instant extractExpiration(String token) {
+
+        Date expiration = Jwts.parser()
+                .verifyWith(getSigningKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload()
+                .getExpiration();
+
+        return expiration.toInstant();
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\NicHashService.java
+========================================
+package com.medichannel.backend.service;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Service;
+
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.nio.charset.StandardCharsets;
+import java.util.HexFormat;
+import java.util.Locale;
+
+@Service
+public class NicHashService {
+
+    @Value("${app.security.nic-hmac-secret}")
+    private String secret;
+
+    public String hashNic(String nic) {
+        try {
+            String normalized = nic.trim()
+                    .toUpperCase(Locale.ROOT);
+
+            Mac mac = Mac.getInstance("HmacSHA256");
+
+            SecretKeySpec key =[REDACTED]
+                    secret.getBytes(StandardCharsets.UTF_8),
+                    "HmacSHA256"
+            );
+
+            mac.init(key);
+
+            byte[] hash = mac.doFinal(
+                    normalized.getBytes(StandardCharsets.UTF_8)
+            );
+
+            return HexFormat.of().formatHex(hash);
+
+        } catch (Exception e) {
+            throw new IllegalStateException(
+                    "Unable to hash NIC", e
+            );
+        }
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\NoticeService.java
+========================================
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.NoticeResponse;
+import com.medichannel.backend.entity.Notice;
+import com.medichannel.backend.repository.NoticeRepository;
+
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class NoticeService {
+
+    private final NoticeRepository noticeRepository;
+
+    public NoticeService(NoticeRepository noticeRepository) {
+        this.noticeRepository = noticeRepository;
+    }
+
+    public List<NoticeResponse> getAllNotices() {
+
+        return noticeRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    private NoticeResponse convertToResponse(Notice notice) {
+
+        return new NoticeResponse(
+                notice.getId(),
+                notice.getTitle(),
+                notice.getContent(),
+                notice.getCreatedAt(),
+                notice.getExpiresAt(),
+                notice.getIsPublished()
+        );
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\NotificationService.java
+========================================
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.NotificationResponse;
+import com.medichannel.backend.entity.Notification;
+import com.medichannel.backend.repository.NotificationRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class NotificationService {
+
+    private final NotificationRepository notificationRepository;
+
+    public NotificationService(NotificationRepository notificationRepository) {
+        this.notificationRepository = notificationRepository;
+    }
+
+    public List<NotificationResponse> getAllNotifications() {
+        return notificationRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    private NotificationResponse convertToResponse(Notification notification) {
+        return new NotificationResponse(
+                notification.getId(),
+                notification.getUserId(),
+                notification.getMessage(),
+                notification.getNotificationType(),
+                notification.getIsRead(),
+                notification.getCreatedAt()
+        );
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\PatientService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.PatientRequest;
+import com.medichannel.backend.dto.PatientResponse;
+import com.medichannel.backend.entity.Patient;
+import com.medichannel.backend.repository.PatientRepository;
+import com.medichannel.backend.repository.UserRepository;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+public class PatientService {
+
+    private final PatientRepository patientRepository;
+    private final UserRepository userRepository;
+
+    public PatientService(
+            PatientRepository patientRepository,
+            UserRepository userRepository) {
+        this.patientRepository = patientRepository;
+        this.userRepository = userRepository;
+    }
+
+    public List<PatientResponse> getAllPatients() {
+        return patientRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    public PatientResponse getPatientById(Long id) {
+        Patient patient = findPatient(id);
+        return convertToResponse(patient);
+    }
+
+    @Transactional
+    public PatientResponse createPatient(PatientRequest request) {
+
+        validateUser(request.getUserId());
+
+        if (patientRepository.existsByUserId(request.getUserId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "A patient already exists for this user"
+            );
+        }
+
+        if (patientRepository.existsByNicHash(request.getNicHash())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "This NIC is already registered"
+            );
+        }
+
+        Patient patient = new Patient();
+        updatePatientFields(patient, request);
+
+        Patient savedPatient = patientRepository.save(patient);
+
+        return convertToResponse(savedPatient);
+    }
+
+    @Transactional
+    public PatientResponse updatePatient(Long id, PatientRequest request) {
+
+        Patient patient = findPatient(id);
+
+        validateUser(request.getUserId());
+
+        if (patientRepository.existsByUserId(request.getUserId())
+                && !patient.getUserId().equals(request.getUserId())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "A patient already exists for this user"
+            );
+        }
+
+        if (patientRepository.existsByNicHash(request.getNicHash())
+                && !patient.getNicHash().equals(request.getNicHash())) {
+            throw new ResponseStatusException(
+                    HttpStatus.CONFLICT,
+                    "This NIC is already registered"
+            );
+        }
+
+        updatePatientFields(patient, request);
+
+        Patient updatedPatient = patientRepository.save(patient);
+
+        return convertToResponse(updatedPatient);
+    }
+
+    @Transactional
+    public void deletePatient(Long id) {
+        Patient patient = findPatient(id);
+        patientRepository.delete(patient);
+    }
+
+    private Patient findPatient(Long id) {
+        return patientRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Patient not found with ID: " + id
+                ));
+    }
+
+    private void validateUser(Long userId) {
+        if (!userRepository.existsById(userId)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "User does not exist with ID: " + userId
+            );
+        }
+    }
+
+    private void updatePatientFields(Patient patient, PatientRequest request) {
+        patient.setUserId(request.getUserId());
+        patient.setFullName(request.getFullName());
+        patient.setNicHash(request.getNicHash());
+        patient.setDateOfBirth(request.getDateOfBirth());
+        patient.setPhone(request.getPhone());
+        patient.setAddress(request.getAddress());
+    }
+
+    private PatientResponse convertToResponse(Patient patient) {
+        return new PatientResponse(
+                patient.getId(),
+                patient.getUserId(),
+                patient.getFullName(),
+                patient.getDateOfBirth(),
+                patient.getPhone(),
+                patient.getAddress()
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\RoomService.java
+========================================
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.RoomResponse;
+import com.medichannel.backend.entity.Room;
+import com.medichannel.backend.repository.RoomRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class RoomService {
+
+    private final RoomRepository roomRepository;
+
+    public RoomService(RoomRepository roomRepository) {
+        this.roomRepository = roomRepository;
+    }
+
+    public List<RoomResponse> getAllRooms() {
+
+        return roomRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    private RoomResponse convertToResponse(Room room) {
+
+        return new RoomResponse(
+                room.getId(),
+                room.getRoomNumber(),
+                room.getRoomName(),
+                room.getLocationDescription(),
+                room.getIsActive()
+        );
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\SessionService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.SessionResponse;
+import com.medichannel.backend.entity.Session;
+import com.medichannel.backend.repository.SessionRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class SessionService {
+
+    private final SessionRepository sessionRepository;
+
+    public SessionService(SessionRepository sessionRepository) {
+        this.sessionRepository = sessionRepository;
+    }
+
+    public List<SessionResponse> getAllSessions() {
+
+        return sessionRepository.findAll()
+                .stream()
+                .map(this::convertToResponse)
+                .toList();
+    }
+
+    private SessionResponse convertToResponse(Session session) {
+
+        return new SessionResponse(
+                session.getId(),
+                session.getDoctorId(),
+                session.getRoomId(),
+                session.getSessionDate(),
+                session.getStartTime(),
+                session.getEndTime(),
+                session.getSessionType(),
+                session.getCapacity(),
+                session.getConsultationFee(),
+                session.getPatientDurationMinutes(),
+                session.getSessionDelay(),
+                session.getStatus()
+        );
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\SpecialisationService.java
+========================================
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.SpecialisationResponse;
+import com.medichannel.backend.repository.SpecialisationRepository;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class SpecialisationService {
+
+    private final SpecialisationRepository specialisationRepository;
+
+    public SpecialisationService(SpecialisationRepository specialisationRepository) {
+        this.specialisationRepository = specialisationRepository;
+    }
+
+    public List<SpecialisationResponse> getAllSpecialisations() {
+        return specialisationRepository.findAll()
+                .stream()
+                .map(specialisation -> new SpecialisationResponse(
+                        specialisation.getId(),
+                        specialisation.getName(),
+                        specialisation.getDescription()
+                ))
+                .toList();
+    }
+}
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\TokenBlacklistService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.entity.TokenBlacklist;
+import com.medichannel.backend.repository.TokenBlacklistRepository;
+
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.time.OffsetDateTime;
+import java.util.HexFormat;
+
+@Service
+public class TokenBlacklistService {
+
+    private final TokenBlacklistRepository repository;
+
+    public TokenBlacklistService(TokenBlacklistRepository repository) {
+        this.repository = repository;
+    }
+
+    private String hashToken(String token) {
+        try {
+            MessageDigest digest = MessageDigest.getInstance("SHA-256");
+            byte[] hash = digest.digest(
+                token.getBytes(StandardCharsets.UTF_8)
+            );
+            return HexFormat.of().formatHex(hash);
+
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException(
+                "SHA-256 algorithm is not available", e
+            );
+        }
+    }
+
+    @Transactional
+    public void blacklistToken(String token, OffsetDateTime expiresAt) {
+
+        String tokenHash =[REDACTED]
+
+        if (!repository.existsByTokenHash(tokenHash)) {
+            TokenBlacklist blacklist =[REDACTED]
+
+            blacklist.setTokenHash(tokenHash);
+            blacklist.setExpiresAt(expiresAt);
+            blacklist.setCreatedAt(OffsetDateTime.now());
+
+            repository.save(blacklist);
+        }
+    }
+
+    public boolean isTokenBlacklisted(String token) {
+
+        String tokenHash =[REDACTED]
+
+        return repository.existsByTokenHash(tokenHash);
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\java\com\medichannel\backend\service\UserService.java
+========================================
+
+package com.medichannel.backend.service;
+
+import com.medichannel.backend.dto.UserResponse;
+import com.medichannel.backend.entity.User;
+import com.medichannel.backend.repository.UserRepository;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+
+import java.util.List;
+
+@Service
+public class UserService {
+
+    private final UserRepository userRepository;
+
+    public UserService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
+
+    // GET ALL USERS
+    public List<UserResponse> getAllUsers() {
+        return userRepository.findAll()
+                .stream()
+                .map(user -> new UserResponse(
+                        user.getId(),
+                        user.getEmailHash(),
+                        user.getRole(),
+                        user.getStatus(),
+                        user.getCreatedAt()
+                ))
+                .toList();
+    }
+
+    // ACTIVATE OR DEACTIVATE USER
+    @Transactional
+    public void updateUserStatus(Long userId, String status) {
+
+        if (!"ACTIVE".equals(status) && !"INACTIVE".equals(status)) {
+            throw new ResponseStatusException(
+                    HttpStatus.BAD_REQUEST,
+                    "Invalid account status"
+            );
+        }
+
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "User not found"
+                ));
+
+        user.setStatus(status);
+
+        userRepository.save(user);
+    }
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\main\resources\application.properties
+========================================
+spring.application.name=backend
+
+# PostgreSQL Database Configuration
+spring.datasource.url=jdbc:postgresql://localhost:5432/medichannel_db
+spring.datasource.username=postgres
+spring.datasource.password=[REDACTED]
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.hibernate.ddl-auto=none
+
+# JPA Configuration
+spring.jpa.hibernate.ddl-auto=none
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+# JWT and email hashing secrets
+app.security.email-hmac-secret=[REDACTED]
+app.security.jwt-secret=[REDACTED]
+
+# JWT expires after one hour
+app.security.jwt-expiration-ms=3600000
+
+app.security.nic-hmac-secret=[REDACTED]
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\backend\src\test\java\medichannel_backend\BackendApplicationTests.java
+========================================
+
+package medichannel_backend;
+
+import com.medichannel.backend.BackendApplication;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest(classes = BackendApplication.class)
+class BackendApplicationTests {
+
+    @Test
+    void contextLoads() {
+    }
+
+}
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\database\medichannel.sql
+========================================
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\database\schema.sql
+========================================
+
+-- =========================================
+-- MEDICHANNEL DATABASE SCHEMA
+-- PostgreSQL
+-- =========================================
+
+-- 1. USERS
+CREATE TABLE IF NOT EXISTS public.users (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    email_hash VARCHAR(128) NOT NULL UNIQUE,
+    password_hash TEXT NOT NULL,
+    role VARCHAR(20) NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'ACTIVE',
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT users_role_check
+        CHECK (role IN ('PATIENT', 'DOCTOR', 'ADMIN', 'STAFF')),
+
+    CONSTRAINT users_status_check
+        CHECK (status IN ('ACTIVE', 'INACTIVE', 'SUSPENDED'))
+);
+
+
+-- 2. PATIENTS
+CREATE TABLE IF NOT EXISTS public.patients (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE,
+    full_name VARCHAR(150) NOT NULL,
+    nic_hash VARCHAR(128) NOT NULL UNIQUE,
+    date_of_birth DATE NOT NULL,
+    phone VARCHAR(25) NOT NULL,
+    address TEXT,
+
+    CONSTRAINT fk_patient_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.users(id)
+        ON DELETE RESTRICT
+);
+
+
+-- 3. SPECIALISATIONS
+CREATE TABLE IF NOT EXISTS public.specialisations (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT
+);
+
+
+-- 4. ROOMS
+CREATE TABLE IF NOT EXISTS public.rooms (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    room_number VARCHAR(30) NOT NULL UNIQUE,
+    room_name VARCHAR(100),
+    location_description TEXT,
+    is_active BOOLEAN DEFAULT TRUE
+);
+
+
+-- 5. DOCTORS
+CREATE TABLE IF NOT EXISTS public.doctors (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL UNIQUE,
+    specialisation_id BIGINT NOT NULL,
+    slmc_number VARCHAR(50) NOT NULL UNIQUE,
+    qualifications TEXT NOT NULL,
+    display_name VARCHAR(150) NOT NULL,
+
+    CONSTRAINT fk_doctor_specialisation
+        FOREIGN KEY (specialisation_id)
+        REFERENCES public.specialisations(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_doctor_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.users(id)
+        ON DELETE RESTRICT
+);
+
+
+-- 6. SESSIONS
+CREATE TABLE IF NOT EXISTS public.sessions (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    doctor_id BIGINT NOT NULL,
+    room_id BIGINT NOT NULL,
+    session_date DATE NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    session_type VARCHAR(20) NOT NULL,
+    capacity INTEGER NOT NULL,
+    patient_duration_minutes INTEGER NOT NULL DEFAULT 10,
+    session_delay INTEGER NOT NULL DEFAULT 0,
+    consultation_fee NUMERIC(10,2) NOT NULL DEFAULT 0,
+    status VARCHAR(20) DEFAULT 'SCHEDULED',
+
+    CONSTRAINT uq_doctor_room_session
+        UNIQUE (doctor_id, room_id, session_date, start_time),
+
+    CONSTRAINT fk_session_doctor
+        FOREIGN KEY (doctor_id)
+        REFERENCES public.doctors(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_session_room
+        FOREIGN KEY (room_id)
+        REFERENCES public.rooms(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT sessions_session_type_check
+        CHECK (session_type IN ('IN_PERSON', 'ONLINE')),
+
+    CONSTRAINT sessions_capacity_check
+        CHECK (capacity >= 1 AND capacity <= 60),
+
+    CONSTRAINT sessions_patient_duration_check
+        CHECK (patient_duration_minutes >= 5 AND patient_duration_minutes <= 30),
+
+    CONSTRAINT sessions_session_delay_check
+        CHECK (session_delay >= 0),
+
+    CONSTRAINT sessions_consultation_fee_check
+        CHECK (consultation_fee >= 0),
+
+    CONSTRAINT sessions_status_check
+        CHECK (status IN ('SCHEDULED', 'CANCELLED', 'COMPLETED')),
+
+    CONSTRAINT chk_session_time
+        CHECK (end_time > start_time)
+);
+
+
+-- 7. APPOINTMENTS
+CREATE TABLE IF NOT EXISTS public.appointments (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    patient_id BIGINT NOT NULL,
+    session_id BIGINT NOT NULL,
+    appointment_number INTEGER NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'BOOKED',
+    payment_status VARCHAR(20) NOT NULL DEFAULT 'PENDING',
+    amount NUMERIC(10,2) NOT NULL DEFAULT 0,
+    booked_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT uq_appointment_number
+        UNIQUE (session_id, appointment_number),
+
+    CONSTRAINT fk_appointment_patient
+        FOREIGN KEY (patient_id)
+        REFERENCES public.patients(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_appointment_session
+        FOREIGN KEY (session_id)
+        REFERENCES public.sessions(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT appointments_appointment_number_check
+        CHECK (appointment_number > 0),
+
+    CONSTRAINT appointments_status_check
+        CHECK (status IN (
+            'BOOKED',
+            'CONFIRMED',
+            'ARRIVED',
+            'IN_CONSULTATION',
+            'CANCELLED',
+            'COMPLETED',
+            'NO_SHOW'
+        )),
+
+    CONSTRAINT appointments_payment_status_check
+        CHECK (payment_status IN (
+            'PENDING', 'PAID', 'FAILED', 'REFUNDED'
+        )),
+
+    CONSTRAINT appointments_amount_check
+        CHECK (amount >= 0)
+);
+
+
+-- 8. CONSULTATIONS
+CREATE TABLE IF NOT EXISTS public.consultations (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    appointment_id BIGINT NOT NULL UNIQUE,
+    diagnosis TEXT,
+    advice TEXT,
+    prescription TEXT,
+    consultation_notes TEXT,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_consultation_appointment
+        FOREIGN KEY (appointment_id)
+        REFERENCES public.appointments(id)
+        ON DELETE RESTRICT
+);
+
+
+-- 9. CHAT MESSAGES
+CREATE TABLE IF NOT EXISTS public.chat_messages (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    appointment_id BIGINT NOT NULL,
+    sender_id BIGINT NOT NULL,
+    encrypted_message BYTEA NOT NULL,
+    sent_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_chat_appointment
+        FOREIGN KEY (appointment_id)
+        REFERENCES public.appointments(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_chat_sender
+        FOREIGN KEY (sender_id)
+        REFERENCES public.users(id)
+        ON DELETE RESTRICT
+);
+
+
+-- 10. NOTIFICATIONS
+CREATE TABLE IF NOT EXISTS public.notifications (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    message TEXT NOT NULL,
+    notification_type VARCHAR(30) NOT NULL,
+    is_read BOOLEAN DEFAULT FALSE,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_notification_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.users(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT notifications_notification_type_check
+        CHECK (notification_type IN (
+            'APPOINTMENT', 'PAYMENT', 'GENERAL', 'REMINDER'
+        ))
+);
+
+
+-- 11. FEEDBACK
+CREATE TABLE IF NOT EXISTS public.feedback (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    appointment_id BIGINT NOT NULL UNIQUE,
+    rating SMALLINT NOT NULL,
+    comment TEXT,
+    status VARCHAR(20) DEFAULT 'PENDING',
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT fk_feedback_appointment
+        FOREIGN KEY (appointment_id)
+        REFERENCES public.appointments(id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT feedback_rating_check
+        CHECK (rating >= 1 AND rating <= 5),
+
+    CONSTRAINT feedback_status_check
+        CHECK (status IN ('PENDING', 'APPROVED', 'HIDDEN'))
+);
+
+
+-- 12. NOTICES
+CREATE TABLE IF NOT EXISTS public.notices (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    content TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    expires_at TIMESTAMPTZ,
+    is_published BOOLEAN DEFAULT TRUE
+);
+
+
+-- 13. AUDIT LOGS
+CREATE TABLE IF NOT EXISTS public.audit_logs (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    user_id BIGINT,
+    action VARCHAR(150) NOT NULL,
+    event_timestamp TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+    ip_address INET,
+    details JSONB,
+
+    CONSTRAINT fk_audit_user
+        FOREIGN KEY (user_id)
+        REFERENCES public.users(id)
+        ON DELETE RESTRICT
+);
+
+
+-- =========================================
+-- INDEXES
+-- =========================================
+
+CREATE INDEX IF NOT EXISTS idx_sessions_date
+ON public.sessions(session_date);
+
+CREATE INDEX IF NOT EXISTS idx_sessions_doctor
+ON public.sessions(doctor_id);
+
+CREATE INDEX IF NOT EXISTS idx_appointments_patient
+ON public.appointments(patient_id);
+
+CREATE INDEX IF NOT EXISTS idx_appointments_session
+ON public.appointments(session_id);
+
+CREATE INDEX IF NOT EXISTS idx_notifications_user
+ON public.notifications(user_id);
+
+CREATE INDEX IF NOT EXISTS idx_chat_messages_appointment
+ON public.chat_messages(appointment_id);
+
+
+-- =========================================
+-- END OF MEDICHANNEL DATABASE SCHEMA
+-- =========================================
+
+
+
+========================================
+FILE: D:\MediChannel\MediChannel\database\seed.sql
+========================================
+-- =========================================
+-- MEDICHANNEL SAMPLE DATA
+-- Run this script once on an empty database.
+-- =========================================
+
+BEGIN;
+
+-- 1. USERS
+INSERT INTO users
+(email_hash, password_hash, role, status)
+VALUES
+('admin_email_hash_demo', 'demo_password_hash', 'ADMIN', 'ACTIVE'),
+('patient_email_hash_demo', 'demo_password_hash', 'PATIENT', 'ACTIVE'),
+('doctor_email_hash_demo', 'demo_password_hash', 'DOCTOR', 'ACTIVE');
+
+-- 2. SPECIALISATIONS
+INSERT INTO specialisations (name, description)
+VALUES
+('Cardiology', 'Heart and cardiovascular specialist'),
+('Dermatology', 'Skin specialist');
+
+-- 3. ROOMS
+INSERT INTO rooms (room_number, room_name, location_description, is_active)
+VALUES
+('R001', 'Consultation Room 1', 'First floor', TRUE),
+('R002', 'Consultation Room 2', 'First floor', TRUE);
+
+-- 4. PATIENTS
+INSERT INTO patients
+(user_id, full_name, nic_hash, date_of_birth, phone, address)
+VALUES
+(
+    (SELECT id FROM users WHERE email_hash = 'patient_email_hash_demo'),
+    'Demo Patient',
+    'patient_nic_hash_demo',
+    '1995-05-15',
+    '0771234567',
+    'Colombo, Sri Lanka'
+);
+
+-- 5. DOCTORS
+INSERT INTO doctors
+(user_id, specialisation_id, slmc_number, qualifications, display_name)
+VALUES
+(
+    (SELECT id FROM users WHERE email_hash = 'doctor_email_hash_demo'),
+    (SELECT id FROM specialisations WHERE name = 'Cardiology'),
+    'SLMC-DEMO-001',
+    'MBBS, MD',
+    'Dr. Demo Doctor'
+);
+
+-- 6. SESSIONS
+INSERT INTO sessions
+(doctor_id, room_id, session_date, start_time, end_time,
+ session_type, capacity, consultation_fee, status)
+VALUES
+(
+    (SELECT id FROM doctors WHERE slmc_number = 'SLMC-DEMO-001'),
+    (SELECT id FROM rooms WHERE room_number = 'R001'),
+    '2026-12-01',
+    '09:00',
+    '12:00',
+    'IN_PERSON',
+    20,
+    1500.00,
+    'SCHEDULED'
+);
+
+-- 7. APPOINTMENTS
+INSERT INTO appointments
+(patient_id, session_id, appointment_number, status, payment_status, amount)
+VALUES
+(
+    (SELECT id FROM patients WHERE nic_hash = 'patient_nic_hash_demo'),
+    (
+        SELECT s.id
+        FROM sessions s
+        JOIN doctors d ON d.id = s.doctor_id
+        WHERE d.slmc_number = 'SLMC-DEMO-001'
+          AND s.session_date = '2026-12-01'
+          AND s.start_time = '09:00'
+    ),
+    1,
+    'BOOKED',
+    'PENDING',
+    1500.00
+);
+
+-- 8. CONSULTATIONS
+INSERT INTO consultations
+(appointment_id, diagnosis, advice, prescription, consultation_notes)
+VALUES
+(
+    (
+        SELECT a.id
+        FROM appointments a
+        JOIN sessions s ON s.id = a.session_id
+        WHERE a.appointment_number = 1
+          AND s.session_date = '2026-12-01'
+    ),
+    'Sample diagnosis',
+    'Follow the doctor''s advice.',
+    'Sample prescription',
+    'Demonstration consultation record'
+);
+
+-- 9. CHAT MESSAGES
+-- Demonstration bytes only; this is NOT real encrypted patient data.
+INSERT INTO chat_messages
+(appointment_id, sender_id, encrypted_message)
+VALUES
+(
+    (
+        SELECT a.id
+        FROM appointments a
+        JOIN sessions s ON s.id = a.session_id
+        WHERE a.appointment_number = 1
+          AND s.session_date = '2026-12-01'
+    ),
+    (SELECT id FROM users WHERE email_hash = 'patient_email_hash_demo'),
+    decode('48656C6C6F', 'hex')
+);
+
+-- 10. NOTIFICATIONS
+INSERT INTO notifications
+(user_id, message, notification_type, is_read)
+VALUES
+(
+    (SELECT id FROM users WHERE email_hash = 'patient_email_hash_demo'),
+    'Your appointment has been booked.',
+    'APPOINTMENT',
+    FALSE
+),
+(
+    (SELECT id FROM users WHERE email_hash = 'doctor_email_hash_demo'),
+    'A new appointment has been booked.',
+    'APPOINTMENT',
+    FALSE
+);
+
+-- 11. FEEDBACK
+INSERT INTO feedback
+(appointment_id, rating, comment, status)
+VALUES
+(
+    (
+        SELECT a.id
+        FROM appointments a
+        JOIN sessions s ON s.id = a.session_id
+        WHERE a.appointment_number = 1
+          AND s.session_date = '2026-12-01'
+    ),
+    5,
+    'Good service.',
+    'PENDING'
+);
+
+-- 12. NOTICES
+INSERT INTO notices
+(title, content, expires_at, is_published)
+VALUES
+(
+    'Welcome to MediChannel',
+    'This is a demonstration notice for the MediChannel system.',
+    '2027-12-31 23:59:59+05:30',
+    TRUE
+);
+
+-- 13. AUDIT LOGS
+INSERT INTO audit_logs
+(user_id, action, event_timestamp, ip_address, details)
+VALUES
+(
+    (SELECT id FROM users WHERE email_hash = 'admin_email_hash_demo'),
+    'DEMO_SEED_DATA_CREATED',
+    CURRENT_TIMESTAMP,
+    '127.0.0.1',
+    '{"source":"seed.sql","purpose":"demonstration"}'::jsonb
+);
+
+COMMIT;

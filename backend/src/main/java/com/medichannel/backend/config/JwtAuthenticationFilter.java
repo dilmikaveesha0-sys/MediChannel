@@ -1,6 +1,8 @@
 
 package com.medichannel.backend.config;
 
+import com.medichannel.backend.entity.User;
+import com.medichannel.backend.repository.UserRepository;
 import com.medichannel.backend.service.JwtService;
 import com.medichannel.backend.service.TokenBlacklistService;
 
@@ -18,19 +20,23 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     private final JwtService jwtService;
     private final TokenBlacklistService tokenBlacklistService;
+    private final UserRepository userRepository;
 
     public JwtAuthenticationFilter(
             JwtService jwtService,
-            TokenBlacklistService tokenBlacklistService
+            TokenBlacklistService tokenBlacklistService,
+            UserRepository userRepository
     ) {
         this.jwtService = jwtService;
         this.tokenBlacklistService = tokenBlacklistService;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -54,14 +60,34 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 }
 
                 Long userId = jwtService.extractUserId(token);
-                String role = jwtService.extractRole(token);
+
+                Optional<User> userOptional =
+                        userRepository.findById(userId);
+
+                if (userOptional.isEmpty()) {
+                    SecurityContextHolder.clearContext();
+                    filterChain.doFilter(request, response);
+                    return;
+                }
+
+                User user = userOptional.get();
+
+                if (!"ACTIVE".equalsIgnoreCase(user.getStatus())
+                        || user.getRole() == null) {
+
+                    SecurityContextHolder.clearContext();
+                    filterChain.doFilter(request, response);
+                    return;
+                }
 
                 var authentication =
                         new UsernamePasswordAuthenticationToken(
                                 userId.toString(),
                                 null,
                                 List.of(
-                                        new SimpleGrantedAuthority("ROLE_" + role)
+                                        new SimpleGrantedAuthority(
+                                                "ROLE_" + user.getRole()
+                                        )
                                 )
                         );
 

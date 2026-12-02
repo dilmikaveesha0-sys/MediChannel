@@ -1,10 +1,11 @@
+
 package com.medichannel.backend.controller;
 
 import com.medichannel.backend.dto.NotificationResponse;
 import com.medichannel.backend.service.NotificationService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -19,7 +20,9 @@ public class NotificationController {
     }
 
     @GetMapping
-    public List<NotificationResponse> getAllNotifications() {
-        return notificationService.getAllNotifications();
+    public List<NotificationResponse> getMyNotifications(
+            Authentication authentication) {
+
+        return notificationService.getMyNotifications(authentication);
     }
 }

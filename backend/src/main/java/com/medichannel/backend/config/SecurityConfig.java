@@ -52,11 +52,21 @@ public class SecurityConfig {
                     "/api/auth/logout"
                 ).authenticated()
 
-                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+                // ADMIN ONLY
+                .requestMatchers(
+                    "/api/admin/**",
+                    "/api/users",
+                    "/api/users/**",
+                    "/api/audit-logs",
+                    "/api/audit-logs/**"
+                ).hasRole("ADMIN")
 
-                .requestMatchers("/api/staff/**")
-                    .hasAnyRole("STAFF", "ADMIN")
+                // MANAGER ONLY
+                .requestMatchers(
+                    "/api/manager/**"
+                ).hasRole("MANAGER")
 
+                // Other protected endpoints
                 .anyRequest().authenticated()
             )
 

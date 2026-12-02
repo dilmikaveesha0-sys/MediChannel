@@ -52,7 +52,7 @@ public class AuthService {
         this.tokenBlacklistService = tokenBlacklistService;
     }
 
-    // PATIENT REGISTRATION
+    // CUSTOMER REGISTRATION
     @Transactional
     public AuthResponse register(RegisterRequest request) {
 
@@ -81,7 +81,7 @@ public class AuthService {
         user.setPasswordHash(
                 passwordEncoder.encode(request.getPassword())
         );
-        user.setRole("PATIENT");
+        user.setRole("CUSTOMER");
         user.setStatus("ACTIVE");
         user.setCreatedAt(OffsetDateTime.now());
         user.setFailedLoginAttempts(0);

@@ -1,10 +1,14 @@
+
 package com.medichannel.backend.service;
 
 import com.medichannel.backend.dto.AuditLogResponse;
 import com.medichannel.backend.entity.AuditLog;
 import com.medichannel.backend.repository.AuditLogRepository;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -17,7 +21,26 @@ public class AuditLogService {
         this.auditLogRepository = auditLogRepository;
     }
 
-    public List<AuditLogResponse> getAllAuditLogs() {
+    public List<AuditLogResponse> getAllAuditLogs(
+            Authentication authentication) {
+
+        if (authentication == null) {
+            throw new ResponseStatusException(
+                    HttpStatus.UNAUTHORIZED,
+                    "Authentication required"
+            );
+        }
+
+        boolean isAdmin = authentication.getAuthorities().stream()
+                .anyMatch(a ->
+                        a.getAuthority().equals("ROLE_ADMIN"));
+
+        if (!isAdmin) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Only administrators can view audit logs"
+            );
+        }
 
         return auditLogRepository.findAll()
                 .stream()

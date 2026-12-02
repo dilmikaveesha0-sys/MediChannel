@@ -21,42 +21,43 @@ public class AppointmentController {
 
     private final AppointmentService appointmentService;
 
-    public AppointmentController(AppointmentService appointmentService) {
+    public AppointmentController(
+            AppointmentService appointmentService) {
         this.appointmentService = appointmentService;
     }
 
-    // Patient: View own appointments
+    // CUSTOMER: View own appointments
     @GetMapping
     public List<AppointmentResponse> getAllAppointments(
             Authentication authentication) {
 
-        checkPatientRole(authentication);
+        checkCustomerRole(authentication);
 
         Long userId = Long.valueOf(authentication.getName());
 
         return appointmentService.getAppointmentsForPatient(userId);
     }
 
-    // Patient: Book appointment
+    // CUSTOMER: Book appointment
     @PostMapping
     public AppointmentResponse createAppointment(
             @Valid @RequestBody AppointmentRequest request,
             Authentication authentication) {
 
-        checkPatientRole(authentication);
+        checkCustomerRole(authentication);
 
         Long userId = Long.valueOf(authentication.getName());
 
         return appointmentService.createAppointment(request, userId);
     }
 
-    // Patient: Cancel unpaid appointment
+    // CUSTOMER: Cancel own appointment
     @DeleteMapping("/{appointmentId}")
     public AppointmentResponse cancelAppointment(
             @PathVariable Long appointmentId,
             Authentication authentication) {
 
-        checkPatientRole(authentication);
+        checkCustomerRole(authentication);
 
         Long userId = Long.valueOf(authentication.getName());
 
@@ -66,7 +67,7 @@ public class AppointmentController {
         );
     }
 
-    // Doctor: Mark physical appointment as arrived
+    // DOCTOR: Mark appointment as arrived
     @PostMapping("/{appointmentId}/arrived")
     public AppointmentResponse markArrived(
             @PathVariable Long appointmentId,
@@ -82,7 +83,7 @@ public class AppointmentController {
         );
     }
 
-    // Doctor: Start consultation
+    // DOCTOR: Start consultation
     @PostMapping("/{appointmentId}/start")
     public AppointmentResponse startConsultation(
             @PathVariable Long appointmentId,
@@ -98,7 +99,7 @@ public class AppointmentController {
         );
     }
 
-    // Doctor: Complete consultation
+    // DOCTOR: Complete consultation
     @PostMapping("/{appointmentId}/complete")
     public AppointmentResponse completeConsultation(
             @PathVariable Long appointmentId,
@@ -114,15 +115,15 @@ public class AppointmentController {
         );
     }
 
-    private void checkPatientRole(Authentication authentication) {
+    private void checkCustomerRole(Authentication authentication) {
 
         if (authentication == null ||
                 !authentication.getAuthorities().contains(
-                        new SimpleGrantedAuthority("ROLE_PATIENT"))) {
+                        new SimpleGrantedAuthority("ROLE_CUSTOMER"))) {
 
             throw new ResponseStatusException(
                     HttpStatus.FORBIDDEN,
-                    "Access denied"
+                    "Only customers can perform this action"
             );
         }
     }

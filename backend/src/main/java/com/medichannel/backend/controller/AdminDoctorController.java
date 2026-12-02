@@ -11,7 +11,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping("/api/admin/doctors")
+@RequestMapping("/api/manager/doctors")
 public class AdminDoctorController {
 
     private final DoctorService doctorService;

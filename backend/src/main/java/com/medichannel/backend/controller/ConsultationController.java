@@ -11,7 +11,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.server.ResponseStatusException;
+
+
 
 @RestController
 @RequestMapping("/api/consultations")
@@ -41,13 +42,24 @@ public class ConsultationController {
         );
     }
 
+    @GetMapping("/{appointmentId}")
+    public ConsultationResponse getConsultation(
+            @PathVariable Long appointmentId,
+            Authentication authentication) {
+
+        return consultationService.getConsultation(
+                appointmentId,
+                authentication
+        );
+    }
+
     private void checkDoctorRole(Authentication authentication) {
 
         if (authentication == null ||
                 !authentication.getAuthorities().contains(
                         new SimpleGrantedAuthority("ROLE_DOCTOR"))) {
 
-            throw new ResponseStatusException(
+            throw new org.springframework.web.server.ResponseStatusException(
                     HttpStatus.FORBIDDEN,
                     "Only doctors can complete consultations"
             );

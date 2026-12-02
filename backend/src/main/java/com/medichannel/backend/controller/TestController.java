@@ -26,8 +26,8 @@ public class TestController {
         return "ADMIN Access Successful!";
     }
 
-    @GetMapping("/api/staff/test")
-    public String staffTest() {
-        return "STAFF Access Successful!";
+    @GetMapping("/api/manager/test")
+    public String managerTest() {
+        return "MANAGER Access Successful!";
     }
 }

@@ -1,10 +1,9 @@
 package com.medichannel.backend.service;
 
-import com.medichannel.backend.dto.PatientRequest;
+import com.medichannel.backend.dto.PatientProfileUpdateRequest;
 import com.medichannel.backend.dto.PatientResponse;
 import com.medichannel.backend.entity.Patient;
 import com.medichannel.backend.repository.PatientRepository;
-import com.medichannel.backend.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,124 +15,55 @@ import java.util.List;
 public class PatientService {
 
     private final PatientRepository patientRepository;
-    private final UserRepository userRepository;
+    private final NicHashService nicHashService;
 
-    public PatientService(
-            PatientRepository patientRepository,
-            UserRepository userRepository) {
+    public PatientService(PatientRepository patientRepository, NicHashService nicHashService) {
         this.patientRepository = patientRepository;
-        this.userRepository = userRepository;
+        this.nicHashService = nicHashService;
     }
 
     public List<PatientResponse> getAllPatients() {
         return patientRepository.findAll()
                 .stream()
-                .map(this::convertToResponse)
+                .map(this::toResponse)
                 .toList();
     }
 
-    public PatientResponse getPatientById(Long id) {
-        Patient patient = findPatient(id);
-        return convertToResponse(patient);
+    public PatientResponse getMyProfile(Long userId) {
+        Patient patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Patient profile not found"));
+        return toResponse(patient);
     }
 
     @Transactional
-    public PatientResponse createPatient(PatientRequest request) {
-
-        validateUser(request.getUserId());
-
-        if (patientRepository.existsByUserId(request.getUserId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "A patient already exists for this user"
-            );
-        }
-
-        if (patientRepository.existsByNicHash(request.getNicHash())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "This NIC is already registered"
-            );
-        }
-
-        Patient patient = new Patient();
-        updatePatientFields(patient, request);
-
-        Patient savedPatient = patientRepository.save(patient);
-
-        return convertToResponse(savedPatient);
+    public PatientResponse updateMyProfile(Long userId, PatientProfileUpdateRequest request) {
+        Patient patient = patientRepository.findByUserId(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Patient profile not found"));
+        patient.setFullName(request.getFullName().trim());
+        patient.setDateOfBirth(request.getDateOfBirth().toString());
+        patient.setGender(request.getGender());
+        patient.setPhone(request.getPhone().trim());
+        patient.setAddress(request.getAddress() != null ? request.getAddress().trim() : null);
+        return toResponse(patientRepository.save(patient));
     }
 
-    @Transactional
-    public PatientResponse updatePatient(Long id, PatientRequest request) {
-
-        Patient patient = findPatient(id);
-
-        validateUser(request.getUserId());
-
-        if (patientRepository.existsByUserId(request.getUserId())
-                && !patient.getUserId().equals(request.getUserId())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "A patient already exists for this user"
-            );
-        }
-
-        if (patientRepository.existsByNicHash(request.getNicHash())
-                && !patient.getNicHash().equals(request.getNicHash())) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "This NIC is already registered"
-            );
-        }
-
-        updatePatientFields(patient, request);
-
-        Patient updatedPatient = patientRepository.save(patient);
-
-        return convertToResponse(updatedPatient);
+    public PatientResponse findByNic(String nic) {
+        String nicHash = nicHashService.hashNic(nic);
+        Patient patient = patientRepository.findByNicHash(nicHash)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Patient not found for NIC"));
+        return toResponse(patient);
     }
 
-    @Transactional
-    public void deletePatient(Long id) {
-        Patient patient = findPatient(id);
-        patientRepository.delete(patient);
-    }
-
-    private Patient findPatient(Long id) {
-        return patientRepository.findById(id)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Patient not found with ID: " + id
-                ));
-    }
-
-    private void validateUser(Long userId) {
-        if (!userRepository.existsById(userId)) {
-            throw new ResponseStatusException(
-                    HttpStatus.BAD_REQUEST,
-                    "User does not exist with ID: " + userId
-            );
-        }
-    }
-
-    private void updatePatientFields(Patient patient, PatientRequest request) {
-        patient.setUserId(request.getUserId());
-        patient.setFullName(request.getFullName());
-        patient.setNicHash(request.getNicHash());
-        patient.setDateOfBirth(request.getDateOfBirth());
-        patient.setPhone(request.getPhone());
-        patient.setAddress(request.getAddress());
-    }
-
-    private PatientResponse convertToResponse(Patient patient) {
+    private PatientResponse toResponse(Patient p) {
         return new PatientResponse(
-                patient.getId(),
-                patient.getUserId(),
-                patient.getFullName(),
-                patient.getDateOfBirth(),
-                patient.getPhone(),
-                patient.getAddress()
+                p.getId(),
+                p.getUserId(),
+                p.getFullName(),
+                p.getNic(),
+                p.getDateOfBirth(),
+                p.getGender(),
+                p.getPhone(),
+                p.getAddress()
         );
     }
 }

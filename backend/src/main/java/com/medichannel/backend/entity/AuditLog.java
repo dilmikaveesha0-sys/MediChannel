@@ -17,57 +17,60 @@ public class AuditLog {
     @Column(nullable = false, length = 150)
     private String action;
 
-    @Column(name = "event_timestamp")
+    @Column(name = "event_timestamp", nullable = false)
     private OffsetDateTime eventTimestamp;
 
-    @Column(name = "ip_address", columnDefinition = "inet")
+    @Column(name = "ip_address", length = 64)
     private String ipAddress;
 
-    @Column(columnDefinition = "jsonb")
+    @Column(columnDefinition = "text")
     private String details;
+
+    public AuditLog() {
+    }
 
     public Long getId() {
         return id;
-    }
-
-    public Long getUserId() {
-        return userId;
-    }
-
-    public String getAction() {
-        return action;
-    }
-
-    public OffsetDateTime getEventTimestamp() {
-        return eventTimestamp;
-    }
-
-    public String getIpAddress() {
-        return ipAddress;
-    }
-
-    public String getDetails() {
-        return details;
     }
 
     public void setId(Long id) {
         this.id = id;
     }
 
+    public Long getUserId() {
+        return userId;
+    }
+
     public void setUserId(Long userId) {
         this.userId = userId;
+    }
+
+    public String getAction() {
+        return action;
     }
 
     public void setAction(String action) {
         this.action = action;
     }
 
+    public OffsetDateTime getEventTimestamp() {
+        return eventTimestamp;
+    }
+
     public void setEventTimestamp(OffsetDateTime eventTimestamp) {
         this.eventTimestamp = eventTimestamp;
     }
 
+    public String getIpAddress() {
+        return ipAddress;
+    }
+
     public void setIpAddress(String ipAddress) {
         this.ipAddress = ipAddress;
+    }
+
+    public String getDetails() {
+        return details;
     }
 
     public void setDetails(String details) {

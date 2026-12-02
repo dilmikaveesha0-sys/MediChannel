@@ -1,16 +1,12 @@
-
 package com.medichannel.backend.service;
 
 import com.medichannel.backend.dto.AuthResponse;
 import com.medichannel.backend.dto.LoginRequest;
 import com.medichannel.backend.dto.RegisterRequest;
-
-import com.medichannel.backend.entity.User;
 import com.medichannel.backend.entity.Patient;
-
-import com.medichannel.backend.repository.UserRepository;
+import com.medichannel.backend.entity.User;
 import com.medichannel.backend.repository.PatientRepository;
-
+import com.medichannel.backend.repository.UserRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -18,12 +14,15 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.time.OffsetDateTime;
+import java.time.ZoneId;
+import java.util.Locale;
 
 @Service
 public class AuthService {
 
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private static final int LOCK_DURATION_MINUTES = 15;
+    private static final ZoneId COLOMBO_ZONE = ZoneId.of("Asia/Colombo");
 
     private final UserRepository userRepository;
     private final PatientRepository patientRepository;
@@ -31,6 +30,7 @@ public class AuthService {
     private final EmailHashService emailHashService;
     private final NicHashService nicHashService;
     private final JwtService jwtService;
+    private final AuditLogService auditLogService;
 
     public AuthService(
             UserRepository userRepository,
@@ -38,7 +38,8 @@ public class AuthService {
             PasswordEncoder passwordEncoder,
             EmailHashService emailHashService,
             NicHashService nicHashService,
-            JwtService jwtService
+            JwtService jwtService,
+            AuditLogService auditLogService
     ) {
         this.userRepository = userRepository;
         this.patientRepository = patientRepository;
@@ -46,155 +47,130 @@ public class AuthService {
         this.emailHashService = emailHashService;
         this.nicHashService = nicHashService;
         this.jwtService = jwtService;
+        this.auditLogService = auditLogService;
     }
 
-    // PATIENT REGISTRATION
     @Transactional
     public AuthResponse register(RegisterRequest request) {
-
-        String emailHash =
-                emailHashService.hashEmail(request.getEmail());
-
-        String nicHash =
-                nicHashService.hashNic(request.getNic());
+        String normalizedEmail = request.getEmail().trim().toLowerCase(Locale.ROOT);
+        String normalizedNic = request.getNic().trim().toUpperCase(Locale.ROOT);
+        String emailHash = emailHashService.hashEmail(normalizedEmail);
+        String nicHash = nicHashService.hashNic(normalizedNic);
 
         if (userRepository.existsByEmailHash(emailHash)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "Email already registered"
-            );
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already registered");
         }
-
         if (patientRepository.existsByNicHash(nicHash)) {
-            throw new ResponseStatusException(
-                    HttpStatus.CONFLICT,
-                    "NIC already registered"
-            );
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "NIC already registered");
         }
 
         User user = new User();
         user.setEmailHash(emailHash);
-        user.setPasswordHash(
-                passwordEncoder.encode(request.getPassword())
-        );
-        user.setRole("PATIENT");
+        user.setEmail(normalizedEmail);
+        user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
+        user.setRole("CUSTOMER");
         user.setStatus("ACTIVE");
-        user.setCreatedAt(OffsetDateTime.now());
+        user.setCreatedAt(OffsetDateTime.now(COLOMBO_ZONE));
         user.setFailedLoginAttempts(0);
-        user.setLockedUntil(null);
+        user.setMustChangePassword(false);
 
         User savedUser = userRepository.saveAndFlush(user);
 
         Patient patient = new Patient();
         patient.setUserId(savedUser.getId());
-        patient.setFullName(request.getFullName());
+        patient.setFullName(request.getFullName().trim());
+        patient.setNic(normalizedNic);
         patient.setNicHash(nicHash);
-        patient.setDateOfBirth(request.getDateOfBirth());
-        patient.setPhone(request.getPhone());
-        patient.setAddress(request.getAddress());
+        patient.setDateOfBirth(request.getDateOfBirth().toString());
+        patient.setGender(request.getGender());
+        patient.setPhone(request.getPhone().trim());
+        patient.setAddress(request.getAddress() != null ? request.getAddress().trim() : null);
 
         patientRepository.save(patient);
+        auditLogService.log(savedUser.getId(), "CUSTOMER_REGISTERED", "New patient account created");
 
-        String token = jwtService.generateToken(
-                savedUser.getId(),
-                savedUser.getRole()
-        );
-
-        return new AuthResponse(
-                token,
-                savedUser.getId(),
-                savedUser.getRole()
-        );
+        String token = jwtService.generateToken(savedUser.getId(), savedUser.getRole());
+        return new AuthResponse(token, savedUser.getId(), savedUser.getRole(), false);
     }
 
-    // USER LOGIN WITH FAILED LOGIN PROTECTION
     @Transactional(noRollbackFor = ResponseStatusException.class)
     public AuthResponse login(LoginRequest request) {
-
-        String emailHash =
-                emailHashService.hashEmail(request.getEmail());
+        String emailHash = emailHashService.hashEmail(request.getEmail());
 
         User user = userRepository.findByEmailHash(emailHash)
-                .orElseThrow(() -> new ResponseStatusException(
-                        HttpStatus.UNAUTHORIZED,
-                        "Invalid email or password"
-                ));
+                .orElseThrow(() -> {
+                    auditLogService.log(null, "LOGIN_FAILED", "Invalid credentials");
+                    return new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
+                });
 
-        OffsetDateTime now = OffsetDateTime.now();
+        OffsetDateTime now = OffsetDateTime.now(COLOMBO_ZONE);
 
-        // CHECK ACCOUNT LOCK STATUS
         if (user.getLockedUntil() != null) {
-
             if (user.getLockedUntil().isAfter(now)) {
-                throw new ResponseStatusException(
-                        HttpStatus.LOCKED,
-                        "Account is temporarily locked. Try again later."
-                );
+                auditLogService.log(user.getId(), "LOGIN_BLOCKED_LOCKED", "Attempted login while locked");
+                throw new ResponseStatusException(HttpStatus.LOCKED, "Account is temporarily locked. Try again later.");
             }
-
-            // RESET AFTER LOCK PERIOD EXPIRES
             user.setLockedUntil(null);
             user.setFailedLoginAttempts(0);
             userRepository.saveAndFlush(user);
         }
 
-        // CHECK ACCOUNT STATUS
-        if (!"ACTIVE".equals(user.getStatus())) {
-            throw new ResponseStatusException(
-                    HttpStatus.FORBIDDEN,
-                    "Account is not active"
-            );
-        }
-
-        // VERIFY PASSWORD
-        boolean passwordCorrect = passwordEncoder.matches(
-                request.getPassword(),
-                user.getPasswordHash()
-        );
-
-        if (!passwordCorrect) {
-
+        if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
             int attempts = user.getFailedLoginAttempts() + 1;
             user.setFailedLoginAttempts(attempts);
 
-            // LOCK ACCOUNT AFTER 5 FAILED ATTEMPTS
             if (attempts >= MAX_FAILED_ATTEMPTS) {
-
-                user.setLockedUntil(
-                        now.plusMinutes(LOCK_DURATION_MINUTES)
-                );
-
+                user.setLockedUntil(now.plusMinutes(LOCK_DURATION_MINUTES));
                 userRepository.saveAndFlush(user);
-
-                throw new ResponseStatusException(
-                        HttpStatus.LOCKED,
-                        "Too many failed attempts. Account locked for 15 minutes."
-                );
+                auditLogService.log(user.getId(), "ACCOUNT_LOCKED", "Locked for 15 minutes after 5 failed attempts");
+                throw new ResponseStatusException(HttpStatus.LOCKED, "Too many failed attempts. Account locked for 15 minutes.");
             }
 
             userRepository.saveAndFlush(user);
-
-            throw new ResponseStatusException(
-                    HttpStatus.UNAUTHORIZED,
-                    "Invalid email or password"
-            );
+            auditLogService.log(user.getId(), "LOGIN_FAILED", "Invalid password attempt " + attempts);
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid email or password");
         }
 
-        // RESET FAILED ATTEMPTS AFTER SUCCESSFUL LOGIN
+        if (!"ACTIVE".equals(user.getStatus())) {
+            auditLogService.log(user.getId(), "LOGIN_BLOCKED_INACTIVE", "Account inactive");
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Account is not active");
+        }
+
         user.setFailedLoginAttempts(0);
         user.setLockedUntil(null);
         userRepository.saveAndFlush(user);
 
-        // GENERATE JWT TOKEN
-        String token = jwtService.generateToken(
-                user.getId(),
-                user.getRole()
-        );
+        auditLogService.log(user.getId(), "LOGIN_SUCCESS", "Role: " + user.getRole());
 
-        return new AuthResponse(
-                token,
-                user.getId(),
-                user.getRole()
-        );
+        String token = jwtService.generateToken(user.getId(), user.getRole());
+        return new AuthResponse(token, user.getId(), user.getRole(), user.isMustChangePassword());
+    }
+
+    @Transactional
+    public void changePassword(Long userId, String currentPassword, String newPassword) {
+        User user = userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
+        if (!user.isMustChangePassword()) {
+            if (currentPassword == null || !passwordEncoder.matches(currentPassword, user.getPasswordHash())) {
+                throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Current password is incorrect");
+            }
+        }
+        user.setPasswordHash(passwordEncoder.encode(newPassword));
+        user.setMustChangePassword(false);
+        userRepository.save(user);
+        auditLogService.log(userId, "PASSWORD_CHANGED", "User updated password");
+    }
+
+    public String issueWsTicket(Long userId) {
+        User user = getUserById(userId);
+        if (!"ACTIVE".equals(user.getStatus())) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Account is not active");
+        }
+        return jwtService.generateWsTicket(user.getId(), user.getRole());
+    }
+
+    public User getUserById(Long userId) {
+        return userRepository.findById(userId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
 }

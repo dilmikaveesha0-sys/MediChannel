@@ -1,8 +1,7 @@
-
 package com.medichannel.backend.entity;
 
+import com.medichannel.backend.security.AesGcmAttributeConverter;
 import jakarta.persistence.*;
-import java.time.LocalDate;
 
 @Entity
 @Table(name = "patients")
@@ -15,19 +14,30 @@ public class Patient {
     @Column(name = "user_id", nullable = false, unique = true)
     private Long userId;
 
-    @Column(name = "full_name", nullable = false, length = 150)
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(name = "full_name", nullable = false, columnDefinition = "text")
     private String fullName;
+
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(name = "nic_encrypted", nullable = false, columnDefinition = "text")
+    private String nic;
 
     @Column(name = "nic_hash", nullable = false, unique = true, length = 128)
     private String nicHash;
 
-    @Column(name = "date_of_birth", nullable = false)
-    private LocalDate dateOfBirth;
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(name = "date_of_birth", nullable = false, columnDefinition = "text")
+    private String dateOfBirth;
 
-    @Column(name = "phone", nullable = false, length = 25)
+    @Column(name = "gender", nullable = false, length = 20)
+    private String gender;
+
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(name = "phone", nullable = false, columnDefinition = "text")
     private String phone;
 
-    @Column(name = "address")
+    @Convert(converter = AesGcmAttributeConverter.class)
+    @Column(name = "address", columnDefinition = "text")
     private String address;
 
     public Patient() {
@@ -57,6 +67,14 @@ public class Patient {
         this.fullName = fullName;
     }
 
+    public String getNic() {
+        return nic;
+    }
+
+    public void setNic(String nic) {
+        this.nic = nic;
+    }
+
     public String getNicHash() {
         return nicHash;
     }
@@ -65,12 +83,20 @@ public class Patient {
         this.nicHash = nicHash;
     }
 
-    public LocalDate getDateOfBirth() {
+    public String getDateOfBirth() {
         return dateOfBirth;
     }
 
-    public void setDateOfBirth(LocalDate dateOfBirth) {
+    public void setDateOfBirth(String dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
     }
 
     public String getPhone() {

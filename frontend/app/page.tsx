@@ -1,258 +1,552 @@
-
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import Navbar from "@/components/Navbar";
+import StatusBadge from "@/components/StatusBadge";
+import { authFetch, publicFetch } from "@/lib/api";
+import {
+  AuthUser,
+  FeedbackItem,
+  NoticeItem,
+  Session,
+  Specialisation,
+} from "@/lib/types";
+import { createStompClient, safeJsonParse } from "@/lib/ws";
 
-type LoginResponse = {
-  token: string;
-  tokenType: string;
-  userId: number;
-  role: string;
-};
+const CARD_IMG_1 = "/images/card-queue.jpg";
+const CARD_IMG_2 = "/images/card-security.jpg";
+const CARD_IMG_3 = "/images/card-telemed.jpg";
 
-export default function Home() {
-  const router = useRouter();
+const QUEUE_BARS = [
+  { day: "M", pct: 64 },
+  { day: "T", pct: 74 },
+  { day: "W", pct: 57 },
+  { day: "T", pct: 78 },
+  { day: "F", pct: 68 },
+  { day: "S", pct: 56 },
+  { day: "S", pct: 65 },
+];
 
-  const [showPassword, setShowPassword] = useState(false);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
+export default function HomePage() {
+  const [user, setUser] = useState<AuthUser | null>(null);
+  const [specialisations, setSpecialisations] = useState<Specialisation[]>([]);
+  const [sessions, setSessions] = useState<Session[]>([]);
+  const [notices, setNotices] = useState<NoticeItem[]>([]);
+  const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([]);
 
-  async function handleLogin(
-    e: React.FormEvent<HTMLFormElement>
-  ) {
-    e.preventDefault();
+  const [doctorName, setDoctorName] = useState("");
+  const [specialisationId, setSpecialisationId] = useState("");
+  const [date, setDate] = useState("");
+  const [sessionType, setSessionType] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    setMessage("");
+  async function loadSessions() {
     setLoading(true);
-
+    setError("");
     try {
-      const response = await fetch(
-        "http://localhost:8080/api/auth/login",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            email: email.trim(),
-            password: password,
-          }),
-        }
+      const params = new URLSearchParams();
+      if (doctorName.trim()) params.set("doctorName", doctorName.trim());
+      if (specialisationId) params.set("specialisationId", specialisationId);
+      if (date) params.set("date", date);
+      if (sessionType) params.set("sessionType", sessionType);
+
+      const query = params.toString();
+      const data = await publicFetch<Session[]>(
+        `/api/sessions${query ? `?${query}` : ""}`
       );
-
-      const responseText = await response.text();
-
-      let data: Partial<LoginResponse> & {
-        message?: string;
-        detail?: string;
-        error?: string;
-      } = {};
-
-      try {
-        data = responseText ? JSON.parse(responseText) : {};
-      } catch {
-        data = {};
-      }
-
-      if (!response.ok) {
-        setMessage(
-          data.detail ||
-          data.message ||
-          data.error ||
-          "Login failed. Please check your email and password."
-        );
-        return;
-      }
-
-      if (!data.token || !data.role || data.userId == null) {
-        setMessage(
-          "Login response is incomplete. Please contact the administrator."
-        );
-        return;
-      }
-
-      // Save login information for this browser tab
-      sessionStorage.setItem("token", data.token);
-      sessionStorage.setItem("tokenType", data.tokenType || "Bearer");
-      sessionStorage.setItem("userId", String(data.userId));
-      sessionStorage.setItem("role", data.role);
-
-      setMessage("Login successful!");
-
-      // Redirect only ADMIN to the existing Admin Dashboard
-      if (data.role.toUpperCase() === "ADMIN") {
-        router.push("/dashboard");
-      } else {
-        setMessage(
-          "Login successful! Your " +
-          data.role +
-          " dashboard is not available yet."
-        );
-      }
-
-    } catch (error) {
-      console.error("Login error:", error);
-
-      setMessage(
-        "Cannot connect to backend. Please make sure the Spring Boot server is running."
+      setSessions(data);
+    } catch (err: unknown) {
+      setError(
+        err instanceof Error ? err.message : "Failed to load channelling sessions"
       );
-
     } finally {
       setLoading(false);
     }
   }
 
+  useEffect(() => {
+    authFetch<AuthUser>("/api/auth/me").then(setUser).catch(() => {});
+    publicFetch<Specialisation[]>("/api/specialisations")
+      .then(setSpecialisations)
+      .catch(() => {});
+    publicFetch<NoticeItem[]>("/api/notices/public")
+      .then(setNotices)
+      .catch(() => {});
+    publicFetch<FeedbackItem[]>("/api/feedback/approved")
+      .then(setFeedbackList)
+      .catch(() => {});
+    publicFetch<Session[]>("/api/sessions")
+      .then(setSessions)
+      .catch((err: unknown) =>
+        setError(
+          err instanceof Error ? err.message : "Failed to load channelling sessions"
+        )
+      )
+      .finally(() => setLoading(false));
+  }, []);
+
+  // Subscribe to live availability updates for visible sessions (RT-02)
+  const sessionIdsKey = sessions.map((s) => s.id).join(",");
+  useEffect(() => {
+    if (!sessionIdsKey) return;
+    const ids = sessionIdsKey.split(",").map(Number);
+    const client = createStompClient(null, (c) => {
+      ids.forEach((id) => {
+        c.subscribe(`/topic/sessions/${id}/availability`, (msg) => {
+          const update = safeJsonParse<{
+            sessionId: number;
+            bookedCount: number;
+            numbersLeft: number;
+            status: string;
+          }>(msg);
+          if (!update) return;
+          setSessions((prev) =>
+            prev.map((item) =>
+              item.id === update.sessionId
+                ? {
+                    ...item,
+                    bookedCount: update.bookedCount,
+                    numbersLeft: update.numbersLeft,
+                    status: update.status as Session["status"],
+                  }
+                : item
+            )
+          );
+        });
+      });
+    });
+
+    return () => {
+      client.deactivate();
+    };
+  }, [sessionIdsKey]);
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-slate-100 p-5">
-      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+    <div className="min-h-screen bg-[#EEF0E4] text-[#28311F]">
+      <Navbar user={user} />
 
-        {/* Left Side */}
-        <section className="flex flex-col justify-center bg-gradient-to-br from-blue-950 via-blue-800 to-teal-600 p-10 text-white md:p-14">
-
-          <div className="mb-12 flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-2xl font-bold text-blue-800">
-              +
-            </div>
-
-            <h1 className="text-2xl font-bold tracking-wide">
-              MediChannel
+      {/* Soft Sage Hero Section */}
+      <section
+        className="relative overflow-hidden border-b border-[#28311F]/10 bg-[#EEF0E4]"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(169,209,142,0.34), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 20%, rgba(169,209,142,0.3), transparent 70%), linear-gradient(180deg, #EEF0E4 0%, #E7ECD9 100%)",
+        }}
+      >
+        <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="anim-rise-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#535E49]">
+              Lanka Care Hospital • Colombo
+            </p>
+            <h1 className="font-editorial anim-rise-1 mt-3 text-4xl font-medium leading-[1.12] tracking-tight text-[#28311F] sm:text-5xl lg:text-[54px]">
+              Smarter Hospital Care,
+              <br />
+              Calm &amp; Connected
             </h1>
-          </div>
-
-          <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-teal-200">
-            Your Health, Our Priority
-          </p>
-
-          <h2 className="mb-6 text-4xl font-bold leading-tight">
-            Better Healthcare,
-            <br />
-            Better Life.
-          </h2>
-
-          <p className="max-w-sm text-base leading-7 text-blue-100">
-            Welcome to MediChannel. Access your healthcare
-            services and manage your medical appointments
-            in one convenient place.
-          </p>
-
-          <div className="mt-12 border-t border-white/20 pt-6">
-            <p className="text-sm text-blue-100">
-              Your trusted healthcare channeling platform.
+            <p className="anim-rise-2 mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#46523C] sm:text-base">
+              Book physical or online doctor consultations, follow the live
+              channelling queue, and consult securely — anytime, anywhere.
             </p>
-          </div>
-        </section>
 
-        {/* Right Side */}
-        <section className="flex flex-col justify-center px-7 py-12 sm:px-12 md:px-14">
-
-          <div className="mb-8">
-            <h2 className="mb-3 text-3xl font-bold text-slate-800">
-              Welcome Back!
-            </h2>
-
-            <p className="text-sm text-slate-500">
-              Please sign in to your MediChannel account.
-            </p>
-          </div>
-
-          <form onSubmit={handleLogin} className="space-y-6">
-
-            {/* Email */}
-            <div>
-              <label
-                htmlFor="email"
-                className="mb-2 block text-sm font-semibold text-slate-700"
+            <div className="anim-rise-3 mt-7 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="#sessions-search"
+                className="moss-pill inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold shadow-md"
               >
-                Email Address
-              </label>
-
-              <input
-                id="email"
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
-                className="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm text-slate-800 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-              />
-            </div>
-
-            {/* Password */}
-            <div>
-              <label
-                htmlFor="password"
-                className="mb-2 block text-sm font-semibold text-slate-700"
-              >
-                Password
-              </label>
-
-              <div className="relative">
-                <input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Enter your password"
-                  className="w-full rounded-xl border border-slate-300 px-4 py-3 pr-20 text-sm text-slate-800 outline-none transition focus:border-blue-600 focus:ring-2 focus:ring-blue-100"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-blue-700"
+                Find a Doctor Today <span className="arrow-nudge">↗</span>
+              </a>
+              {!user?.authenticated && (
+                <Link
+                  href="/register"
+                  className="rounded-full border border-[#28311F]/20 bg-white/75 px-6 py-3 text-sm font-semibold text-[#28311F] backdrop-blur transition hover:-translate-y-0.5 hover:bg-white"
                 >
-                  {showPassword ? "Hide" : "Show"}
-                </button>
+                  Patient Registration
+                </Link>
+              )}
+            </div>
+          </div>
+
+          {/* Three Frosted-Glass Portrait Feature Cards */}
+          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+            {/* Card 1: Live Queue */}
+            <div className="anim-card-1 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
+              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c6d6b4] to-[#8eb378]">
+                <Image
+                  src={CARD_IMG_1}
+                  alt="Patient checking live channelling queue in a calm hospital lounge"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/80 via-[#1f2917]/20 to-transparent" />
+                <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
+                  <div className="flex items-center justify-between">
+                    <span className="font-metrics text-sm font-semibold">
+                      Live Queue
+                    </span>
+                    <span className="font-metrics rounded-full bg-[#A9D18E]/30 px-2 py-0.5 text-[10px] font-semibold text-[#EEF0E4]">
+                      REAL-TIME WS
+                    </span>
+                  </div>
+                  <div className="mt-3 flex h-14 items-end justify-between gap-2 px-1">
+                    {QUEUE_BARS.map((b, idx) => (
+                      <div
+                        key={idx}
+                        className="flex flex-1 flex-col items-center gap-1"
+                      >
+                        <div className="flex h-10 w-full items-end justify-center">
+                          <div
+                            className="anim-bar w-2 rounded-full bg-gradient-to-t from-[#A9D18E] to-white/95"
+                            style={{ height: `${b.pct}%` }}
+                          />
+                        </div>
+                        <span className="font-metrics text-[10px] text-white/80">
+                          {b.day}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-[11px] text-white/85">
+                    Live &ldquo;Now Serving&rdquo; &amp; 3-away alerts without waiting rooms
+                  </p>
+                </div>
               </div>
             </div>
 
-            {/* Forgot Password */}
-            <div className="flex justify-end">
+            {/* Card 2: Encrypted Care */}
+            <div className="anim-card-2 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
+              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#b8cca4] to-[#7c9f68]">
+                <Image
+                  src={CARD_IMG_2}
+                  alt="Doctor reviewing encrypted medical records on a digital tablet"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover object-[50%_18%] transition duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/75 via-transparent to-transparent" />
+                <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-metrics text-2xl font-bold tracking-tight">
+                      AES-256-GCM
+                    </span>
+                    <span className="font-metrics rounded-full bg-[#A9D18E]/30 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#EEF0E4]">
+                      PRIVACY PROTECTED
+                    </span>
+                  </div>
+                  <p className="font-metrics mt-1 text-xs font-medium text-white/90">
+                    Medical Records · Prescriptions · Chat
+                  </p>
+                  <p className="mt-1.5 text-[11px] text-white/80">
+                    Encrypted at rest; visible only to you &amp; your treating doctor
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Card 3: Online Consultations (anchored 50% 8% so head is never cropped) */}
+            <div className="anim-card-3 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
+              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c9d8b8] to-[#87ad72]">
+                <Image
+                  src={CARD_IMG_3}
+                  alt="Consultant doctor conducting a private online video consultation"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover object-[50%_20%] transition duration-500 group-hover:scale-[1.03]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/80 via-[#1f2917]/15 to-transparent" />
+                <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
+                  <div className="flex items-center justify-between">
+                    <span className="font-metrics text-sm font-semibold">
+                      Online Consultations
+                    </span>
+                    <span className="font-metrics text-xs text-[#A9D18E]">
+                      30m cutoff
+                    </span>
+                  </div>
+                  <svg
+                    viewBox="0 0 260 54"
+                    className="mt-2 h-12 w-full overflow-visible"
+                    aria-hidden="true"
+                  >
+                    <defs>
+                      <linearGradient id="sageArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
+                        <stop offset="100%" stopColor="#A9D18E" stopOpacity="0.05" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,34 L43,35 L86,42 L130,33 L173,44 L216,12 L260,20 L260,54 L0,54 Z"
+                      fill="url(#sageArea)"
+                    />
+                    <path
+                      d="M0,34 L43,35 L86,42 L130,33 L173,44 L216,12 L260,20"
+                      fill="none"
+                      stroke="#FFFFFF"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                  <p className="mt-1 text-[11px] text-white/85">
+                    Private doctor–patient rooms with instant digital prescriptions
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Search & Live Sessions */}
+      <main className="mx-auto max-w-7xl space-y-12 px-4 py-12 sm:px-6">
+        <section id="sessions-search" className="scroll-mt-20">
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              loadSessions();
+            }}
+            className="glass-panel grid gap-3 rounded-3xl p-4 shadow-md sm:grid-cols-2 lg:grid-cols-5"
+          >
+            <input
+              type="text"
+              value={doctorName}
+              onChange={(e) => setDoctorName(e.target.value)}
+              placeholder="Search doctor name..."
+              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+            />
+
+            <select
+              value={specialisationId}
+              onChange={(e) => setSpecialisationId(e.target.value)}
+              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+            >
+              <option value="">All Specialisations</option>
+              {specialisations.map((sp) => (
+                <option key={sp.id} value={sp.id}>
+                  {sp.name}
+                </option>
+              ))}
+            </select>
+
+            <input
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+            />
+
+            <select
+              value={sessionType}
+              onChange={(e) => setSessionType(e.target.value)}
+              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+            >
+              <option value="">All Types (Physical &amp; Online)</option>
+              <option value="PHYSICAL">Physical Visit</option>
+              <option value="ONLINE">Online Consultation</option>
+            </select>
+
+            <button
+              type="submit"
+              className="moss-pill rounded-2xl px-5 py-2.5 text-sm font-semibold shadow-sm"
+            >
+              Search Sessions <span className="arrow-nudge">↗</span>
+            </button>
+          </form>
+
+          {/* Hospital Notices */}
+          {notices.length > 0 && (
+            <div id="notices-section" className="mt-8 grid gap-4 md:grid-cols-2">
+              {notices.map((n) => (
+                <div
+                  key={n.id}
+                  className="glass-panel rounded-3xl border-[#A9D18E]/60 bg-[#DCE4CE]/60 p-5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <h2 className="font-editorial text-base font-semibold text-[#28311F]">
+                      {n.title}
+                    </h2>
+                    <span className="font-metrics rounded-full bg-[#2C3A22]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#2C3A22]">
+                      Notice
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#46523C]">
+                    {n.content}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Sessions Grid */}
+          <div className="mt-10">
+            <div className="mb-5 flex items-center justify-between">
+              <div>
+                <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+                  Available Channelling Sessions
+                </h2>
+                <p className="text-xs text-[#535E49]">
+                  Numbers left update automatically in real time
+                </p>
+              </div>
               <button
                 type="button"
-                onClick={() =>
-                  setMessage(
-                    "Please contact the system administrator for password assistance."
-                  )
-                }
-                className="text-sm font-semibold text-blue-700 hover:underline"
+                onClick={() => {
+                  setDoctorName("");
+                  setSpecialisationId("");
+                  setDate("");
+                  setSessionType("");
+                  setTimeout(loadSessions, 0);
+                }}
+                className="text-xs font-semibold text-[#2C3A22] hover:underline"
               >
-                Forgot Password?
+                Reset Filters
               </button>
             </div>
 
-            {/* Sign In */}
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full rounded-xl bg-blue-800 py-3.5 font-semibold text-white shadow-lg transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {loading ? "Signing In..." : "Sign In"}
-            </button>
-
-            {/* Message */}
-            {message && (
-              <p
-                role="status"
-                aria-live="polite"
-                className="rounded-lg bg-blue-50 p-3 text-center text-sm text-blue-800"
-              >
-                {message}
-              </p>
+            {error && (
+              <div className="mb-4 rounded-2xl border border-rose-300 bg-rose-50 p-4 text-sm text-rose-800">
+                {error}
+              </div>
             )}
 
-          </form>
+            {loading ? (
+              <div className="glass-panel rounded-3xl p-12 text-center text-sm text-[#535E49]">
+                Loading channelling sessions...
+              </div>
+            ) : sessions.length === 0 ? (
+              <div className="glass-panel rounded-3xl p-12 text-center">
+                <p className="font-semibold text-[#28311F]">
+                  No matching sessions found
+                </p>
+                <p className="mt-1 text-xs text-[#535E49]">
+                  Try clearing your filters or selecting another date.
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+                {sessions.map((s) => {
+                  const pct =
+                    s.capacity > 0
+                      ? Math.round((s.numbersLeft / s.capacity) * 100)
+                      : 0;
+                  return (
+                    <div
+                      key={s.id}
+                      className="glass-panel flex flex-col justify-between rounded-[24px] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                    >
+                      <div>
+                        <div className="flex items-start justify-between gap-2">
+                          <div>
+                            <h3 className="font-editorial text-lg font-semibold text-[#28311F]">
+                              {s.doctorName}
+                            </h3>
+                            <p className="text-xs font-medium text-[#535E49]">
+                              {s.specialisationName}
+                            </p>
+                          </div>
+                          <StatusBadge value={s.sessionType} />
+                        </div>
 
-          <p className="mt-10 text-center text-xs text-slate-400">
-            © 2026 MediChannel. All rights reserved.
-          </p>
+                        <div className="mt-4 space-y-1.5 text-xs text-[#46523C]">
+                          <p>
+                            <span className="font-semibold text-[#28311F]">
+                              Date:
+                            </span>{" "}
+                            {s.sessionDate}
+                          </p>
+                          <p>
+                            <span className="font-semibold text-[#28311F]">
+                              Time:
+                            </span>{" "}
+                            {s.startTime} – {s.endTime}
+                          </p>
+                          <p>
+                            <span className="font-semibold text-[#28311F]">
+                              Location:
+                            </span>{" "}
+                            {s.sessionType === "ONLINE"
+                              ? "Secure Online Consultation Room"
+                              : `${s.roomNumber || "Room"} ${
+                                  s.roomName ? `(${s.roomName})` : ""
+                                }`}
+                          </p>
+                          <p>
+                            <span className="font-semibold text-[#28311F]">
+                              Fee:
+                            </span>{" "}
+                            LKR {Number(s.consultationFee).toLocaleString()}
+                          </p>
+                        </div>
 
+                        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#28311F]/10">
+                          <div
+                            className="h-full rounded-full bg-gradient-to-r from-[#A9D18E] to-[#2C3A22]"
+                            style={{ width: `${pct}%` }}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="mt-5 flex items-center justify-between border-t border-[#28311F]/10 pt-4">
+                        <div>
+                          <p className="font-metrics text-[11px] uppercase tracking-wider text-[#535E49]">
+                            Numbers Left
+                          </p>
+                          <p className="font-metrics text-xl font-bold text-[#28311F]">
+                            {s.status === "CANCELLED" ||
+                            s.status === "COMPLETED"
+                              ? 0
+                              : s.numbersLeft}{" "}
+                            <span className="text-xs font-normal text-[#647058]">
+                              / {s.capacity}
+                            </span>
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <StatusBadge value={s.status} />
+                          <Link
+                            href={`/sessions/${s.id}`}
+                            className="moss-pill rounded-full px-4 py-2 text-xs font-semibold"
+                          >
+                            Book <span className="arrow-nudge">↗</span>
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         </section>
-      </div>
-    </main>
+
+        {/* Patient Feedback */}
+        {feedbackList.length > 0 && (
+          <section>
+            <h2 className="font-editorial mb-4 text-2xl font-semibold text-[#28311F]">
+              Patient Reflections
+            </h2>
+            <div className="grid gap-4 md:grid-cols-3">
+              {feedbackList.slice(0, 6).map((f) => (
+                <div
+                  key={f.id}
+                  className="glass-panel rounded-3xl p-5 shadow-sm"
+                >
+                  <p className="text-sm font-bold text-[#2C3A22]">
+                    {"★".repeat(f.rating)}
+                    {"☆".repeat(5 - f.rating)}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#46523C]">
+                    {f.comment || "Calm and attentive consultation experience."}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
   );
 }

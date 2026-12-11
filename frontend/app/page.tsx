@@ -325,19 +325,74 @@ export default function HomePage() {
               e.preventDefault();
               loadSessions();
             }}
-            className="glass-panel grid gap-3 rounded-3xl p-4 shadow-md sm:grid-cols-2 lg:grid-cols-5"
+            className="glass-panel grid gap-3 rounded-3xl p-4 shadow-md sm:grid-cols-2 lg:grid-cols-6"
           >
-            <input
-              type="text"
-              value={doctorName}
-              onChange={(e) => setDoctorName(e.target.value)}
-              placeholder="Search doctor name..."
-              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
-            />
+            <div>
+              <input
+                id="search-doctor-name"
+                name="doctorName"
+                type="text"
+                list="doctor-names-list"
+                aria-label="Search doctor name"
+                value={doctorName}
+                onChange={(e) => setDoctorName(e.target.value)}
+                placeholder="Search doctor name..."
+                className="w-full rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+              />
+              <datalist id="doctor-names-list">
+                {doctors.map((doc) => (
+                  <option key={doc.id} value={doc.displayName}>
+                    {doc.specialisationName}
+                  </option>
+                ))}
+              </datalist>
+            </div>
 
             <select
+              id="select-doctor-name"
+              name="selectedDoctor"
+              aria-label="Choose a doctor"
+              value={
+                doctors.some((d) => d.displayName === doctorName)
+                  ? doctorName
+                  : ""
+              }
+              onChange={(e) => {
+                const chosen = e.target.value;
+                setDoctorName(chosen);
+                loadSessions({ doctorName: chosen });
+              }}
+              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+            >
+              <option value="">All Doctors</option>
+              {doctors
+                .filter(
+                  (doc) =>
+                    !specialisationId ||
+                    String(doc.specialisationId) === specialisationId
+                )
+                .map((doc) => (
+                  <option key={doc.id} value={doc.displayName}>
+                    {doc.displayName} ({doc.specialisationName})
+                  </option>
+                ))}
+            </select>
+
+            <select
+              id="select-specialisation"
+              name="specialisationId"
+              aria-label="Specialisation"
               value={specialisationId}
-              onChange={(e) => setSpecialisationId(e.target.value)}
+              onChange={(e) => {
+                const nextSpec = e.target.value;
+                setSpecialisationId(nextSpec);
+                if (nextSpec) {
+                  const matched = doctors.find((d) => d.displayName === doctorName);
+                  if (matched && String(matched.specialisationId) !== nextSpec) {
+                    setDoctorName("");
+                  }
+                }
+              }}
               className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
             >
               <option value="">All Specialisations</option>
@@ -349,13 +404,19 @@ export default function HomePage() {
             </select>
 
             <input
+              id="filter-date"
+              name="date"
               type="date"
+              aria-label="Session date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
               className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
             />
 
             <select
+              id="select-session-type"
+              name="sessionType"
+              aria-label="Session type"
               value={sessionType}
               onChange={(e) => setSessionType(e.target.value)}
               className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"

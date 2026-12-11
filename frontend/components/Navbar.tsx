@@ -103,34 +103,43 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
         </Link>
 
         {/* Center links */}
-        <nav className="hidden items-center gap-5 text-sm font-medium text-[#476285] md:flex">
+        <nav className="hidden items-center gap-3 text-sm font-medium text-[#476285] md:flex lg:gap-4">
           <Link
             href="/"
-            className={`transition hover:text-[#13294B] ${
+            className={`whitespace-nowrap transition hover:text-[#13294B] ${
               pathname === "/" ? "font-semibold text-[#13294B]" : ""
             }`}
           >
             Home
           </Link>
           <span className="text-[#13294B]/25">·</span>
-          <Link href="/#doctors-directory" className="transition hover:text-[#13294B]">
+          <Link href="/#doctors-directory" className="whitespace-nowrap transition hover:text-[#13294B]">
             Doctors
           </Link>
           <span className="text-[#13294B]/25">·</span>
-          <Link href="/#sessions-search" className="transition hover:text-[#13294B]">
+          <Link href="/#sessions-search" className="whitespace-nowrap transition hover:text-[#13294B]">
             Sessions
           </Link>
           <span className="text-[#13294B]/25">·</span>
           <Link
+            href="/services"
+            className={`whitespace-nowrap transition hover:text-[#13294B] ${
+              pathname === "/services" ? "font-semibold text-[#13294B]" : ""
+            }`}
+          >
+            Our Services
+          </Link>
+          <span className="text-[#13294B]/25">·</span>
+          <Link
             href="/about"
-            className={`transition hover:text-[#13294B] ${
+            className={`whitespace-nowrap transition hover:text-[#13294B] ${
               pathname === "/about" ? "font-semibold text-[#13294B]" : ""
             }`}
           >
             About Us
           </Link>
           <span className="text-[#13294B]/25">·</span>
-          <Link href="/#notices-section" className="transition hover:text-[#13294B]">
+          <Link href="/#notices-section" className="whitespace-nowrap transition hover:text-[#13294B]">
             Notices
           </Link>
           {portalLink && (
@@ -177,6 +186,14 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
               +1122345678
             </span>
           </a>
+          <Link
+            href="/services"
+            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
+              pathname === "/services" ? "ring-1 ring-[#1E4D8B]" : ""
+            }`}
+          >
+            Our Services
+          </Link>
           <Link
             href="/about"
             className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${

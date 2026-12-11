@@ -71,29 +71,29 @@ export default function RegisterPage() {
   }
 
   const inputCls =
-    "w-full rounded-2xl border border-[#28311F]/20 bg-white px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]";
+    "w-full rounded-2xl border border-[#13294B]/20 bg-white px-4 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#1E4D8B]";
 
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-[#EEF0E4] p-4"
+      className="flex min-h-screen items-center justify-center bg-[#EEF4FB] p-4"
       style={{
         backgroundImage:
-          "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(169,209,142,0.32), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 85%, rgba(169,209,142,0.28), transparent 70%)",
+          "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(123,184,242,0.32), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 85%, rgba(123,184,242,0.28), transparent 70%)",
       }}
     >
       <div className="glass-panel w-full max-w-2xl rounded-[28px] p-8 shadow-2xl sm:p-10">
         <div className="mb-6 flex items-center justify-between">
           <div>
-            <h1 className="font-editorial text-2xl font-semibold text-[#28311F]">
+            <h1 className="font-editorial text-2xl font-semibold text-[#13294B]">
               Patient Registration
             </h1>
-            <p className="mt-1 text-xs text-[#535E49]">
+            <p className="mt-1 text-xs text-[#476285]">
               All personal details are encrypted at rest using AES-256-GCM.
             </p>
           </div>
           <Link
             href="/"
-            className="text-xs font-semibold text-[#2C3A22] hover:underline"
+            className="text-xs font-semibold text-[#1E4D8B] hover:underline"
           >
             ← Home
           </Link>
@@ -205,11 +205,11 @@ export default function RegisterPage() {
           </button>
         </form>
 
-        <p className="mt-5 text-center text-xs text-[#535E49]">
+        <p className="mt-5 text-center text-xs text-[#476285]">
           Already have an account?{" "}
           <Link
             href="/login"
-            className="font-semibold text-[#2C3A22] hover:underline"
+            className="font-semibold text-[#1E4D8B] hover:underline"
           >
             Sign in
           </Link>

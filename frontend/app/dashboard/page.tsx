@@ -22,7 +22,7 @@ export default function DashboardRedirectPage() {
   }, [router]);
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#EEF0E4] text-sm text-[#535E49]">
+    <main className="flex min-h-screen items-center justify-center bg-[#EEF4FB] text-sm text-[#476285]">
       Redirecting to your MediChannel portal...
     </main>
   );

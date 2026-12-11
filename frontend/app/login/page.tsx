@@ -80,14 +80,14 @@ export default function LoginPage() {
 
   return (
     <main
-      className="flex min-h-screen items-center justify-center bg-[#EEF0E4] p-4"
+      className="flex min-h-screen items-center justify-center bg-[#EEF4FB] p-4"
       style={{
         backgroundImage:
-          "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(169,209,142,0.32), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 85%, rgba(169,209,142,0.28), transparent 70%)",
+          "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(123,184,242,0.32), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 85%, rgba(123,184,242,0.28), transparent 70%)",
       }}
     >
       <div className="glass-panel grid w-full max-w-4xl overflow-hidden rounded-[28px] shadow-2xl md:grid-cols-2">
-        <section className="flex flex-col justify-between bg-[#2C3A22] p-10 text-[#EEF0E4]">
+        <section className="flex flex-col justify-between bg-[#1E4D8B] p-10 text-[#EEF4FB]">
           <div>
             <Link href="/" className="flex items-center gap-2.5">
               <svg
@@ -96,7 +96,7 @@ export default function LoginPage() {
                 viewBox="0 0 28 28"
                 fill="none"
                 aria-hidden="true"
-                className="text-[#A9D18E]"
+                className="text-[#7BB8F2]"
               >
                 <circle cx="14" cy="14" r="5" fill="currentColor" />
                 <line x1="14" y1="2" x2="14" y2="5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -115,12 +115,12 @@ export default function LoginPage() {
             <h1 className="font-editorial mt-10 text-3xl font-medium leading-tight">
               Lanka Care Hospital Portal
             </h1>
-            <p className="mt-3 text-sm leading-relaxed text-[#DCE4CE]">
+            <p className="mt-3 text-sm leading-relaxed text-[#D6E6F7]">
               Sign in to manage appointments, follow the live queue, conduct
               encrypted online consultations, or administer hospital operations.
             </p>
           </div>
-          <p className="mt-8 text-xs text-[#A9D18E]">
+          <p className="mt-8 text-xs text-[#7BB8F2]">
             Protected by HTTP-only cookies &amp; AES-256-GCM encryption
           </p>
         </section>
@@ -128,16 +128,16 @@ export default function LoginPage() {
         <section className="bg-white/75 p-8 sm:p-10">
           {mustChangePassword ? (
             <form onSubmit={handleChangePassword} className="space-y-5">
-              <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+              <h2 className="font-editorial text-2xl font-semibold text-[#13294B]">
                 Change Temporary Password
               </h2>
-              <p className="text-xs text-[#535E49]">
+              <p className="text-xs text-[#476285]">
                 Your account requires a new password before continuing. Use 8+
                 characters with a letter, number, and symbol.
               </p>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-[#28311F]">
+                <label className="mb-1.5 block text-sm font-semibold text-[#13294B]">
                   New Password
                 </label>
                 <input
@@ -145,7 +145,7 @@ export default function LoginPage() {
                   required
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full rounded-2xl border border-[#28311F]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#2C3A22]"
+                  className="w-full rounded-2xl border border-[#13294B]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#1E4D8B]"
                 />
               </div>
 
@@ -166,10 +166,10 @@ export default function LoginPage() {
           ) : (
             <form onSubmit={handleLogin} className="space-y-5">
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+                <h2 className="font-editorial text-2xl font-semibold text-[#13294B]">
                   Welcome Back
                 </h2>
-                <p className="mt-1 text-xs text-[#535E49]">
+                <p className="mt-1 text-xs text-[#476285]">
                   Enter your registered email and password.
                 </p>
               </div>
@@ -177,7 +177,7 @@ export default function LoginPage() {
               <div>
                 <label
                   htmlFor="email"
-                  className="mb-1.5 block text-sm font-semibold text-[#28311F]"
+                  className="mb-1.5 block text-sm font-semibold text-[#13294B]"
                 >
                   Email Address
                 </label>
@@ -188,14 +188,14 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@example.com"
-                  className="w-full rounded-2xl border border-[#28311F]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#2C3A22]"
+                  className="w-full rounded-2xl border border-[#13294B]/20 bg-white px-4 py-2.5 text-sm outline-none focus:border-[#1E4D8B]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="password"
-                  className="mb-1.5 block text-sm font-semibold text-[#28311F]"
+                  className="mb-1.5 block text-sm font-semibold text-[#13294B]"
                 >
                   Password
                 </label>
@@ -207,12 +207,12 @@ export default function LoginPage() {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Enter password"
-                    className="w-full rounded-2xl border border-[#28311F]/20 bg-white px-4 py-2.5 pr-16 text-sm outline-none focus:border-[#2C3A22]"
+                    className="w-full rounded-2xl border border-[#13294B]/20 bg-white px-4 py-2.5 pr-16 text-sm outline-none focus:border-[#1E4D8B]"
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#2C3A22]"
+                    className="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-semibold text-[#1E4D8B]"
                   >
                     {showPassword ? "Hide" : "Show"}
                   </button>
@@ -236,11 +236,11 @@ export default function LoginPage() {
                 {loading ? "Signing In..." : "Sign In ↗"}
               </button>
 
-              <p className="text-center text-xs text-[#535E49]">
+              <p className="text-center text-xs text-[#476285]">
                 New patient?{" "}
                 <Link
                   href="/register"
-                  className="font-semibold text-[#2C3A22] hover:underline"
+                  className="font-semibold text-[#1E4D8B] hover:underline"
                 >
                   Create an account
                 </Link>

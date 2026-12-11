@@ -70,7 +70,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
       : null;
 
   return (
-    <header className="anim-nav sticky top-0 z-40 border-b border-[#28311F]/10 bg-[#EEF0E4]/85 backdrop-blur-md">
+    <header className="anim-nav sticky top-0 z-40 border-b border-[#13294B]/10 bg-[#EEF4FB]/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         {/* Left: Sun mark SVG + MediChannel */}
         <Link href="/" className="flex items-center gap-2.5">
@@ -80,7 +80,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             viewBox="0 0 28 28"
             fill="none"
             aria-hidden="true"
-            className="text-[#28311F]"
+            className="text-[#13294B]"
           >
             <circle cx="14" cy="14" r="5" fill="currentColor" />
             <line x1="14" y1="2" x2="14" y2="5.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -93,54 +93,54 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             <line x1="8" y1="20" x2="5.5" y2="22.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
           </svg>
           <div>
-            <span className="font-editorial text-xl font-semibold tracking-tight text-[#28311F]">
+            <span className="font-editorial text-xl font-semibold tracking-tight text-[#13294B]">
               MediChannel
             </span>
-            <span className="hidden text-[11px] font-medium text-[#535E49] sm:block">
+            <span className="hidden text-[11px] font-medium text-[#476285] sm:block">
               Lanka Care Hospital
             </span>
           </div>
         </Link>
 
         {/* Center links */}
-        <nav className="hidden items-center gap-5 text-sm font-medium text-[#535E49] md:flex">
+        <nav className="hidden items-center gap-5 text-sm font-medium text-[#476285] md:flex">
           <Link
             href="/"
-            className={`transition hover:text-[#28311F] ${
-              pathname === "/" ? "font-semibold text-[#28311F]" : ""
+            className={`transition hover:text-[#13294B] ${
+              pathname === "/" ? "font-semibold text-[#13294B]" : ""
             }`}
           >
             Home
           </Link>
-          <span className="text-[#28311F]/25">·</span>
-          <Link href="/#doctors-directory" className="transition hover:text-[#28311F]">
+          <span className="text-[#13294B]/25">·</span>
+          <Link href="/#doctors-directory" className="transition hover:text-[#13294B]">
             Doctors
           </Link>
-          <span className="text-[#28311F]/25">·</span>
-          <Link href="/#sessions-search" className="transition hover:text-[#28311F]">
+          <span className="text-[#13294B]/25">·</span>
+          <Link href="/#sessions-search" className="transition hover:text-[#13294B]">
             Sessions
           </Link>
-          <span className="text-[#28311F]/25">·</span>
+          <span className="text-[#13294B]/25">·</span>
           <Link
             href="/about"
-            className={`transition hover:text-[#28311F] ${
-              pathname === "/about" ? "font-semibold text-[#28311F]" : ""
+            className={`transition hover:text-[#13294B] ${
+              pathname === "/about" ? "font-semibold text-[#13294B]" : ""
             }`}
           >
             About Us
           </Link>
-          <span className="text-[#28311F]/25">·</span>
-          <Link href="/#notices-section" className="transition hover:text-[#28311F]">
+          <span className="text-[#13294B]/25">·</span>
+          <Link href="/#notices-section" className="transition hover:text-[#13294B]">
             Notices
           </Link>
           {portalLink && (
             <>
-              <span className="text-[#28311F]/25">·</span>
+              <span className="text-[#13294B]/25">·</span>
               <Link
                 href={portalLink.href}
-                className={`transition hover:text-[#28311F] ${
+                className={`transition hover:text-[#13294B] ${
                   pathname.startsWith(portalLink.href)
-                    ? "font-semibold text-[#28311F]"
+                    ? "font-semibold text-[#13294B]"
                     : ""
                 }`}
               >
@@ -154,8 +154,8 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <Link
             href="/about"
-            className={`rounded-full border border-[#28311F]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#28311F] md:hidden ${
-              pathname === "/about" ? "ring-1 ring-[#2C3A22]" : ""
+            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
+              pathname === "/about" ? "ring-1 ring-[#1E4D8B]" : ""
             }`}
           >
             About Us
@@ -163,7 +163,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
           {portalLink && (
             <Link
               href={portalLink.href}
-              className="rounded-full bg-[#28311F]/10 px-3.5 py-1.5 text-xs font-semibold text-[#28311F] md:hidden"
+              className="rounded-full bg-[#13294B]/10 px-3.5 py-1.5 text-xs font-semibold text-[#13294B] md:hidden"
             >
               {portalLink.label}
             </Link>
@@ -174,11 +174,11 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
               <button
                 type="button"
                 onClick={() => setShowNotifs((v) => !v)}
-                className="relative rounded-full border border-[#28311F]/20 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#28311F] backdrop-blur hover:bg-white"
+                className="relative rounded-full border border-[#13294B]/20 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#13294B] backdrop-blur hover:bg-white"
               >
                 Alerts
                 {unreadCount > 0 && (
-                  <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#2C3A22] px-1 text-[10px] font-bold text-[#EEF0E4]">
+                  <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#1E4D8B] px-1 text-[10px] font-bold text-[#EEF4FB]">
                     {unreadCount}
                   </span>
                 )}
@@ -186,15 +186,15 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
 
               {showNotifs && (
                 <div className="glass-panel absolute right-0 mt-2 w-80 rounded-2xl p-3 shadow-xl">
-                  <div className="mb-2 flex items-center justify-between border-b border-[#28311F]/10 pb-2">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#535E49]">
+                  <div className="mb-2 flex items-center justify-between border-b border-[#13294B]/10 pb-2">
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#476285]">
                       Live Alerts
                     </span>
                     {unreadCount > 0 && (
                       <button
                         type="button"
                         onClick={markAllRead}
-                        className="text-xs font-semibold text-[#2C3A22] hover:underline"
+                        className="text-xs font-semibold text-[#1E4D8B] hover:underline"
                       >
                         Mark all read
                       </button>
@@ -202,7 +202,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
                   </div>
                   <div className="max-h-72 space-y-2 overflow-y-auto">
                     {notifications.length === 0 ? (
-                      <p className="py-4 text-center text-xs text-[#647058]">
+                      <p className="py-4 text-center text-xs text-[#5B7494]">
                         No notifications yet
                       </p>
                     ) : (
@@ -211,12 +211,12 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
                           key={n.id}
                           className={`rounded-xl p-2.5 text-xs ${
                             n.isRead
-                              ? "bg-white/50 text-[#535E49]"
-                              : "bg-[#A9D18E]/35 font-medium text-[#28311F]"
+                              ? "bg-white/50 text-[#476285]"
+                              : "bg-[#7BB8F2]/35 font-medium text-[#13294B]"
                           }`}
                         >
                           <p>{n.message}</p>
-                          <p className="mt-1 text-[10px] text-[#647058]">
+                          <p className="mt-1 text-[10px] text-[#5B7494]">
                             {n.notificationType} •{" "}
                             {new Date(n.createdAt).toLocaleString()}
                           </p>
@@ -231,7 +231,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
 
           {user?.authenticated ? (
             <div className="flex items-center gap-2">
-              <span className="hidden rounded-full border border-[#28311F]/15 bg-white/60 px-3 py-1 text-xs font-semibold text-[#28311F] md:inline-block">
+              <span className="hidden rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1 text-xs font-semibold text-[#13294B] md:inline-block">
                 {user.role}
               </span>
               <button
@@ -246,7 +246,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             <div className="flex items-center gap-2">
               <Link
                 href="/register"
-                className="rounded-full border border-[#28311F]/20 bg-white/65 px-4 py-2 text-xs font-semibold text-[#28311F] transition hover:bg-white"
+                className="rounded-full border border-[#13294B]/20 bg-white/65 px-4 py-2 text-xs font-semibold text-[#13294B] transition hover:bg-white"
               >
                 Register
               </Link>

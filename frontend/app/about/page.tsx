@@ -76,29 +76,29 @@ export default function AboutUsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#EEF0E4] text-[#28311F]">
+    <div className="min-h-screen bg-[#EEF4FB] text-[#13294B]">
       <Navbar user={user} />
 
       {/* Header Band */}
       <section
-        className="border-b border-[#28311F]/10"
+        className="border-b border-[#13294B]/10"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 70% 60% at 15% 15%, rgba(169,209,142,0.32), transparent 70%), radial-gradient(ellipse 65% 55% at 85% 20%, rgba(169,209,142,0.28), transparent 70%), linear-gradient(180deg, #EEF0E4 0%, #E7ECD9 100%)",
+            "radial-gradient(ellipse 70% 60% at 15% 15%, rgba(123,184,242,0.32), transparent 70%), radial-gradient(ellipse 65% 55% at 85% 20%, rgba(123,184,242,0.28), transparent 70%), linear-gradient(180deg, #EEF4FB 0%, #E1ECF8 100%)",
         }}
       >
         <div className="mx-auto max-w-6xl px-4 py-14 text-center sm:px-6 sm:py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#535E49]">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#476285]">
             About Us • Lanka Care Hospital, Colombo
           </p>
-          <h1 className="font-editorial mt-3 text-4xl font-medium leading-tight tracking-tight text-[#28311F] sm:text-5xl">
+          <h1 className="font-editorial mt-3 text-4xl font-medium leading-tight tracking-tight text-[#13294B] sm:text-5xl">
             Calm, Transparent Channelling
             <br />
             Built Around Patient Time
           </h1>
-          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#46523C] sm:text-base">
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#334E6E] sm:text-base">
             MediChannel is the official channelling and consultation platform of{" "}
-            <strong className="font-semibold text-[#28311F]">
+            <strong className="font-semibold text-[#13294B]">
               Lanka Care Hospital, Colombo
             </strong>
             . Designed to replace manual phone registers and unpredictable wait
@@ -108,30 +108,30 @@ export default function AboutUsPage() {
 
           <div className="mt-8 grid gap-4 sm:grid-cols-3">
             <div className="glass-panel rounded-3xl p-5">
-              <p className="font-metrics text-3xl font-bold text-[#2C3A22]">
+              <p className="font-metrics text-3xl font-bold text-[#1E4D8B]">
                 {doctorCount !== null ? doctorCount : "3+"}
               </p>
-              <p className="mt-1 text-xs font-medium text-[#535E49]">
+              <p className="mt-1 text-xs font-medium text-[#476285]">
                 Active Portal Consultants Listed
               </p>
             </div>
             <div className="glass-panel rounded-3xl p-5">
-              <p className="font-metrics text-3xl font-bold text-[#2C3A22]">
+              <p className="font-metrics text-3xl font-bold text-[#1E4D8B]">
                 {specCount !== null ? specCount : "3+"}
               </p>
-              <p className="mt-1 text-xs font-medium text-[#535E49]">
+              <p className="mt-1 text-xs font-medium text-[#476285]">
                 Clinical Specialisations Available
               </p>
             </div>
             <div className="glass-panel rounded-3xl p-5">
-              <p className="font-metrics text-3xl font-bold text-[#2C3A22]">
+              <p className="font-metrics text-3xl font-bold text-[#1E4D8B]">
                 24 / 7
               </p>
-              <p className="mt-1 text-xs font-medium text-[#535E49]">
+              <p className="mt-1 text-xs font-medium text-[#476285]">
                 Hotline Support:{" "}
                 <a
                   href="tel:+1122345678"
-                  className="font-semibold text-[#28311F] underline-offset-2 hover:underline"
+                  className="font-semibold text-[#13294B] underline-offset-2 hover:underline"
                 >
                   +1122345678
                 </a>
@@ -145,10 +145,10 @@ export default function AboutUsPage() {
         {/* Core Care Pillars */}
         <section>
           <div className="mb-6">
-            <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#13294B]">
               Why Patients &amp; Doctors Trust MediChannel
             </h2>
-            <p className="mt-1 text-xs text-[#535E49]">
+            <p className="mt-1 text-xs text-[#476285]">
               Every appointment, queue update, and medical note follows strict
               reliability and privacy standards
             </p>
@@ -159,13 +159,13 @@ export default function AboutUsPage() {
                 key={pillar.title}
                 className="glass-panel rounded-[24px] p-6 shadow-sm"
               >
-                <span className="font-metrics inline-block rounded-full bg-[#DCE4CE] px-3 py-1 text-[10px] font-semibold tracking-wider text-[#2C3A22]">
+                <span className="font-metrics inline-block rounded-full bg-[#D6E6F7] px-3 py-1 text-[10px] font-semibold tracking-wider text-[#1E4D8B]">
                   {pillar.badge}
                 </span>
-                <h3 className="font-editorial mt-3 text-xl font-semibold text-[#28311F]">
+                <h3 className="font-editorial mt-3 text-xl font-semibold text-[#13294B]">
                   {pillar.title}
                 </h3>
-                <p className="mt-2 text-xs leading-relaxed text-[#46523C]">
+                <p className="mt-2 text-xs leading-relaxed text-[#334E6E]">
                   {pillar.description}
                 </p>
               </div>
@@ -176,10 +176,10 @@ export default function AboutUsPage() {
         {/* Patient Journey */}
         <section>
           <div className="mb-6">
-            <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+            <h2 className="font-editorial text-2xl font-semibold text-[#13294B]">
               How Your Visit Works
             </h2>
-            <p className="mt-1 text-xs text-[#535E49]">
+            <p className="mt-1 text-xs text-[#476285]">
               From finding your consultant to receiving your prescription
             </p>
           </div>
@@ -189,13 +189,13 @@ export default function AboutUsPage() {
                 key={item.step}
                 className="glass-panel rounded-3xl p-5 shadow-sm"
               >
-                <p className="font-metrics text-lg font-bold text-[#2C3A22]">
+                <p className="font-metrics text-lg font-bold text-[#1E4D8B]">
                   {item.step}
                 </p>
-                <h3 className="font-editorial mt-2 text-base font-semibold text-[#28311F]">
+                <h3 className="font-editorial mt-2 text-base font-semibold text-[#13294B]">
                   {item.title}
                 </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[#46523C]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[#334E6E]">
                   {item.detail}
                 </p>
               </div>
@@ -206,17 +206,17 @@ export default function AboutUsPage() {
         {/* Hospital Contact & CTA */}
         <section className="glass-panel flex flex-col justify-between gap-6 rounded-[28px] p-8 md:flex-row md:items-center">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#535E49]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#476285]">
               Visit or Contact Us
             </p>
-            <h2 className="font-editorial mt-1 text-2xl font-semibold text-[#28311F]">
+            <h2 className="font-editorial mt-1 text-2xl font-semibold text-[#13294B]">
               Lanka Care Hospital • Colombo
             </h2>
-            <p className="mt-2 text-xs leading-relaxed text-[#46523C]">
+            <p className="mt-2 text-xs leading-relaxed text-[#334E6E]">
               Channelling &amp; Reception Hotline:{" "}
               <a
                 href="tel:+1122345678"
-                className="font-metrics font-semibold text-[#2C3A22] hover:underline"
+                className="font-metrics font-semibold text-[#1E4D8B] hover:underline"
               >
                 +1122345678
               </a>
@@ -233,7 +233,7 @@ export default function AboutUsPage() {
             {!user?.authenticated && (
               <Link
                 href="/register"
-                className="rounded-full border border-[#28311F]/20 bg-white/80 px-6 py-3 text-xs font-semibold text-[#28311F] transition hover:bg-white"
+                className="rounded-full border border-[#13294B]/20 bg-white/80 px-6 py-3 text-xs font-semibold text-[#13294B] transition hover:bg-white"
               >
                 Patient Registration
               </Link>
@@ -242,16 +242,16 @@ export default function AboutUsPage() {
         </section>
       </main>
 
-      <footer className="border-t border-[#28311F]/10 bg-[#E7ECD9]/60 py-6">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#535E49] sm:px-6 md:pr-44">
-          <p className="font-medium text-[#28311F]">
+      <footer className="border-t border-[#13294B]/10 bg-[#E1ECF8]/60 py-6">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#476285] sm:px-6 md:pr-44">
+          <p className="font-medium text-[#13294B]">
             MediChannel — Lanka Care Hospital, Colombo
           </p>
           <p>
             24/7 Channelling Hotline:{" "}
             <a
               href="tel:+1122345678"
-              className="font-metrics font-semibold text-[#2C3A22] hover:underline"
+              className="font-metrics font-semibold text-[#1E4D8B] hover:underline"
             >
               +1122345678
             </a>

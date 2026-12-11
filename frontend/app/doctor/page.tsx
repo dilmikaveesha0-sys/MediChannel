@@ -163,15 +163,15 @@ export default function DoctorPortalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF0E4] text-[#28311F]">
+    <div className="min-h-screen bg-[#EEF4FB] text-[#13294B]">
       <Navbar user={user} />
 
       <main className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <div>
-          <h1 className="font-editorial text-3xl font-semibold text-[#28311F]">
+          <h1 className="font-editorial text-3xl font-semibold text-[#13294B]">
             Doctor Portal
           </h1>
-          <p className="text-xs text-[#535E49]">
+          <p className="text-xs text-[#476285]">
             Manage your channelling queue, call patients live, and conduct
             encrypted online consultations.
           </p>

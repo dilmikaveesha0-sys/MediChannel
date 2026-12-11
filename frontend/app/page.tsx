@@ -142,34 +142,34 @@ export default function HomePage() {
   }, [sessionIdsKey]);
 
   return (
-    <div className="min-h-screen bg-[#EEF0E4] text-[#28311F]">
+    <div className="min-h-screen bg-[#EEF4FB] text-[#13294B]">
       <Navbar user={user} />
 
-      {/* Soft Sage Hero Section */}
+      {/* Soft Blue Hero Section */}
       <section
-        className="relative overflow-hidden border-b border-[#28311F]/10 bg-[#EEF0E4]"
+        className="relative overflow-hidden border-b border-[#13294B]/10 bg-[#EEF4FB]"
         style={{
           backgroundImage:
-            "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(169,209,142,0.34), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 20%, rgba(169,209,142,0.3), transparent 70%), linear-gradient(180deg, #EEF0E4 0%, #E7ECD9 100%)",
+            "radial-gradient(ellipse 70% 60% at 10% 15%, rgba(123,184,242,0.34), transparent 70%), radial-gradient(ellipse 65% 55% at 90% 20%, rgba(123,184,242,0.3), transparent 70%), linear-gradient(180deg, #EEF4FB 0%, #E1ECF8 100%)",
         }}
       >
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="anim-rise-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#535E49]">
+            <p className="anim-rise-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#476285]">
               Lanka Care Hospital • Colombo •{" "}
               <a
                 href="tel:+1122345678"
-                className="text-[#2C3A22] underline-offset-4 hover:underline"
+                className="text-[#1E4D8B] underline-offset-4 hover:underline"
               >
                 Hotline: +1122345678
               </a>
             </p>
-            <h1 className="font-editorial anim-rise-1 mt-3 text-4xl font-medium leading-[1.12] tracking-tight text-[#28311F] sm:text-5xl lg:text-[54px]">
+            <h1 className="font-editorial anim-rise-1 mt-3 text-4xl font-medium leading-[1.12] tracking-tight text-[#13294B] sm:text-5xl lg:text-[54px]">
               Smarter Hospital Care,
               <br />
               Calm &amp; Connected
             </h1>
-            <p className="anim-rise-2 mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#46523C] sm:text-base">
+            <p className="anim-rise-2 mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#334E6E] sm:text-base">
               Book physical or online doctor consultations, follow the live
               channelling queue, and consult securely — anytime, anywhere.
             </p>
@@ -184,7 +184,7 @@ export default function HomePage() {
               {!user?.authenticated && (
                 <Link
                   href="/register"
-                  className="rounded-full border border-[#28311F]/20 bg-white/75 px-6 py-3 text-sm font-semibold text-[#28311F] backdrop-blur transition hover:-translate-y-0.5 hover:bg-white"
+                  className="rounded-full border border-[#13294B]/20 bg-white/75 px-6 py-3 text-sm font-semibold text-[#13294B] backdrop-blur transition hover:-translate-y-0.5 hover:bg-white"
                 >
                   Patient Registration
                 </Link>
@@ -195,8 +195,8 @@ export default function HomePage() {
           {/* Three Frosted-Glass Portrait Feature Cards */}
           <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
             {/* Card 1: Live Queue */}
-            <div className="anim-card-1 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c6d6b4] to-[#8eb378]">
+            <div className="anim-card-1 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
+              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
                 <Image
                   src={CARD_IMG_1}
                   alt="Lanka Care Hospital reception and waiting lounge with live queue screens"
@@ -204,13 +204,13 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/80 via-[#1f2917]/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2747]/80 via-[#0F2747]/20 to-transparent" />
                 <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
                   <div className="flex items-center justify-between">
                     <span className="font-metrics text-sm font-semibold">
                       Live Queue
                     </span>
-                    <span className="font-metrics rounded-full bg-[#A9D18E]/30 px-2 py-0.5 text-[10px] font-semibold text-[#EEF0E4]">
+                    <span className="font-metrics rounded-full bg-[#7BB8F2]/30 px-2 py-0.5 text-[10px] font-semibold text-[#EEF4FB]">
                       REAL-TIME WS
                     </span>
                   </div>
@@ -222,7 +222,7 @@ export default function HomePage() {
                       >
                         <div className="flex h-10 w-full items-end justify-center">
                           <div
-                            className="anim-bar w-2 rounded-full bg-gradient-to-t from-[#A9D18E] to-white/95"
+                            className="anim-bar w-2 rounded-full bg-gradient-to-t from-[#7BB8F2] to-white/95"
                             style={{ height: `${b.pct}%` }}
                           />
                         </div>
@@ -240,8 +240,8 @@ export default function HomePage() {
             </div>
 
             {/* Card 2: Encrypted Care */}
-            <div className="anim-card-2 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#b8cca4] to-[#7c9f68]">
+            <div className="anim-card-2 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
+              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
                 <Image
                   src={CARD_IMG_2}
                   alt="Clinical specialist reviewing laboratory diagnostics and encrypted records"
@@ -249,13 +249,13 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-[35%_18%] transition duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/75 via-transparent to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2747]/75 via-transparent to-transparent" />
                 <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
                   <div className="flex items-baseline justify-between gap-2">
                     <span className="font-metrics text-2xl font-bold tracking-tight">
                       AES-256-GCM
                     </span>
-                    <span className="font-metrics rounded-full bg-[#A9D18E]/30 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#EEF0E4]">
+                    <span className="font-metrics rounded-full bg-[#7BB8F2]/30 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#EEF4FB]">
                       PRIVACY PROTECTED
                     </span>
                   </div>
@@ -270,8 +270,8 @@ export default function HomePage() {
             </div>
 
             {/* Card 3: Physical Consultations */}
-            <div className="anim-card-3 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c9d8b8] to-[#87ad72]">
+            <div className="anim-card-3 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
+              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
                 <Image
                   src={CARD_IMG_3}
                   alt="Consultant doctor meeting with a patient in a consultation room"
@@ -279,13 +279,13 @@ export default function HomePage() {
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-[50%_20%] transition duration-500 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/80 via-[#1f2917]/15 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2747]/80 via-[#0F2747]/15 to-transparent" />
                 <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
                   <div className="flex items-center justify-between">
                     <span className="font-metrics text-sm font-semibold">
                       Physical Consultations
                     </span>
-                    <span className="font-metrics text-xs text-[#A9D18E]">
+                    <span className="font-metrics text-xs text-[#7BB8F2]">
                       1h cutoff
                     </span>
                   </div>
@@ -295,14 +295,14 @@ export default function HomePage() {
                     aria-hidden="true"
                   >
                     <defs>
-                      <linearGradient id="sageArea" x1="0" y1="0" x2="0" y2="1">
+                      <linearGradient id="blueArea" x1="0" y1="0" x2="0" y2="1">
                         <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
-                        <stop offset="100%" stopColor="#A9D18E" stopOpacity="0.05" />
+                        <stop offset="100%" stopColor="#7BB8F2" stopOpacity="0.05" />
                       </linearGradient>
                     </defs>
                     <path
                       d="M0,34 L43,35 L86,42 L130,33 L173,44 L216,12 L260,20 L260,54 L0,54 Z"
-                      fill="url(#sageArea)"
+                      fill="url(#blueArea)"
                     />
                     <path
                       d="M0,34 L43,35 L86,42 L130,33 L173,44 L216,12 L260,20"
@@ -343,7 +343,7 @@ export default function HomePage() {
                 setDoctorName(chosen);
                 loadSessions({ doctorName: chosen });
               }}
-              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+              className="rounded-2xl border border-[#13294B]/15 bg-white/85 px-4 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#1E4D8B]"
             >
               <option value="">All Doctors</option>
               {doctors
@@ -374,7 +374,7 @@ export default function HomePage() {
                   }
                 }
               }}
-              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+              className="rounded-2xl border border-[#13294B]/15 bg-white/85 px-4 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#1E4D8B]"
             >
               <option value="">All Specialisations</option>
               {specialisations.map((sp) => (
@@ -391,7 +391,7 @@ export default function HomePage() {
               aria-label="Session date"
               value={date}
               onChange={(e) => setDate(e.target.value)}
-              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+              className="rounded-2xl border border-[#13294B]/15 bg-white/85 px-4 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#1E4D8B]"
             />
 
             <select
@@ -400,7 +400,7 @@ export default function HomePage() {
               aria-label="Session type"
               value={sessionType}
               onChange={(e) => setSessionType(e.target.value)}
-              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+              className="rounded-2xl border border-[#13294B]/15 bg-white/85 px-4 py-2.5 text-sm text-[#13294B] outline-none focus:border-[#1E4D8B]"
             >
               <option value="">All Types (Physical &amp; Online)</option>
               <option value="PHYSICAL">Physical Visit</option>
@@ -421,17 +421,17 @@ export default function HomePage() {
               {notices.map((n) => (
                 <div
                   key={n.id}
-                  className="glass-panel rounded-3xl border-[#A9D18E]/60 bg-[#DCE4CE]/60 p-5"
+                  className="glass-panel rounded-3xl border-[#7BB8F2]/60 bg-[#D6E6F7]/60 p-5"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h2 className="font-editorial text-base font-semibold text-[#28311F]">
+                    <h2 className="font-editorial text-base font-semibold text-[#13294B]">
                       {n.title}
                     </h2>
-                    <span className="font-metrics rounded-full bg-[#2C3A22]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#2C3A22]">
+                    <span className="font-metrics rounded-full bg-[#1E4D8B]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#1E4D8B]">
                       Notice
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#46523C]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#334E6E]">
                     {n.content}
                   </p>
                 </div>
@@ -443,10 +443,10 @@ export default function HomePage() {
           <div className="mt-10">
             <div className="mb-5 flex items-center justify-between">
               <div>
-                <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+                <h2 className="font-editorial text-2xl font-semibold text-[#13294B]">
                   Available Channelling Sessions
                 </h2>
-                <p className="text-xs text-[#535E49]">
+                <p className="text-xs text-[#476285]">
                   Numbers left update automatically in real time
                 </p>
               </div>
@@ -464,7 +464,7 @@ export default function HomePage() {
                     sessionType: "",
                   });
                 }}
-                className="text-xs font-semibold text-[#2C3A22] hover:underline"
+                className="text-xs font-semibold text-[#1E4D8B] hover:underline"
               >
                 Reset Filters
               </button>
@@ -477,15 +477,15 @@ export default function HomePage() {
             )}
 
             {loading ? (
-              <div className="glass-panel rounded-3xl p-12 text-center text-sm text-[#535E49]">
+              <div className="glass-panel rounded-3xl p-12 text-center text-sm text-[#476285]">
                 Loading channelling sessions...
               </div>
             ) : sessions.length === 0 ? (
               <div className="glass-panel rounded-3xl p-12 text-center">
-                <p className="font-semibold text-[#28311F]">
+                <p className="font-semibold text-[#13294B]">
                   No matching sessions found
                 </p>
-                <p className="mt-1 text-xs text-[#535E49]">
+                <p className="mt-1 text-xs text-[#476285]">
                   Try clearing your filters or selecting another date.
                 </p>
               </div>
@@ -504,31 +504,31 @@ export default function HomePage() {
                       <div>
                         <div className="flex items-start justify-between gap-2">
                           <div>
-                            <h3 className="font-editorial text-lg font-semibold text-[#28311F]">
+                            <h3 className="font-editorial text-lg font-semibold text-[#13294B]">
                               {s.doctorName}
                             </h3>
-                            <p className="text-xs font-medium text-[#535E49]">
+                            <p className="text-xs font-medium text-[#476285]">
                               {s.specialisationName}
                             </p>
                           </div>
                           <StatusBadge value={s.sessionType} />
                         </div>
 
-                        <div className="mt-4 space-y-1.5 text-xs text-[#46523C]">
+                        <div className="mt-4 space-y-1.5 text-xs text-[#334E6E]">
                           <p>
-                            <span className="font-semibold text-[#28311F]">
+                            <span className="font-semibold text-[#13294B]">
                               Date:
                             </span>{" "}
                             {s.sessionDate}
                           </p>
                           <p>
-                            <span className="font-semibold text-[#28311F]">
+                            <span className="font-semibold text-[#13294B]">
                               Time:
                             </span>{" "}
                             {s.startTime} – {s.endTime}
                           </p>
                           <p>
-                            <span className="font-semibold text-[#28311F]">
+                            <span className="font-semibold text-[#13294B]">
                               Location:
                             </span>{" "}
                             {s.sessionType === "ONLINE"
@@ -538,32 +538,32 @@ export default function HomePage() {
                                 }`}
                           </p>
                           <p>
-                            <span className="font-semibold text-[#28311F]">
+                            <span className="font-semibold text-[#13294B]">
                               Fee:
                             </span>{" "}
                             LKR {Number(s.consultationFee).toLocaleString()}
                           </p>
                         </div>
 
-                        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#28311F]/10">
+                        <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[#13294B]/10">
                           <div
-                            className="h-full rounded-full bg-gradient-to-r from-[#A9D18E] to-[#2C3A22]"
+                            className="h-full rounded-full bg-gradient-to-r from-[#7BB8F2] to-[#1E4D8B]"
                             style={{ width: `${pct}%` }}
                           />
                         </div>
                       </div>
 
-                      <div className="mt-5 flex items-center justify-between border-t border-[#28311F]/10 pt-4">
+                      <div className="mt-5 flex items-center justify-between border-t border-[#13294B]/10 pt-4">
                         <div>
-                          <p className="font-metrics text-[11px] uppercase tracking-wider text-[#535E49]">
+                          <p className="font-metrics text-[11px] uppercase tracking-wider text-[#476285]">
                             Numbers Left
                           </p>
-                          <p className="font-metrics text-xl font-bold text-[#28311F]">
+                          <p className="font-metrics text-xl font-bold text-[#13294B]">
                             {s.status === "CANCELLED" ||
                             s.status === "COMPLETED"
                               ? 0
                               : s.numbersLeft}{" "}
-                            <span className="text-xs font-normal text-[#647058]">
+                            <span className="text-xs font-normal text-[#5B7494]">
                               / {s.capacity}
                             </span>
                           </p>
@@ -590,24 +590,24 @@ export default function HomePage() {
         <section id="doctors-directory" className="scroll-mt-20">
           <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
             <div>
-              <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+              <h2 className="font-editorial text-2xl font-semibold text-[#13294B]">
                 Our Consultant Doctors &amp; Specialisations
               </h2>
-              <p className="text-xs text-[#535E49]">
+              <p className="text-xs text-[#476285]">
                 Select a specialist to filter available channelling sessions
               </p>
             </div>
-            <span className="font-metrics rounded-full bg-[#DCE4CE] px-3 py-1 text-xs font-semibold text-[#2C3A22]">
+            <span className="font-metrics rounded-full bg-[#D6E6F7] px-3 py-1 text-xs font-semibold text-[#1E4D8B]">
               {doctors.length} {doctors.length === 1 ? "Doctor" : "Doctors"}
             </span>
           </div>
 
           {doctorsLoading ? (
-            <div className="glass-panel rounded-3xl p-8 text-center text-sm text-[#535E49]">
+            <div className="glass-panel rounded-3xl p-8 text-center text-sm text-[#476285]">
               Loading consultant doctors...
             </div>
           ) : doctors.length === 0 ? (
-            <div className="glass-panel rounded-3xl p-8 text-center text-sm text-[#535E49]">
+            <div className="glass-panel rounded-3xl p-8 text-center text-sm text-[#476285]">
               No doctors are listed yet.
             </div>
           ) : (
@@ -620,34 +620,34 @@ export default function HomePage() {
                   <div>
                     <div className="flex items-start justify-between gap-3">
                       <div>
-                        <h3 className="font-editorial text-lg font-semibold text-[#28311F]">
+                        <h3 className="font-editorial text-lg font-semibold text-[#13294B]">
                           {doc.displayName}
                         </h3>
-                        <p className="mt-0.5 text-xs font-semibold text-[#2C3A22]">
+                        <p className="mt-0.5 text-xs font-semibold text-[#1E4D8B]">
                           {doc.specialisationName}
                         </p>
                       </div>
-                      <span className="font-metrics shrink-0 rounded-full bg-[#DCE4CE] px-2.5 py-1 text-[11px] font-semibold text-[#2C3A22]">
+                      <span className="font-metrics shrink-0 rounded-full bg-[#D6E6F7] px-2.5 py-1 text-[11px] font-semibold text-[#1E4D8B]">
                         {doc.slmcNumber}
                       </span>
                     </div>
 
-                    <p className="mt-2 text-xs font-medium text-[#535E49]">
+                    <p className="mt-2 text-xs font-medium text-[#476285]">
                       {doc.qualifications}
                     </p>
                     {doc.bio && (
-                      <p className="mt-2 text-xs leading-relaxed text-[#46523C]">
+                      <p className="mt-2 text-xs leading-relaxed text-[#334E6E]">
                         {doc.bio}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between border-t border-[#28311F]/10 pt-4">
+                  <div className="mt-5 flex items-center justify-between border-t border-[#13294B]/10 pt-4">
                     <div>
-                      <p className="font-metrics text-[10px] uppercase tracking-wider text-[#535E49]">
+                      <p className="font-metrics text-[10px] uppercase tracking-wider text-[#476285]">
                         Consultation Fee
                       </p>
-                      <p className="font-metrics text-sm font-bold text-[#28311F]">
+                      <p className="font-metrics text-sm font-bold text-[#13294B]">
                         LKR {Number(doc.consultationFee).toLocaleString()}
                       </p>
                     </div>
@@ -678,7 +678,7 @@ export default function HomePage() {
         {/* Patient Feedback */}
         {feedbackList.length > 0 && (
           <section>
-            <h2 className="font-editorial mb-4 text-2xl font-semibold text-[#28311F]">
+            <h2 className="font-editorial mb-4 text-2xl font-semibold text-[#13294B]">
               Patient Reflections
             </h2>
             <div className="grid gap-4 md:grid-cols-3">
@@ -687,11 +687,11 @@ export default function HomePage() {
                   key={f.id}
                   className="glass-panel rounded-3xl p-5 shadow-sm"
                 >
-                  <p className="text-sm font-bold text-[#2C3A22]">
+                  <p className="text-sm font-bold text-[#1E4D8B]">
                     {"★".repeat(f.rating)}
                     {"☆".repeat(5 - f.rating)}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#46523C]">
+                  <p className="mt-2 text-xs leading-relaxed text-[#334E6E]">
                     {f.comment || "Calm and attentive consultation experience."}
                   </p>
                 </div>
@@ -701,16 +701,16 @@ export default function HomePage() {
         )}
       </main>
 
-      <footer className="border-t border-[#28311F]/10 bg-[#E7ECD9]/60 py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#535E49] sm:px-6 md:pr-44">
-          <p className="font-medium text-[#28311F]">
+      <footer className="border-t border-[#13294B]/10 bg-[#E1ECF8]/60 py-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#476285] sm:px-6 md:pr-44">
+          <p className="font-medium text-[#13294B]">
             MediChannel — Lanka Care Hospital, Colombo
           </p>
           <p>
             24/7 Channelling Hotline:{" "}
             <a
               href="tel:+1122345678"
-              className="font-metrics font-semibold text-[#2C3A22] hover:underline"
+              className="font-metrics font-semibold text-[#1E4D8B] hover:underline"
             >
               +1122345678
             </a>

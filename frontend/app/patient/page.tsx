@@ -182,16 +182,16 @@ export default function PatientPortalPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#EEF0E4] text-[#28311F]">
+    <div className="min-h-screen bg-[#EEF4FB] text-[#13294B]">
       <Navbar user={user} />
 
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="font-editorial text-3xl font-semibold text-[#28311F]">
+            <h1 className="font-editorial text-3xl font-semibold text-[#13294B]">
               Patient Portal
             </h1>
-            <p className="text-xs text-[#535E49]">
+            <p className="text-xs text-[#476285]">
               Track live queue numbers, join online consultations, and view
               prescriptions.
             </p>
@@ -202,8 +202,8 @@ export default function PatientPortalPage() {
               onClick={() => setTab("appointments")}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                 tab === "appointments"
-                  ? "bg-[#2C3A22] text-[#EEF0E4]"
-                  : "border border-[#28311F]/20 bg-white/75 text-[#28311F]"
+                  ? "bg-[#1E4D8B] text-[#EEF4FB]"
+                  : "border border-[#13294B]/20 bg-white/75 text-[#13294B]"
               }`}
             >
               My Appointments
@@ -213,8 +213,8 @@ export default function PatientPortalPage() {
               onClick={() => setTab("profile")}
               className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
                 tab === "profile"
-                  ? "bg-[#2C3A22] text-[#EEF0E4]"
-                  : "border border-[#28311F]/20 bg-white/75 text-[#28311F]"
+                  ? "bg-[#1E4D8B] text-[#EEF4FB]"
+                  : "border border-[#13294B]/20 bg-white/75 text-[#13294B]"
               }`}
             >
               My Profile

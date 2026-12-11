@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  --background: #EEF0E4;
-  --foreground: #28311F;
-  --moss: #2C3A22;
-  --moss-hover: #1E2917;
-  --sage-bar: #A9D18E;
-  --sage-soft: #DCE4CE;
+  --background: #EEF4FB;
+  --foreground: #13294B;
+  --moss: #1E4D8B;
+  --moss-hover: #163A6B;
+  --sage-bar: #7BB8F2;
+  --sage-soft: #D6E6F7;
 }
 
 @theme inline {
@@ -18,8 +18,8 @@
 }
 
 body {
-  background-color: #EEF0E4;
-  color: #28311F;
+  background-color: #EEF4FB;
+  color: #13294B;
   font-family: var(--font-poppins), system-ui, -apple-system, sans-serif;
 }
 
@@ -39,20 +39,20 @@ body {
 }
 
 .glass-card-dark {
-  background: rgba(40, 49, 31, 0.24);
+  background: rgba(19, 41, 75, 0.24);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.42);
 }
 
 .moss-pill {
-  background-color: #2C3A22;
-  color: #EEF0E4;
+  background-color: #1E4D8B;
+  color: #EEF4FB;
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .moss-pill:hover {
-  background-color: #1F2A17;
+  background-color: #163A6B;
   transform: translateY(-1px);
 }
 

@@ -110,26 +110,26 @@ export default function ChatRoom({
   }
 
   return (
-    <div className="flex flex-col rounded-3xl border border-[#28311F]/15 bg-[#EEF0E4]/65 shadow-sm">
-      <div className="flex items-center justify-between border-b border-[#28311F]/10 px-4 py-3">
+    <div className="flex flex-col rounded-3xl border border-[#13294B]/15 bg-[#EEF4FB]/65 shadow-sm">
+      <div className="flex items-center justify-between border-b border-[#13294B]/10 px-4 py-3">
         <div>
-          <h4 className="text-sm font-bold text-[#28311F]">
+          <h4 className="text-sm font-bold text-[#13294B]">
             Encrypted Consultation Chat
           </h4>
-          <p className="text-xs text-[#535E49]">
+          <p className="text-xs text-[#476285]">
             AES-256-GCM encrypted • Private to patient &amp; treating doctor
           </p>
         </div>
         <span
           className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
             connected
-              ? "bg-[#A9D18E]/40 text-[#1E2917]"
+              ? "bg-[#7BB8F2]/40 text-[#163A6B]"
               : "bg-amber-100 text-amber-800"
           }`}
         >
           <span
             className={`h-2 w-2 rounded-full ${
-              connected ? "bg-[#2C3A22]" : "bg-amber-500"
+              connected ? "bg-[#1E4D8B]" : "bg-amber-500"
             }`}
           />
           {connected ? "Connected" : "Reconnecting..."}
@@ -138,7 +138,7 @@ export default function ChatRoom({
 
       <div className="h-72 space-y-3 overflow-y-auto bg-white/50 p-4">
         {messages.length === 0 ? (
-          <p className="py-12 text-center text-xs text-[#647058]">
+          <p className="py-12 text-center text-xs text-[#5B7494]">
             No messages yet. Start the consultation conversation below.
           </p>
         ) : (
@@ -149,14 +149,14 @@ export default function ChatRoom({
                 key={m.id}
                 className={`flex flex-col ${mine ? "items-end" : "items-start"}`}
               >
-                <span className="mb-1 text-[11px] font-medium text-[#535E49]">
+                <span className="mb-1 text-[11px] font-medium text-[#476285]">
                   {m.senderName} ({m.senderRole})
                 </span>
                 <div
                   className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-sm shadow-sm ${
                     mine
-                      ? "bg-[#2C3A22] text-[#EEF0E4]"
-                      : "border border-[#28311F]/15 bg-white text-[#28311F]"
+                      ? "bg-[#1E4D8B] text-[#EEF4FB]"
+                      : "border border-[#13294B]/15 bg-white text-[#13294B]"
                   }`}
                 >
                   {m.message}
@@ -166,7 +166,7 @@ export default function ChatRoom({
           })
         )}
         {otherTyping && (
-          <p className="text-xs italic text-[#535E49]">Typing...</p>
+          <p className="text-xs italic text-[#476285]">Typing...</p>
         )}
       </div>
 
@@ -177,13 +177,13 @@ export default function ChatRoom({
       )}
 
       {readOnly ? (
-        <div className="border-t border-[#28311F]/10 bg-white/40 px-4 py-3 text-center text-xs font-medium text-[#535E49]">
+        <div className="border-t border-[#13294B]/10 bg-white/40 px-4 py-3 text-center text-xs font-medium text-[#476285]">
           Consultation has ended or is not active. Chat is read-only.
         </div>
       ) : (
         <form
           onSubmit={handleSend}
-          className="flex items-center gap-2 border-t border-[#28311F]/10 p-3"
+          className="flex items-center gap-2 border-t border-[#13294B]/10 p-3"
         >
           <input
             type="text"
@@ -191,7 +191,7 @@ export default function ChatRoom({
             value={text}
             onChange={(e) => handleTextChange(e.target.value)}
             placeholder="Type a message (max 1000 chars)..."
-            className="flex-1 rounded-full border border-[#28311F]/20 bg-white px-4 py-2 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
+            className="flex-1 rounded-full border border-[#13294B]/20 bg-white px-4 py-2 text-sm text-[#13294B] outline-none focus:border-[#1E4D8B]"
           />
           <button
             type="submit"

@@ -36,7 +36,7 @@ export default function RootLayout({
       lang="en"
       className={`${brygada.variable} ${poppins.variable} ${urbanist.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#EEF0E4] text-[#28311F]">
+      <body className="min-h-full flex flex-col bg-[#EEF4FB] text-[#13294B]">
         {children}
       </body>
     </html>

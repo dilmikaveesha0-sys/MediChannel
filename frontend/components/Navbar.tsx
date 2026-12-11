@@ -71,32 +71,6 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
 
   return (
     <header className="anim-nav sticky top-0 z-40 border-b border-[#13294B]/10 bg-[#EEF4FB]/85 backdrop-blur-md">
-      <div className="bg-[#13294B] px-4 py-1.5 text-[#EEF4FB] sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-xs">
-          <span className="font-medium text-[#D6E6F7]">
-            Lanka Care Hospital • Colombo
-          </span>
-          <a
-            href="tel:+1122345678"
-            className="font-metrics inline-flex items-center gap-1.5 rounded-full bg-[#7BB8F2] px-3.5 py-0.5 text-xs font-bold tracking-wide text-[#13294B] shadow-sm transition hover:bg-white"
-          >
-            <svg
-              width="12"
-              height="12"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.86 19.86 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.86 19.86 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            24/7 Hotline: +1122345678
-          </a>
-        </div>
-      </div>
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
         {/* Left: Sun mark SVG + MediChannel */}
         <Link href="/" className="flex items-center gap-2.5">
@@ -178,6 +152,30 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
 
         {/* Right actions */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <a
+            href="tel:+1122345678"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#4A8FE2]/70 bg-[#D6E6F7] px-3.5 py-1.5 text-xs font-semibold text-[#13294B] shadow-sm transition hover:bg-[#C5DCF5]"
+            aria-label="Call 24/7 hospital hotline +1122345678"
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className="text-[#1E4D8B]"
+            >
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span className="hidden lg:inline text-[#476285]">Hotline:</span>
+            <span className="font-metrics font-bold text-[#1E4D8B]">
+              +1122345678
+            </span>
+          </a>
           <Link
             href="/about"
             className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${

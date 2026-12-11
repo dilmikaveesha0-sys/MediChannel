@@ -5,3 +5,11 @@
 *.log
 .DS_Store
 Thumbs.db
+
+node_modules/
+**/target/
+
+.next/
+**/.next/
+
+*.tsbuildinfo

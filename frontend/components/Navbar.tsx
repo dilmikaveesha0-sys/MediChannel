@@ -121,6 +121,15 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             Sessions
           </Link>
           <span className="text-[#28311F]/25">·</span>
+          <Link
+            href="/about"
+            className={`transition hover:text-[#28311F] ${
+              pathname === "/about" ? "font-semibold text-[#28311F]" : ""
+            }`}
+          >
+            About Us
+          </Link>
+          <span className="text-[#28311F]/25">·</span>
           <Link href="/#notices-section" className="transition hover:text-[#28311F]">
             Notices
           </Link>
@@ -143,6 +152,14 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
 
         {/* Right actions */}
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <Link
+            href="/about"
+            className={`rounded-full border border-[#28311F]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#28311F] md:hidden ${
+              pathname === "/about" ? "ring-1 ring-[#2C3A22]" : ""
+            }`}
+          >
+            About Us
+          </Link>
           {portalLink && (
             <Link
               href={portalLink.href}

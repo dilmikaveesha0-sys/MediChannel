@@ -702,7 +702,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-[#28311F]/10 bg-[#E7ECD9]/60 py-6">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#535E49] sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#535E49] sm:px-6 md:pr-44">
           <p className="font-medium text-[#28311F]">
             MediChannel — Lanka Care Hospital, Colombo
           </p>

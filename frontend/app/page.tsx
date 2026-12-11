@@ -156,7 +156,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-3xl text-center">
             <p className="anim-rise-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#535E49]">
-              Lanka Care Hospital • Colombo
+              Lanka Care Hospital • Colombo •{" "}
+              <a
+                href="tel:+1122345678"
+                className="text-[#2C3A22] underline-offset-4 hover:underline"
+              >
+                Hotline: +1122345678
+              </a>
             </p>
             <h1 className="font-editorial anim-rise-1 mt-3 text-4xl font-medium leading-[1.12] tracking-tight text-[#28311F] sm:text-5xl lg:text-[54px]">
               Smarter Hospital Care,
@@ -694,6 +700,23 @@ export default function HomePage() {
           </section>
         )}
       </main>
+
+      <footer className="border-t border-[#28311F]/10 bg-[#E7ECD9]/60 py-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 text-xs text-[#535E49] sm:px-6">
+          <p className="font-medium text-[#28311F]">
+            MediChannel — Lanka Care Hospital, Colombo
+          </p>
+          <p>
+            24/7 Channelling Hotline:{" "}
+            <a
+              href="tel:+1122345678"
+              className="font-metrics font-semibold text-[#2C3A22] hover:underline"
+            >
+              +1122345678
+            </a>
+          </p>
+        </div>
+      </footer>
     </div>
   );
 }

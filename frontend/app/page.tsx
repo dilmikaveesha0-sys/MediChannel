@@ -193,7 +193,7 @@ export default function HomePage() {
               <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c6d6b4] to-[#8eb378]">
                 <Image
                   src={CARD_IMG_1}
-                  alt="Patient checking live channelling queue in a calm hospital lounge"
+                  alt="Lanka Care Hospital reception and waiting lounge with live queue screens"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
@@ -238,10 +238,10 @@ export default function HomePage() {
               <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#b8cca4] to-[#7c9f68]">
                 <Image
                   src={CARD_IMG_2}
-                  alt="Doctor reviewing encrypted medical records on a digital tablet"
+                  alt="Clinical specialist reviewing laboratory diagnostics and encrypted records"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-[50%_18%] transition duration-500 group-hover:scale-[1.03]"
+                  className="object-cover object-[35%_18%] transition duration-500 group-hover:scale-[1.03]"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#1f2917]/75 via-transparent to-transparent" />
                 <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
@@ -268,7 +268,7 @@ export default function HomePage() {
               <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c9d8b8] to-[#87ad72]">
                 <Image
                   src={CARD_IMG_3}
-                  alt="Consultant doctor conducting a private online video consultation"
+                  alt="Consultant doctor meeting with a patient in a consultation room"
                   fill
                   sizes="(max-width: 768px) 100vw, 33vw"
                   className="object-cover object-[50%_20%] transition duration-500 group-hover:scale-[1.03]"

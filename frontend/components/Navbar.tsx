@@ -157,7 +157,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8] bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-[#2563EB]/25 ring-2 ring-[#93C5FD]/60 transition hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF]"
             aria-label="Call 24/7 hospital hotline +1122345678"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#BAE6FD]" />
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#4ADE80] shadow-[0_0_6px_#4ADE80]" />
             <svg
               width="13"
               height="13"

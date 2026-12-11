@@ -8,6 +8,7 @@ import StatusBadge from "@/components/StatusBadge";
 import { authFetch, publicFetch } from "@/lib/api";
 import {
   AuthUser,
+  Doctor,
   FeedbackItem,
   NoticeItem,
   Session,
@@ -32,6 +33,7 @@ const QUEUE_BARS = [
 export default function HomePage() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [specialisations, setSpecialisations] = useState<Specialisation[]>([]);
+  const [doctors, setDoctors] = useState<Doctor[]>([]);
   const [sessions, setSessions] = useState<Session[]>([]);
   const [notices, setNotices] = useState<NoticeItem[]>([]);
   const [feedbackList, setFeedbackList] = useState<FeedbackItem[]>([]);
@@ -40,18 +42,29 @@ export default function HomePage() {
   const [specialisationId, setSpecialisationId] = useState("");
   const [date, setDate] = useState("");
   const [sessionType, setSessionType] = useState("");
+  const [doctorsLoading, setDoctorsLoading] = useState(true);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  async function loadSessions() {
+  async function loadSessions(overrides?: {
+    doctorName?: string;
+    specialisationId?: string;
+    date?: string;
+    sessionType?: string;
+  }) {
     setLoading(true);
     setError("");
     try {
+      const nextDoctor = overrides?.doctorName ?? doctorName;
+      const nextSpec = overrides?.specialisationId ?? specialisationId;
+      const nextDate = overrides?.date ?? date;
+      const nextType = overrides?.sessionType ?? sessionType;
+
       const params = new URLSearchParams();
-      if (doctorName.trim()) params.set("doctorName", doctorName.trim());
-      if (specialisationId) params.set("specialisationId", specialisationId);
-      if (date) params.set("date", date);
-      if (sessionType) params.set("sessionType", sessionType);
+      if (nextDoctor.trim()) params.set("doctorName", nextDoctor.trim());
+      if (nextSpec) params.set("specialisationId", nextSpec);
+      if (nextDate) params.set("date", nextDate);
+      if (nextType) params.set("sessionType", nextType);
 
       const query = params.toString();
       const data = await publicFetch<Session[]>(
@@ -72,6 +85,10 @@ export default function HomePage() {
     publicFetch<Specialisation[]>("/api/specialisations")
       .then(setSpecialisations)
       .catch(() => {});
+    publicFetch<Doctor[]>("/api/doctors")
+      .then(setDoctors)
+      .catch(() => {})
+      .finally(() => setDoctorsLoading(false));
     publicFetch<NoticeItem[]>("/api/notices/public")
       .then(setNotices)
       .catch(() => {});
@@ -398,7 +415,12 @@ export default function HomePage() {
                   setSpecialisationId("");
                   setDate("");
                   setSessionType("");
-                  setTimeout(loadSessions, 0);
+                  loadSessions({
+                    doctorName: "",
+                    specialisationId: "",
+                    date: "",
+                    sessionType: "",
+                  });
                 }}
                 className="text-xs font-semibold text-[#2C3A22] hover:underline"
               >
@@ -520,6 +542,95 @@ export default function HomePage() {
               </div>
             )}
           </div>
+        </section>
+
+        {/* Doctors & Professions Directory */}
+        <section id="doctors-directory" className="scroll-mt-20">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <h2 className="font-editorial text-2xl font-semibold text-[#28311F]">
+                Our Consultant Doctors &amp; Specialisations
+              </h2>
+              <p className="text-xs text-[#535E49]">
+                Select a specialist to filter available channelling sessions
+              </p>
+            </div>
+            <span className="font-metrics rounded-full bg-[#DCE4CE] px-3 py-1 text-xs font-semibold text-[#2C3A22]">
+              {doctors.length} {doctors.length === 1 ? "Doctor" : "Doctors"}
+            </span>
+          </div>
+
+          {doctorsLoading ? (
+            <div className="glass-panel rounded-3xl p-8 text-center text-sm text-[#535E49]">
+              Loading consultant doctors...
+            </div>
+          ) : doctors.length === 0 ? (
+            <div className="glass-panel rounded-3xl p-8 text-center text-sm text-[#535E49]">
+              No doctors are listed yet.
+            </div>
+          ) : (
+            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {doctors.map((doc) => (
+                <div
+                  key={doc.id}
+                  className="glass-panel flex flex-col justify-between rounded-[24px] p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md"
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h3 className="font-editorial text-lg font-semibold text-[#28311F]">
+                          {doc.displayName}
+                        </h3>
+                        <p className="mt-0.5 text-xs font-semibold text-[#2C3A22]">
+                          {doc.specialisationName}
+                        </p>
+                      </div>
+                      <span className="font-metrics shrink-0 rounded-full bg-[#DCE4CE] px-2.5 py-1 text-[11px] font-semibold text-[#2C3A22]">
+                        {doc.slmcNumber}
+                      </span>
+                    </div>
+
+                    <p className="mt-2 text-xs font-medium text-[#535E49]">
+                      {doc.qualifications}
+                    </p>
+                    {doc.bio && (
+                      <p className="mt-2 text-xs leading-relaxed text-[#46523C]">
+                        {doc.bio}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="mt-5 flex items-center justify-between border-t border-[#28311F]/10 pt-4">
+                    <div>
+                      <p className="font-metrics text-[10px] uppercase tracking-wider text-[#535E49]">
+                        Consultation Fee
+                      </p>
+                      <p className="font-metrics text-sm font-bold text-[#28311F]">
+                        LKR {Number(doc.consultationFee).toLocaleString()}
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setDoctorName(doc.displayName);
+                        setSpecialisationId(String(doc.specialisationId));
+                        loadSessions({
+                          doctorName: doc.displayName,
+                          specialisationId: String(doc.specialisationId),
+                        });
+                        document
+                          .getElementById("sessions-search")
+                          ?.scrollIntoView({ behavior: "smooth" });
+                      }}
+                      className="moss-pill rounded-full px-4 py-2 text-xs font-semibold"
+                    >
+                      View Sessions <span className="arrow-nudge">↗</span>
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </section>
 
         {/* Patient Feedback */}

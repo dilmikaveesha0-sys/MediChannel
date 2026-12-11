@@ -113,6 +113,10 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             Home
           </Link>
           <span className="text-[#28311F]/25">·</span>
+          <Link href="/#doctors-directory" className="transition hover:text-[#28311F]">
+            Doctors
+          </Link>
+          <span className="text-[#28311F]/25">·</span>
           <Link href="/#sessions-search" className="transition hover:text-[#28311F]">
             Sessions
           </Link>

@@ -33,8 +33,8 @@ A secure, real-time full-stack hospital channelling and online consultation plat
 | `MEDICHANNEL_NIC_HMAC_SECRET` | Secret key for HMAC-SHA256 NIC blind index |
 | `MEDICHANNEL_ADMIN_EMAIL` | Initial ADMIN email created at startup |
 | `MEDICHANNEL_ADMIN_PASSWORD` | Initial ADMIN password created at startup |
-| `APP_CORS_ALLOWED_ORIGINS` | Allowed frontend origin (e.g. `http://localhost:3000` or Vercel URL) |
-| `MEDICHANNEL_SEED_ENABLED` | `true` to seed fictional demo data on empty database |
+| `APP_CORS_ALLOWED_ORIGINS` | Allowed frontend origin (e.g. `http://localhost:3000` or deployed frontend URL) |
+| `MEDICHANNEL_SEED_ENABLED` | `true` to seed initial sample data on empty database |
 
 ### Frontend (`frontend/`)
 | Variable | Description |

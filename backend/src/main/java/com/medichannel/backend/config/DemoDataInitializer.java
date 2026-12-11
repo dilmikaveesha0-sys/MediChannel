@@ -18,7 +18,7 @@ import java.time.OffsetDateTime;
 import java.time.ZoneId;
 
 /**
- * Seeds realistic fictional sample data (when enabled and empty) using the runtime AES-256-GCM & HMAC keys.
+ * Seeds initial sample data (when enabled and empty) using the runtime AES-256-GCM & HMAC keys.
  */
 @Configuration
 public class DemoDataInitializer {

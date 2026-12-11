@@ -1,5 +1,5 @@
 -- =========================================
--- MEDICHANNEL REFERENCE SEED DATA (FICTIONAL)
+-- MEDICHANNEL REFERENCE SEED DATA
 -- Note: Encrypted user/patient/consultation/chat records are seeded
 -- automatically by DemoDataInitializer at backend startup when
 -- app.seed.enabled=true so that AES-256-GCM ciphertext and HMAC-SHA256

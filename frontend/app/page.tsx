@@ -88,7 +88,7 @@ export default function HomePage() {
       .finally(() => setLoading(false));
   }, []);
 
-  // Subscribe to live availability updates for visible sessions (RT-02)
+  // Subscribe to live availability updates for visible sessions
   const sessionIdsKey = sessions.map((s) => s.id).join(",");
   useEffect(() => {
     if (!sessionIdsKey) return;

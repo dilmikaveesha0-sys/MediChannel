@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import java.util.Map;
 
 /**
- * Central publisher for STOMP WebSocket real-time events (RT-01 through RT-04).
+ * Central publisher for STOMP WebSocket real-time events.
  */
 @Service
 public class RealtimePublisher {

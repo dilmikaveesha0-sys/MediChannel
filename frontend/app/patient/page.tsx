@@ -63,7 +63,7 @@ export default function PatientPortalPage() {
     });
   }, [router]);
 
-  // Live queue updates for patient's active sessions (RT-01)
+  // Live queue updates for patient's active sessions
   const sessionIdsKey = Array.from(new Set(appointments.map((a) => a.sessionId))).join(",");
   useEffect(() => {
     if (!user?.authenticated || !sessionIdsKey) return;

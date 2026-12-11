@@ -246,7 +246,7 @@ public class SessionService {
         session.setCurrentServingNumber(next.getAppointmentNumber());
         sessionRepository.save(session);
 
-        // Notify called patient (RT-04)
+        // Notify called patient
         patientRepository.findById(next.getPatientId()).ifPresent(p -> {
             String type = "ONLINE".equals(session.getSessionType()) ? "CONSULTATION_STARTED" : "CALLED";
             String msg = "ONLINE".equals(session.getSessionType())
@@ -255,7 +255,7 @@ public class SessionService {
             notificationService.sendNotification(p.getUserId(), type, msg);
         });
 
-        // Notify patient who is 3 numbers away (RT-04)
+        // Notify patient who is 3 numbers away
         int threeAwayNum = next.getAppointmentNumber() + 3;
         waiting.stream()
                 .filter(a -> a.getAppointmentNumber() == threeAwayNum)

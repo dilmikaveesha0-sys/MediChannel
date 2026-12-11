@@ -101,7 +101,7 @@ CREATE TABLE IF NOT EXISTS public.doctors (
         CHECK (consultation_fee >= 0)
 );
 
--- 7. SESSIONS (BR-01: PHYSICAL requires room_id; ONLINE does not)
+-- 7. SESSIONS (PHYSICAL requires room_id; ONLINE does not)
 CREATE TABLE IF NOT EXISTS public.sessions (
     id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     doctor_id BIGINT NOT NULL,

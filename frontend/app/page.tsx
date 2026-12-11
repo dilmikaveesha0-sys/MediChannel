@@ -263,7 +263,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Card 3: Online Consultations (anchored 50% 8% so head is never cropped) */}
+            {/* Card 3: Physical Consultations */}
             <div className="anim-card-3 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#dce4ce] to-[#a9d18e]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
               <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#c9d8b8] to-[#87ad72]">
                 <Image
@@ -277,10 +277,10 @@ export default function HomePage() {
                 <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
                   <div className="flex items-center justify-between">
                     <span className="font-metrics text-sm font-semibold">
-                      Online Consultations
+                      Physical Consultations
                     </span>
                     <span className="font-metrics text-xs text-[#A9D18E]">
-                      30m cutoff
+                      1h cutoff
                     </span>
                   </div>
                   <svg
@@ -308,7 +308,7 @@ export default function HomePage() {
                     />
                   </svg>
                   <p className="mt-1 text-[11px] text-white/85">
-                    Private doctor–patient rooms with instant digital prescriptions
+                    In-clinic doctor–patient consultations with digital prescriptions
                   </p>
                 </div>
               </div>

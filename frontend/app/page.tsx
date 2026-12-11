@@ -325,7 +325,7 @@ export default function HomePage() {
               e.preventDefault();
               loadSessions();
             }}
-            className="glass-panel grid gap-3 rounded-3xl p-4 shadow-md sm:grid-cols-2 lg:grid-cols-6"
+            className="glass-panel grid gap-3 rounded-3xl p-4 shadow-md sm:grid-cols-2 lg:grid-cols-5"
           >
             <div>
               <input
@@ -333,50 +333,26 @@ export default function HomePage() {
                 name="doctorName"
                 type="text"
                 list="doctor-names-list"
-                aria-label="Search doctor name"
+                aria-label="Search or choose doctor"
                 value={doctorName}
                 onChange={(e) => setDoctorName(e.target.value)}
-                placeholder="Search doctor name..."
+                placeholder="Search or select doctor..."
                 className="w-full rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
               />
               <datalist id="doctor-names-list">
-                {doctors.map((doc) => (
-                  <option key={doc.id} value={doc.displayName}>
-                    {doc.specialisationName}
-                  </option>
-                ))}
+                {doctors
+                  .filter(
+                    (doc) =>
+                      !specialisationId ||
+                      String(doc.specialisationId) === specialisationId
+                  )
+                  .map((doc) => (
+                    <option key={doc.id} value={doc.displayName}>
+                      {doc.specialisationName}
+                    </option>
+                  ))}
               </datalist>
             </div>
-
-            <select
-              id="select-doctor-name"
-              name="selectedDoctor"
-              aria-label="Choose a doctor"
-              value={
-                doctors.some((d) => d.displayName === doctorName)
-                  ? doctorName
-                  : ""
-              }
-              onChange={(e) => {
-                const chosen = e.target.value;
-                setDoctorName(chosen);
-                loadSessions({ doctorName: chosen });
-              }}
-              className="rounded-2xl border border-[#28311F]/15 bg-white/85 px-4 py-2.5 text-sm text-[#28311F] outline-none focus:border-[#2C3A22]"
-            >
-              <option value="">All Doctors</option>
-              {doctors
-                .filter(
-                  (doc) =>
-                    !specialisationId ||
-                    String(doc.specialisationId) === specialisationId
-                )
-                .map((doc) => (
-                  <option key={doc.id} value={doc.displayName}>
-                    {doc.displayName} ({doc.specialisationName})
-                  </option>
-                ))}
-            </select>
 
             <select
               id="select-specialisation"

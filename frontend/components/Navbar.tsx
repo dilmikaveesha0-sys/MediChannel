@@ -154,9 +154,10 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
             href="tel:+1122345678"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#4A8FE2]/70 bg-[#D6E6F7] px-3.5 py-1.5 text-xs font-semibold text-[#13294B] shadow-sm transition hover:bg-[#C5DCF5]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8] bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-[#2563EB]/25 ring-2 ring-[#93C5FD]/60 transition hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF]"
             aria-label="Call 24/7 hospital hotline +1122345678"
           >
+            <span className="h-2 w-2 animate-pulse rounded-full bg-[#BAE6FD]" />
             <svg
               width="13"
               height="13"
@@ -167,12 +168,12 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              className="text-[#1E4D8B]"
+              className="text-white"
             >
               <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
             </svg>
-            <span className="hidden lg:inline text-[#476285]">Hotline:</span>
-            <span className="font-metrics font-bold text-[#1E4D8B]">
+            <span className="hidden lg:inline text-[#DBEAFE]">Hotline:</span>
+            <span className="font-metrics font-bold tracking-wide text-white">
               +1122345678
             </span>
           </a>

@@ -155,8 +155,14 @@ export default function HomePage() {
       >
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="anim-rise-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#476285]">
-              Lanka Care Hospital • Colombo
+            <p className="anim-rise-1 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-[#476285]">
+              <span>Lanka Care Hospital • Colombo</span>
+              <a
+                href="tel:+1122345678"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-3 py-1 text-[11px] font-bold tracking-wider text-white shadow-sm shadow-[#2563EB]/25 ring-2 ring-[#93C5FD]/60 transition hover:bg-[#1D4ED8]"
+              >
+                Hotline: +1122345678
+              </a>
             </p>
             <h1 className="font-editorial anim-rise-1 mt-3 text-4xl font-medium leading-[1.12] tracking-tight text-[#13294B] sm:text-5xl lg:text-[54px]">
               Smarter Hospital Care,

@@ -156,13 +156,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 pb-14 pt-12 sm:px-6 sm:pt-16">
           <div className="mx-auto max-w-3xl text-center">
             <p className="anim-rise-1 text-xs font-semibold uppercase tracking-[0.2em] text-[#476285]">
-              Lanka Care Hospital • Colombo •{" "}
-              <a
-                href="tel:+1122345678"
-                className="text-[#1E4D8B] underline-offset-4 hover:underline"
-              >
-                Hotline: +1122345678
-              </a>
+              Lanka Care Hospital • Colombo
             </p>
             <h1 className="font-editorial anim-rise-1 mt-3 text-4xl font-medium leading-[1.12] tracking-tight text-[#13294B] sm:text-5xl lg:text-[54px]">
               Smarter Hospital Care,

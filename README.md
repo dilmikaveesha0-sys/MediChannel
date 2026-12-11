@@ -2,6 +2,11 @@
 
 A secure, real-time full-stack hospital channelling and online consultation platform for **Lanka Care Hospital, Colombo**, built with **Next.js (App Router)**, **Spring Boot (REST + STOMP WebSockets)**, and **PostgreSQL**.
 
+## Live URLs
+- **Frontend (Netlify):** https://peaceful-jelly-1c65e5.netlify.app
+- **Backend API & WebSockets (Render Docker):** https://medichannel.onrender.com
+- **API Health Check:** https://medichannel.onrender.com/api/health
+
 ## Architecture & Tech Stack
 - **Frontend:** Next.js 16 (App Router, TypeScript, Tailwind CSS), Node.js Route Handlers for HTTP-only Secure Cookie authentication, `@stomp/stompjs` for live WebSockets.
 - **Backend:** Spring Boot 4 (Java 21), Spring Security (JWT + Role/Ownership enforcement), Spring Data JPA, STOMP WebSockets, Caffeine TTL Caching, Gzip Compression.

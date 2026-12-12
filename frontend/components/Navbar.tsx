@@ -368,9 +368,6 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
 
           {user?.authenticated ? (
             <div className="flex items-center gap-2">
-              <span className="hidden rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1 text-xs font-semibold text-[#13294B] md:inline-block">
-                {user.role}
-              </span>
               <button
                 type="button"
                 onClick={handleLogout}
@@ -488,7 +485,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
                 onClick={() => setMobileOpen(false)}
                 className="col-span-2 rounded-2xl bg-[#1E4D8B] px-3.5 py-2.5 text-center text-white"
               >
-                {portalLink.label} ({user?.role})
+                {portalLink.label}
               </Link>
             ) : (
               <Link

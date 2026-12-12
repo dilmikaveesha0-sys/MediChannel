@@ -113,11 +113,21 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             Home
           </Link>
           <span className="text-[#13294B]/25">·</span>
-          <Link href="/#doctors-directory" className="whitespace-nowrap transition hover:text-[#13294B]">
+          <Link
+            href="/doctors"
+            className={`whitespace-nowrap transition hover:text-[#13294B] ${
+              pathname === "/doctors" ? "font-semibold text-[#13294B]" : ""
+            }`}
+          >
             Doctors
           </Link>
           <span className="text-[#13294B]/25">·</span>
-          <Link href="/#sessions-search" className="whitespace-nowrap transition hover:text-[#13294B]">
+          <Link
+            href="/sessions"
+            className={`whitespace-nowrap transition hover:text-[#13294B] ${
+              pathname.startsWith("/sessions") ? "font-semibold text-[#13294B]" : ""
+            }`}
+          >
             Sessions
           </Link>
           <span className="text-[#13294B]/25">·</span>
@@ -131,16 +141,21 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
           </Link>
           <span className="text-[#13294B]/25">·</span>
           <Link
+            href="/notices"
+            className={`whitespace-nowrap transition hover:text-[#13294B] ${
+              pathname === "/notices" ? "font-semibold text-[#13294B]" : ""
+            }`}
+          >
+            Notices
+          </Link>
+          <span className="text-[#13294B]/25">·</span>
+          <Link
             href="/about"
             className={`whitespace-nowrap transition hover:text-[#13294B] ${
               pathname === "/about" ? "font-semibold text-[#13294B]" : ""
             }`}
           >
             About Us
-          </Link>
-          <span className="text-[#13294B]/25">·</span>
-          <Link href="/#notices-section" className="whitespace-nowrap transition hover:text-[#13294B]">
-            Notices
           </Link>
           {portalLink && (
             <>
@@ -163,29 +178,49 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           <a
             href="tel:+1122345678"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8] bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-3.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-[#2563EB]/25 ring-2 ring-[#93C5FD]/60 transition hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF]"
+            className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8] bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 ring-2 ring-[#93C5FD]/80 transition hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF]"
             aria-label="Call 24/7 hospital hotline +1122345678"
           >
-            <span className="h-2 w-2 animate-pulse rounded-full bg-[#4ADE80] shadow-[0_0_6px_#4ADE80]" />
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-              className="text-white"
-            >
-              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            <span className="hidden lg:inline text-[#DBEAFE]">Hotline:</span>
-            <span className="font-metrics font-bold tracking-wide text-white">
+            <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80]" />
+            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20">
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+                className="text-white"
+              >
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <span className="hidden text-xs font-medium text-[#DBEAFE] xl:inline">
+              24/7 Hotline:
+            </span>
+            <span className="font-metrics text-sm font-bold tracking-wide text-white">
               +1122345678
             </span>
           </a>
+          <Link
+            href="/doctors"
+            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
+              pathname === "/doctors" ? "ring-1 ring-[#1E4D8B]" : ""
+            }`}
+          >
+            Doctors
+          </Link>
+          <Link
+            href="/sessions"
+            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
+              pathname.startsWith("/sessions") ? "ring-1 ring-[#1E4D8B]" : ""
+            }`}
+          >
+            Sessions
+          </Link>
           <Link
             href="/services"
             className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
@@ -193,6 +228,14 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             }`}
           >
             Our Services
+          </Link>
+          <Link
+            href="/notices"
+            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
+              pathname === "/notices" ? "ring-1 ring-[#1E4D8B]" : ""
+            }`}
+          >
+            Notices
           </Link>
           <Link
             href="/about"

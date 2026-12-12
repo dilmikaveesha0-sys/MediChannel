@@ -16,18 +16,28 @@ import {
 } from "@/lib/types";
 import { createStompClient, safeJsonParse } from "@/lib/ws";
 
-const CARD_IMG_1 = "/images/card-queue.jpg";
-const CARD_IMG_2 = "/images/card-security.jpg";
-const CARD_IMG_3 = "/images/card-telemed.jpg";
-
-const QUEUE_BARS = [
-  { day: "M", pct: 64 },
-  { day: "T", pct: 74 },
-  { day: "W", pct: 57 },
-  { day: "T", pct: 78 },
-  { day: "F", pct: 68 },
-  { day: "S", pct: 56 },
-  { day: "S", pct: 65 },
+const HERO_PHOTOS = [
+  {
+    src: "/images/card-queue.jpg",
+    alt: "Lanka Care Hospital reception and waiting lounge",
+    position: "object-center",
+    anim: "anim-card-1",
+    span: "",
+  },
+  {
+    src: "/images/card-security.jpg",
+    alt: "Clinical specialist in hospital diagnostic laboratory",
+    position: "object-[35%_18%]",
+    anim: "anim-card-2",
+    span: "",
+  },
+  {
+    src: "/images/card-telemed.jpg",
+    alt: "Consultant doctor speaking with a patient in a clinic room",
+    position: "object-[50%_20%]",
+    anim: "anim-card-3",
+    span: "sm:col-span-2 lg:col-span-1",
+  },
 ];
 
 export default function HomePage() {
@@ -192,133 +202,24 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Three Frosted-Glass Portrait Feature Cards */}
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
-            {/* Card 1: Live Queue */}
-            <div className="anim-card-1 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
-                <Image
-                  src={CARD_IMG_1}
-                  alt="Lanka Care Hospital reception and waiting lounge with live queue screens"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-center transition duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2747]/80 via-[#0F2747]/20 to-transparent" />
-                <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
-                  <div className="flex items-center justify-between">
-                    <span className="font-metrics text-sm font-semibold">
-                      Live Queue
-                    </span>
-                    <span className="font-metrics rounded-full bg-[#7BB8F2]/30 px-2 py-0.5 text-[10px] font-semibold text-[#EEF4FB]">
-                      REAL-TIME WS
-                    </span>
-                  </div>
-                  <div className="mt-3 flex h-14 items-end justify-between gap-2 px-1">
-                    {QUEUE_BARS.map((b, idx) => (
-                      <div
-                        key={idx}
-                        className="flex flex-1 flex-col items-center gap-1"
-                      >
-                        <div className="flex h-10 w-full items-end justify-center">
-                          <div
-                            className="anim-bar w-2 rounded-full bg-gradient-to-t from-[#7BB8F2] to-white/95"
-                            style={{ height: `${b.pct}%` }}
-                          />
-                        </div>
-                        <span className="font-metrics text-[10px] text-white/80">
-                          {b.day}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <p className="mt-2 text-[11px] text-white/85">
-                    Live &ldquo;Now Serving&rdquo; &amp; 3-away alerts without waiting rooms
-                  </p>
+          {/* Three Clean Hospital Feature Photos */}
+          <div className="mx-auto mt-10 grid max-w-4xl gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+            {HERO_PHOTOS.map((card) => (
+              <div
+                key={card.src}
+                className={`${card.anim} ${card.span} group relative h-[210px] overflow-hidden rounded-[22px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-1.5 shadow-md transition duration-300 hover:-translate-y-1`}
+              >
+                <div className="relative h-full w-full overflow-hidden rounded-[16px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
+                  <Image
+                    src={card.src}
+                    alt={card.alt}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 280px"
+                    className={`object-cover ${card.position} transition duration-500 group-hover:scale-[1.03]`}
+                  />
                 </div>
               </div>
-            </div>
-
-            {/* Card 2: Encrypted Care */}
-            <div className="anim-card-2 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
-                <Image
-                  src={CARD_IMG_2}
-                  alt="Clinical specialist reviewing laboratory diagnostics and encrypted records"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-[35%_18%] transition duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2747]/75 via-transparent to-transparent" />
-                <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-metrics text-2xl font-bold tracking-tight">
-                      AES-256-GCM
-                    </span>
-                    <span className="font-metrics rounded-full bg-[#7BB8F2]/30 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-[#EEF4FB]">
-                      PRIVACY PROTECTED
-                    </span>
-                  </div>
-                  <p className="font-metrics mt-1 text-xs font-medium text-white/90">
-                    Medical Records · Prescriptions · Chat
-                  </p>
-                  <p className="mt-1.5 text-[11px] text-white/80">
-                    Encrypted at rest; visible only to you &amp; your treating doctor
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Card 3: Physical Consultations */}
-            <div className="anim-card-3 group relative h-[350px] overflow-hidden rounded-[24px] border border-white/80 bg-gradient-to-br from-[#D6E6F7] to-[#7BB8F2]/50 p-2 shadow-lg transition duration-300 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
-              <div className="relative h-full w-full overflow-hidden rounded-[18px] bg-gradient-to-br from-[#C5DCF5] to-[#6C9BD2]">
-                <Image
-                  src={CARD_IMG_3}
-                  alt="Consultant doctor meeting with a patient in a consultation room"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 33vw"
-                  className="object-cover object-[50%_20%] transition duration-500 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F2747]/80 via-[#0F2747]/15 to-transparent" />
-                <div className="glass-card-dark absolute inset-x-3 bottom-3 rounded-2xl p-4 text-white">
-                  <div className="flex items-center justify-between">
-                    <span className="font-metrics text-sm font-semibold">
-                      Physical Consultations
-                    </span>
-                    <span className="font-metrics text-xs text-[#7BB8F2]">
-                      1h cutoff
-                    </span>
-                  </div>
-                  <svg
-                    viewBox="0 0 260 54"
-                    className="mt-2 h-12 w-full overflow-visible"
-                    aria-hidden="true"
-                  >
-                    <defs>
-                      <linearGradient id="blueArea" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.55" />
-                        <stop offset="100%" stopColor="#7BB8F2" stopOpacity="0.05" />
-                      </linearGradient>
-                    </defs>
-                    <path
-                      d="M0,34 L43,35 L86,42 L130,33 L173,44 L216,12 L260,20 L260,54 L0,54 Z"
-                      fill="url(#blueArea)"
-                    />
-                    <path
-                      d="M0,34 L43,35 L86,42 L130,33 L173,44 L216,12 L260,20"
-                      fill="none"
-                      stroke="#FFFFFF"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                  <p className="mt-1 text-[11px] text-white/85">
-                    In-clinic doctor–patient consultations with digital prescriptions
-                  </p>
-                </div>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -597,9 +498,17 @@ export default function HomePage() {
                 Select a specialist to filter available channelling sessions
               </p>
             </div>
-            <span className="font-metrics rounded-full bg-[#D6E6F7] px-3 py-1 text-xs font-semibold text-[#1E4D8B]">
-              {doctors.length} {doctors.length === 1 ? "Doctor" : "Doctors"}
-            </span>
+            <div className="flex items-center gap-3">
+              <span className="font-metrics rounded-full bg-[#D6E6F7] px-3 py-1 text-xs font-semibold text-[#1E4D8B]">
+                {doctors.length} {doctors.length === 1 ? "Doctor" : "Doctors"}
+              </span>
+              <Link
+                href="/doctors"
+                className="text-xs font-semibold text-[#1E4D8B] hover:underline"
+              >
+                Full Doctor Profiles ↗
+              </Link>
+            </div>
           </div>
 
           {doctorsLoading ? (

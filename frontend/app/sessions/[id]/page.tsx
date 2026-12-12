@@ -103,7 +103,7 @@ function SessionDetailContent() {
 
       <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <Link
-          href="/"
+          href="/sessions"
           className="text-xs font-semibold text-[#1E4D8B] hover:underline"
         >
           ← Back to all sessions

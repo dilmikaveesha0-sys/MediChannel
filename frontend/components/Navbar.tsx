@@ -13,6 +13,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
   const [unreadCount, setUnreadCount] = useState(0);
   const [notifications, setNotifications] = useState<NotificationItem[]>([]);
   const [showNotifs, setShowNotifs] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     if (!user?.authenticated || user.role !== "CUSTOMER") return;
@@ -175,17 +176,17 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
         </nav>
 
         {/* Right actions */}
-        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <a
             href="tel:+1122345678"
-            className="inline-flex items-center gap-2 rounded-full border border-[#1D4ED8] bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-[#2563EB]/30 ring-2 ring-[#93C5FD]/80 transition hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1D4ED8] bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] px-2.5 py-1.5 text-xs font-semibold text-white shadow-md shadow-[#2563EB]/30 ring-2 ring-[#93C5FD]/80 transition hover:-translate-y-0.5 hover:from-[#1D4ED8] hover:to-[#1E40AF] sm:gap-2 sm:px-4 sm:py-2 sm:text-sm"
             aria-label="Call 24/7 hospital hotline +1122345678"
           >
-            <span className="h-2.5 w-2.5 shrink-0 animate-pulse rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80]" />
-            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white/20">
+            <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-[#4ADE80] shadow-[0_0_8px_#4ADE80] sm:h-2.5 sm:w-2.5" />
+            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/20 sm:h-6 sm:w-6">
               <svg
-                width="16"
-                height="16"
+                width="14"
+                height="14"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -193,7 +194,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 aria-hidden="true"
-                className="text-white"
+                className="text-white sm:h-4 sm:w-4"
               >
                 <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
               </svg>
@@ -201,65 +202,17 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             <span className="hidden text-xs font-medium text-[#DBEAFE] xl:inline">
               24/7 Hotline:
             </span>
-            <span className="font-metrics text-sm font-bold tracking-wide text-white">
+            <span className="font-metrics text-xs font-bold tracking-wide text-white sm:text-sm">
               +1122345678
             </span>
           </a>
-          <Link
-            href="/doctors"
-            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
-              pathname === "/doctors" ? "ring-1 ring-[#1E4D8B]" : ""
-            }`}
-          >
-            Doctors
-          </Link>
-          <Link
-            href="/sessions"
-            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
-              pathname.startsWith("/sessions") ? "ring-1 ring-[#1E4D8B]" : ""
-            }`}
-          >
-            Sessions
-          </Link>
-          <Link
-            href="/services"
-            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
-              pathname === "/services" ? "ring-1 ring-[#1E4D8B]" : ""
-            }`}
-          >
-            Our Services
-          </Link>
-          <Link
-            href="/notices"
-            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
-              pathname === "/notices" ? "ring-1 ring-[#1E4D8B]" : ""
-            }`}
-          >
-            Notices
-          </Link>
-          <Link
-            href="/about"
-            className={`rounded-full border border-[#13294B]/15 bg-white/60 px-3 py-1.5 text-xs font-semibold text-[#13294B] md:hidden ${
-              pathname === "/about" ? "ring-1 ring-[#1E4D8B]" : ""
-            }`}
-          >
-            About Us
-          </Link>
-          {portalLink && (
-            <Link
-              href={portalLink.href}
-              className="rounded-full bg-[#13294B]/10 px-3.5 py-1.5 text-xs font-semibold text-[#13294B] md:hidden"
-            >
-              {portalLink.label}
-            </Link>
-          )}
 
           {user?.authenticated && user.role === "CUSTOMER" && (
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setShowNotifs((v) => !v)}
-                className="relative rounded-full border border-[#13294B]/20 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#13294B] backdrop-blur hover:bg-white"
+                className="relative rounded-full border border-[#13294B]/20 bg-white/70 px-3 py-1.5 text-xs font-semibold text-[#13294B] backdrop-blur hover:bg-white sm:px-3.5 sm:py-2"
               >
                 Alerts
                 {unreadCount > 0 && (
@@ -270,7 +223,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
               </button>
 
               {showNotifs && (
-                <div className="glass-panel absolute right-0 mt-2 w-80 rounded-2xl p-3 shadow-xl">
+                <div className="glass-panel absolute right-0 mt-2 w-[calc(100vw-2rem)] max-w-xs rounded-2xl p-3 shadow-xl sm:w-80">
                   <div className="mb-2 flex items-center justify-between border-b border-[#13294B]/10 pb-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#476285]">
                       Live Alerts
@@ -322,7 +275,7 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="moss-pill rounded-full px-4 py-2 text-xs font-semibold shadow-sm"
+                className="moss-pill rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-sm sm:px-4 sm:py-2"
               >
                 Sign Out <span className="arrow-nudge">↗</span>
               </button>
@@ -331,20 +284,132 @@ export default function Navbar({ user }: { user: AuthUser | null }) {
             <div className="flex items-center gap-2">
               <Link
                 href="/register"
-                className="rounded-full border border-[#13294B]/20 bg-white/65 px-4 py-2 text-xs font-semibold text-[#13294B] transition hover:bg-white"
+                className="hidden rounded-full border border-[#13294B]/20 bg-white/65 px-4 py-2 text-xs font-semibold text-[#13294B] transition hover:bg-white sm:inline-block"
               >
                 Register
               </Link>
               <Link
                 href="/login"
-                className="moss-pill rounded-full px-4 py-2 text-xs font-semibold shadow-sm"
+                className="moss-pill rounded-full px-3.5 py-1.5 text-xs font-semibold shadow-sm sm:px-4 sm:py-2"
               >
                 Sign In <span className="arrow-nudge">↗</span>
               </Link>
             </div>
           )}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileOpen}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#13294B]/20 bg-white/80 text-[#13294B] shadow-sm transition hover:bg-white md:hidden"
+          >
+            {mobileOpen ? (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            ) : (
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            )}
+          </button>
         </div>
       </div>
+
+      {/* Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <nav className="border-t border-[#13294B]/10 bg-[#EEF4FB]/95 px-4 pb-4 pt-3 backdrop-blur-md md:hidden">
+          <div className="grid grid-cols-2 gap-2 text-xs font-semibold text-[#13294B]">
+            <Link
+              href="/"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-2xl border px-3.5 py-2.5 ${
+                pathname === "/"
+                  ? "border-[#1E4D8B] bg-[#D6E6F7] text-[#1E4D8B]"
+                  : "border-[#13294B]/10 bg-white/80"
+              }`}
+            >
+              Home
+            </Link>
+            <Link
+              href="/doctors"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-2xl border px-3.5 py-2.5 ${
+                pathname === "/doctors"
+                  ? "border-[#1E4D8B] bg-[#D6E6F7] text-[#1E4D8B]"
+                  : "border-[#13294B]/10 bg-white/80"
+              }`}
+            >
+              Doctors
+            </Link>
+            <Link
+              href="/sessions"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-2xl border px-3.5 py-2.5 ${
+                pathname.startsWith("/sessions")
+                  ? "border-[#1E4D8B] bg-[#D6E6F7] text-[#1E4D8B]"
+                  : "border-[#13294B]/10 bg-white/80"
+              }`}
+            >
+              Sessions
+            </Link>
+            <Link
+              href="/services"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-2xl border px-3.5 py-2.5 ${
+                pathname === "/services"
+                  ? "border-[#1E4D8B] bg-[#D6E6F7] text-[#1E4D8B]"
+                  : "border-[#13294B]/10 bg-white/80"
+              }`}
+            >
+              Our Services
+            </Link>
+            <Link
+              href="/notices"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-2xl border px-3.5 py-2.5 ${
+                pathname === "/notices"
+                  ? "border-[#1E4D8B] bg-[#D6E6F7] text-[#1E4D8B]"
+                  : "border-[#13294B]/10 bg-white/80"
+              }`}
+            >
+              Notices
+            </Link>
+            <Link
+              href="/about"
+              onClick={() => setMobileOpen(false)}
+              className={`rounded-2xl border px-3.5 py-2.5 ${
+                pathname === "/about"
+                  ? "border-[#1E4D8B] bg-[#D6E6F7] text-[#1E4D8B]"
+                  : "border-[#13294B]/10 bg-white/80"
+              }`}
+            >
+              About Us
+            </Link>
+            {portalLink ? (
+              <Link
+                href={portalLink.href}
+                onClick={() => setMobileOpen(false)}
+                className="col-span-2 rounded-2xl bg-[#1E4D8B] px-3.5 py-2.5 text-center text-white"
+              >
+                {portalLink.label} ({user?.role})
+              </Link>
+            ) : (
+              <Link
+                href="/register"
+                onClick={() => setMobileOpen(false)}
+                className="col-span-2 rounded-2xl border border-[#13294B]/15 bg-white/90 px-3.5 py-2.5 text-center sm:hidden"
+              >
+                Patient Registration
+              </Link>
+            )}
+          </div>
+        </nav>
+      )}
     </header>
   );
 }

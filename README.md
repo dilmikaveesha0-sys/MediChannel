@@ -3,7 +3,7 @@
 A secure, real-time full-stack hospital channelling and online consultation platform for **Lanka Care Hospital, Colombo**, built with **Next.js (App Router)**, **Spring Boot (REST + STOMP WebSockets)**, and **PostgreSQL**.
 
 ## Live URLs
-- **Frontend (Netlify):** https://medichannelgroup11.netlify.app
+- **Frontend (Netlify):** https://medichannel-kv8v.netlify.app
 - **Backend API & WebSockets (Render Docker):** https://medichannel.onrender.com
 - **API Health Check:** https://medichannel.onrender.com/api/health
 
